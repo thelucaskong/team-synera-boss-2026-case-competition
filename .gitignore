@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+*.zip
+__pycache__/
+*.pyc
+node_modules/
+.vscode/
+.idea/
+*.log
+
+# Plain portrait files must never be committed. Keep them outside this folder.
+portraits/
+*.heic

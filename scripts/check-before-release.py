@@ -1,0 +1,114 @@
+"""
+Pre-release checks for the Synera site. Run before every commit or release:
+
+    python3 scripts/check-before-release.py
+
+Plain Python 3, no installs needed. Pillow is used for the image checks if it
+is installed, and those checks are skipped with a note if it is not.
+
+Every check protects one of the site's promises:
+  1. No image file of a face anywhere in the repository.
+  2. No hidden data in images (camera, location or editing metadata).
+  3. No personal contact details, secrets or working notes in the files.
+  4. The house style for visible text: no semicolons, no "|" and no "·".
+  5. Every page file that the HTML points to exists.
+  6. External links open safely (rel="noopener noreferrer").
+The script exits with code 1 if anything fails, so it can also run in CI.
+"""
+import os
+import re
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+TEXT_EXT = (".html", ".css", ".js", ".md", ".txt", ".py", ".svg")
+IMG_EXT = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic")
+SKIP_DIRS = {".git", "node_modules"}
+problems = []
+
+
+def files(ext=None):
+    for base, dirs, names in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for n in names:
+            if ext is None or n.lower().endswith(ext):
+                yield os.path.join(base, n)
+
+
+def rel(p):
+    return os.path.relpath(p, ROOT)
+
+
+def fail(msg):
+    problems.append(msg)
+
+
+# 1. No portrait image files. Portraits live only in assets/js/portraits.js.
+for p in files(IMG_EXT):
+    r = rel(p).replace("\\", "/")
+    if "/team/" in r or re.search(r"(portrait|headshot|profile|louie|anita|lucas|william)", r, re.I):
+        fail(f"Possible portrait image file: {r}. Encode it with scripts/encode-portraits.py instead.")
+
+# 2. No metadata in images.
+try:
+    from PIL import Image
+
+    allowed = {"jfif", "jfif_version", "jfif_unit", "jfif_density", "progressive", "progression", "dpi"}
+    for p in files(IMG_EXT):
+        with Image.open(p) as im:
+            extra = set(im.info) - allowed
+            if len(im.getexif()) or extra:
+                fail(f"Image carries metadata: {rel(p)} {sorted(extra)}")
+except ImportError:
+    print("note: Pillow not installed, image metadata check skipped (pip install pillow)")
+
+# 3. No contact details, secrets or working notes.
+patterns = {
+    "email address": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]{2,}",
+    "phone number": r"(?<![\w.])\+?\d{2,4}[ -]\d{3,4}[ -]\d{3,4}(?![\w.])",
+    "secret or key": r"(api[_-]?key|secret[_-]?key|password\s*=|token\s*=|BEGIN [A-Z ]*PRIVATE KEY)",
+    "working note": r"\b(TODO|FIXME|XXX)\b",
+    "local path": r"(/home/|/Users/|C:\\\\Users)",
+}
+for p in files(TEXT_EXT):
+    if p.endswith("portraits.js") or p.endswith("check-before-release.py"):
+        continue
+    text = open(p, encoding="utf-8", errors="ignore").read()
+    for name, pat in patterns.items():
+        if name == "phone number" and not p.endswith((".html", ".md", ".txt")):
+            continue  # drawing coordinates in code look like phone numbers
+        for m in re.finditer(pat, text):
+            fail(f"{name} in {rel(p)}: {m.group(0)[:60]}")
+
+# 4. House style for visible text in index.html.
+html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+visible = re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->|<[^>]+>", " ", html, flags=re.S)
+visible = re.sub(r"&[a-z]+;|&#\d+;", " ", visible)
+for ch, name in ((";", "semicolon"), ("|", "vertical bar"), ("·", "middle dot")):
+    if ch in visible:
+        fail(f"{name} in the visible text of index.html")
+
+# 5. Every local file the HTML points to exists.
+for ref in re.findall(r'(?:src|href)="([^"#:]+)"', html):
+    if not os.path.exists(os.path.join(ROOT, ref)):
+        fail(f"index.html points to a missing file: {ref}")
+
+# 5b. Every image and local link in the Markdown documents exists.
+for p in files((".md",)):
+    text = open(p, encoding="utf-8").read()
+    for ref in re.findall(r"\]\(([^)#\s]+)\)", text):
+        if ref.startswith(("http://", "https://", "mailto:")):
+            continue
+        if not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(p), ref))):
+            fail(f"{rel(p)} points to a missing file: {ref}")
+
+# 6. Links that open a new tab must not hand over the page.
+for tag in re.findall(r"<a [^>]*target=\"_blank\"[^>]*>", html):
+    if "noopener" not in tag or "noreferrer" not in tag:
+        fail(f"Unsafe external link: {tag[:80]}")
+
+if problems:
+    print("FAILED")
+    for p in problems:
+        print(" -", p)
+    sys.exit(1)
+print("All checks passed.")
