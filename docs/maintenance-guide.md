@@ -35,7 +35,7 @@ House style for visible text: short plain sentences, third person ("the team", "
 ## 3. Before every release
 
 1. `python3 scripts/check-before-release.py` must say "All checks passed".
-2. Open `index.html` in a browser at phone width (375 px), tablet width (820 px) and laptop width (1440 px). Scroll the whole page, open both walkthroughs and press "Play the story".
+2. Open `index.html` in a browser at phone width (375 px), tablet width (820 px) and laptop width (1440 px). Scroll the whole page and open both walkthroughs.
 3. Update `docs/changelog.md` and the version in the footer of `index.html`.
 4. Commit, tag and push (commands in `README.md`).
 

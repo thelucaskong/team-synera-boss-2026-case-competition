@@ -136,7 +136,7 @@
       rail: "The game",
       ch: C1,
       h: "What is BOSS?",
-      p: `<p>${gl("boss", "BOSS")} is a ${gl("sim", "business simulation")} competition run by Revas. University teams each run a virtual company against rival teams in the same market. Six weekly rounds ran from 4 November to 13 December 2026, and each round stood for one month of business. Every market feeds one global ranking.</p>`,
+      p: `<p>${gl("boss", "BOSS")} is a ${gl("sim", "business simulation")} competition run by Revas. University teams each run a virtual company against rival teams in the same market. Six weekly rounds ran from 5 November to 13 December 2026, and each round stood for one month of business. Every market feeds one global ranking.</p>`,
       k: [
         ["6", "weekly rounds", ""],
         ["84", "teams worldwide", ""],
@@ -271,7 +271,7 @@
     d.dataset.s = i;
     d.innerHTML = s.hero
       ? s.html +
-        `<div class="hbt"><button type="button" class="nx" data-go="1">Begin the journey</button><button type="button" class="nx2" id="autoplay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>Play the story</button></div>`
+        `<div class="hbt"><button type="button" class="nx" data-go="1">Begin the journey</button></div>`
       : `<small>${s.ch}</small><h3>${s.h}</h3>${s.tag ? `<span class="tag${s.am ? " am" : ""}">${s.tag}</span>` : ""}${s.p}${s.k ? `<div class="k">${s.k.map((x) => `<div><b class="${x[2]}">${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>` : ""}<button type="button" class="nx" data-go="${i === NS - 1 ? "bridge" : i + 1}">${i === NS - 1 ? "Enter mission control" : "Next"}</button>`;
     stg.insertBefore(d, $("rail"));
   });
@@ -307,76 +307,6 @@
     if (document.fonts) document.fonts.ready.then(fit);
   }
 
-  /* ---------- 3b The story in one minute
-     Plays the whole tour on its own, like a short film: it glides to each step,
-     holds long enough to read, then lands on the final ranking. Any wheel, touch,
-     key or tap hands control straight back to the reader. */
-  {
-    const HOLD = [0, 5200, 5200, 5600, 5200, 5600, 5600, 6200, 6200, 7000];
-    const chip = document.createElement("div");
-    chip.id = "playchip";
-    chip.setAttribute("role", "status");
-    chip.innerHTML = '<i aria-hidden="true"></i><span></span><button type="button">Stop</button>';
-    document.body.appendChild(chip);
-    let playing = false,
-      timer = 0,
-      raf = 0;
-    const glide = (to, ms, done) => {
-      const from = scrollY,
-        t0 = performance.now();
-      if (red) {
-        scrollTo(0, to);
-        return done();
-      }
-      const step = (t) => {
-        const k = clamp((t - t0) / ms),
-          e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-        scrollTo(0, from + (to - from) * e);
-        if (k < 1 && playing) raf = requestAnimationFrame(step);
-        else if (playing) done();
-      };
-      raf = requestAnimationFrame(step);
-    };
-    const stepTop = (s) => story.offsetTop + (s / (NS - 1)) * (story.offsetHeight - VH);
-    const stop = () => {
-      if (!playing) return;
-      playing = false;
-      clearTimeout(timer);
-      cancelAnimationFrame(raf);
-      chip.classList.remove("on");
-      ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) =>
-        removeEventListener(ev, onUser, true),
-      );
-    };
-    const onUser = (e) => {
-      if (!e.isTrusted || chip.contains(e.target)) return;
-      stop();
-    };
-    const play = (s) => {
-      if (!playing) return;
-      if (s >= NS) {
-        chip.querySelector("span").textContent = "The final ranking";
-        const f = $("final");
-        glide(f.offsetTop, 1800, () => {
-          timer = setTimeout(stop, 600);
-        });
-        return;
-      }
-      chip.querySelector("span").textContent = `Playing the story, ${s} of ${NS - 1}`;
-      glide(stepTop(s), 1400, () => {
-        timer = setTimeout(() => play(s + 1), HOLD[s] || 5600);
-      });
-    };
-    $("autoplay").addEventListener("click", () => {
-      playing = true;
-      chip.classList.add("on");
-      ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) =>
-        addEventListener(ev, onUser, { capture: true, passive: true }),
-      );
-      play(1);
-    });
-    chip.querySelector("button").addEventListener("click", stop);
-  }
   {
     const lad = document.querySelector("#alt .lad");
     let s = "";
@@ -978,6 +908,11 @@
   const scene = $("scene");
   function sceneSize() {
     scene.style.fontSize = Math.max(6, scene.clientWidth / 80) + "px";
+    // on a smaller scene the main screen is drawn larger, so its text still fits
+    scene.classList.toggle("tight", scene.clientWidth < 1060);
+    scene.classList.toggle("small", scene.clientWidth < 880);
+    // the signs in the drawing never shrink below 12 px on screen
+    scene.style.setProperty("--sign", Math.max(16, 19200 / scene.clientWidth) + "px");
   }
   new ResizeObserver(sceneSize).observe(scene);
 
@@ -1120,14 +1055,9 @@
     // The ring is the six rounds: each arc lights up as loading passes its month.
     const segs = [...L.querySelectorAll(".sg")],
       months = [...L.querySelectorAll(".ml")];
-    const msg = [
-      [0, "Entering the market"],
-      [34, "Six rounds ahead"],
-      [67, "84 teams, one ranking"],
-      [96, "Launch"],
-    ];
+    // Time already spent downloading counts too, so the page is clear in under a second.
     const t0 = performance.now(),
-      D = 2400;
+      D = clamp(420 - t0, 150, 420);
     let end = 0;
     (function f(n) {
       const k = Math.max(0, Math.min(1, (n - t0) / D)),
@@ -1138,8 +1068,6 @@
         sg.style.strokeDashoffset = (100 * (1 - f)).toFixed(1);
         months[i].classList.toggle("on", f >= 1);
       });
-      const m = msg.filter((x) => v >= x[0]).pop()[1];
-      if ($("lst").textContent !== m) $("lst").textContent = m;
       const sp = end ? 0.06 : 0.0015 + 0.028 * k * k,
         M = Math.hypot(w, h) / 2;
       g.globalCompositeOperation = "source-over";
@@ -1174,13 +1102,13 @@
         fl.style.opacity = 1;
         requestAnimationFrame(() =>
           requestAnimationFrame(() => {
-            fl.style.transition = "opacity .9s";
+            fl.style.transition = "opacity .25s";
             fl.style.opacity = 0;
           }),
         );
         L.classList.add("done");
       }
-      if (k < 1 || n - end < 1000) requestAnimationFrame(f);
+      if (k < 1 || n - end < 300) requestAnimationFrame(f);
     })(t0);
   }
 
@@ -1216,10 +1144,13 @@
     }).join("")}</div>`;
   }
   function rank() {
-    const W2 = 640,
+    // phones get a narrower drawing, so its text is not shrunk to fit
+    const ph = innerWidth < 700,
+      W2 = ph ? 290 : 640,
       H2 = 336,
-      l = 56,
-      r = 24,
+      l = ph ? 32 : 56,
+      r = ph ? 16 : 24,
+      k2 = ph ? 132 : 160,
       t = 58,
       b = 42,
       x = (i) => l + ((i - 1) * (W2 - l - r)) / 4,
@@ -1242,7 +1173,7 @@
     const mdots = pm
       .map(
         (p, j) =>
-          `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#0b0d16" stroke="#8fb4ff" stroke-width="2"/>${KM[j + 1] !== K[j + 1] ? `<text x="${p[0] + (j === 2 ? -12 : 14)}" y="${p[1] + (j === 2 ? -12 : 5)}" text-anchor="${j === 2 ? "end" : "start"}" font-size="13" font-weight="700" fill="#8fb4ff" font-family="Barlow">${ord(KM[j + 1])} in ${["Feb", "March", "April", "May", "June"][j]}</text>` : ""}`,
+          `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#0b0d16" stroke="#8fb4ff" stroke-width="2"/>${KM[j + 1] !== K[j + 1] ? `<text x="${p[0] + (j === 2 || ph ? -12 : 14)}" y="${p[1] + (j === 2 ? -12 : ph ? -6 : 5)}" text-anchor="${j === 2 || ph ? "end" : "start"}" font-size="13" font-weight="700" fill="#8fb4ff" font-family="Barlow">${ord(KM[j + 1])}${ph ? "" : " in " + ["Feb", "March", "April", "May", "June"][j]}</text>` : ""}`,
       )
       .join("");
     const dots = pts
@@ -1251,7 +1182,7 @@
           `<circle cx="${p[0]}" cy="${p[1]}" r="${j >= 3 ? 8 : 6}" fill="${j >= 3 ? "#f0a91c" : "#fff"}"/><text x="${j === 2 ? p[0] + 14 : p[0]}" y="${j === 2 ? p[1] + 18 : p[1] - 14}" text-anchor="${j === 2 ? "start" : "middle"}" font-size="15" font-weight="700" fill="#fff" font-family="Barlow">${ord(K[j + 1])}</text>`,
       )
       .join("");
-    const key = `<g font-family="Barlow" font-size="12" fill="#c9c9d1"><line x1="${l}" x2="${l + 26}" y1="12" y2="12" stroke="#fff" stroke-width="2.5"/><text x="${l + 34}" y="16">Cumulative score</text><line x1="${l + 160}" x2="${l + 186}" y1="12" y2="12" stroke="#8fb4ff" stroke-width="2" stroke-dasharray="5 4"/><text x="${l + 194}" y="16">Monthly score</text></g>`;
+    const key = `<g font-family="Barlow" font-size="12" fill="#c9c9d1"><line x1="${l}" x2="${l + 26}" y1="12" y2="12" stroke="#fff" stroke-width="2.5"/><text x="${l + 34}" y="16">Cumulative score</text><line x1="${l + k2}" x2="${l + k2 + 26}" y1="12" y2="12" stroke="#8fb4ff" stroke-width="2" stroke-dasharray="5 4"/><text x="${l + k2 + 34}" y="16">Monthly score</text></g>`;
     return `<svg id="rank" viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Place in the market of ten. Cumulative score: 8th after February and March, 2nd after April, 1st after May and June. Monthly score: 8th in February, 3rd in March, 1st in April, May and June">${grid}${lab}${key}<polyline points="${pm.map((p) => p.join(",")).join(" ")}" fill="none" stroke="#8fb4ff" stroke-width="2" stroke-dasharray="5 4" opacity=".85"/>${mdots}<polyline points="${pts.map((p) => p.join(",")).join(" ")}" fill="none" stroke="#fff" stroke-width="2.5"/>${dots}</svg>`;
   }
   const CH = {
@@ -1528,7 +1459,7 @@
       fx.stroke();
     }
     // gates
-    const fs = SM ? 9 : 10.5;
+    const fs = 12;
     fx.font = `600 ${fs}px Barlow, Arial`;
     fx.textAlign = "center";
     const GA = [-1.5708, -0.7854, -2.3562];
@@ -2733,9 +2664,31 @@
         if (el && el.getBoundingClientRect().top < innerHeight * 0.45) cur = i;
       });
       links.forEach((a, i) => a.classList.toggle("on", i === cur));
+      if (cur !== shown) follow((shown = cur));
     };
+    // On a phone or tablet the menu is wider than the screen, so it slides to
+    // keep the current section in the middle.
+    const nav = $("nav");
+    let shown = 0;
+    const follow = (i) => {
+      const a = links[i],
+        x = a.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft;
+      nav.scrollTo({
+        left: x - (nav.clientWidth - a.offsetWidth) / 2,
+        behavior: red ? "auto" : "smooth",
+      });
+    };
+    // the fade at the right edge goes away once there is nothing more to see
+    const edge = () =>
+      nav.classList.toggle("end", nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 2);
+    nav.addEventListener("scroll", edge, { passive: true });
+    addEventListener("resize", () => {
+      follow(shown);
+      edge();
+    });
     addEventListener("scroll", upd, { passive: true });
     upd();
+    edge();
   }
 
   /* ---------- 12e Flip the record cards */

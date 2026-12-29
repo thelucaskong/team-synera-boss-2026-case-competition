@@ -413,7 +413,7 @@ h2.sp.in .w > span {
     background 0.25s;
 }
 .eng3 button small {
-  font: 600 10.5px/1.2 var(--disp);
+  font: 600 12px/1.2 var(--disp);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--mut);
@@ -438,7 +438,7 @@ h2.sp.in .w > span {
 }
 .eng3 button dt {
   color: var(--mut);
-  font: 600 10.5px/1.6 var(--disp);
+  font: 600 12px/1.6 var(--disp);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -490,7 +490,7 @@ h2.sp.in .w > span {
 }
 #tut .tt small {
   display: block;
-  font: 600 10px/1.3 var(--disp);
+  font: 600 12px/1.3 var(--disp);
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--a);
@@ -521,7 +521,7 @@ h2.sp.in .w > span {
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 600 10.5px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #5e5e69;
@@ -578,7 +578,7 @@ figure.shot {
   border-radius: 99px;
   min-height: 42px;
   padding: 0 16px;
-  font: 600 11px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #fff;
@@ -726,7 +726,7 @@ figure.shot {
   border-radius: 99px;
   min-height: 42px;
   padding: 0 18px;
-  font: 600 11px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #fff;
@@ -771,7 +771,7 @@ figure.shot {
   opacity: 0.3;
 }
 #tCount {
-  font: 600 11px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--mut);
@@ -798,7 +798,7 @@ figure.shot {
   padding: 18px 20px;
 }
 .outc small {
-  font: 600 11px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--mut);
@@ -1142,7 +1142,7 @@ footer .fm {
     font-size: 28px;
   }
   .hs span {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.3;
     display: block;
   }
@@ -1155,7 +1155,7 @@ footer .fm {
   #fb span {
     text-align: center;
     padding: 8px 6px !important;
-    font-size: 9px !important;
+    font-size: 12px !important;
     letter-spacing: 0.08em !important;
   }
 }
@@ -1206,7 +1206,7 @@ body {
   text-transform: uppercase;
 }
 .idt span {
-  font: 600 11px/1.4 var(--disp);
+  font: 600 12px/1.4 var(--disp);
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--a);
@@ -1220,7 +1220,7 @@ body {
     font-size: 13px;
   }
   .idt span {
-    font-size: 9.5px;
+    font-size: 12px;
     letter-spacing: 0.18em;
   }
 }
@@ -1319,8 +1319,8 @@ html #load {
   align-items: center;
   gap: 20px;
   transition:
-    transform 0.9s cubic-bezier(0.6, 0, 0.2, 1),
-    opacity 0.7s;
+    transform 0.25s ease-in,
+    opacity 0.2s;
 }
 #load.done .lc0 {
   transform: scale(1.8);
@@ -1328,8 +1328,8 @@ html #load {
 }
 #load.done {
   transition:
-    opacity 0.9s 0.25s,
-    visibility 0.9s 0.25s;
+    opacity 0.2s,
+    visibility 0.2s;
 }
 #load .lc0 .ring {
   width: 184px;
@@ -1430,7 +1430,7 @@ html #load {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font: 600 10.5px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #a8b2cf;
@@ -1483,7 +1483,7 @@ html #load {
   justify-content: space-between;
 }
 .rec small {
-  font: 600 10.5px/1.3 var(--disp);
+  font: 600 12px/1.3 var(--disp);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--mut);
@@ -1537,7 +1537,7 @@ html #load {
 }
 .sup small {
   display: block;
-  font: 600 10.5px/1.3 var(--disp);
+  font: 600 12px/1.3 var(--disp);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--ice);
@@ -1706,7 +1706,7 @@ html #load {
   transform: none;
 }
 .dcap em {
-  font: 700 11px/1 var(--disp);
+  font: 700 12px/1 var(--disp);
   font-style: normal;
   letter-spacing: 0.14em;
   color: var(--a);
@@ -1775,7 +1775,7 @@ html #load {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 600 10.5px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--mut);
@@ -1828,22 +1828,6 @@ html #load {
 .hbt .nx {
   margin-top: 0;
 }
-.nx2 {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 22px;
-  border: 1px solid #3a3a46;
-  border-radius: 3px;
-  font: 600 11.5px/1 var(--disp);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #fff;
-  text-decoration: none;
-}
-.nx2:hover {
-  border-color: #fff;
-}
 .shot.big {
   margin: 0 0 28px;
   max-width: 1180px;
@@ -1853,7 +1837,7 @@ html #load {
   display: flex;
   align-items: center;
   gap: 7px;
-  font: 600 10px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   font-style: normal;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1900,7 +1884,7 @@ html #load {
 }
 .dec .r > span small {
   display: block;
-  font: 500 11px/1.3 var(--body);
+  font: 500 12px/1.3 var(--body);
   letter-spacing: 0;
   text-transform: none;
   color: var(--mut);
@@ -1916,7 +1900,7 @@ html #load {
   display: flex;
   align-items: center;
   justify-content: center;
-  font: 700 11.5px/1 var(--disp);
+  font: 700 12px/1 var(--disp);
   font-style: normal;
   color: #000;
   width: 0;
@@ -1971,7 +1955,7 @@ html #load {
     gap: 10px;
   }
   .dec .bar i {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 @media (min-width: 861px) {
@@ -2009,7 +1993,7 @@ html #load {
 }
 .suph {
   margin: 28px 0 10px;
-  font: 600 11px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--ice);
@@ -2023,7 +2007,7 @@ html #load {
   margin: 0 0 4px !important;
 }
 .sup .role2 {
-  font: 600 11px/1.4 var(--disp) !important;
+  font: 600 12px/1.4 var(--disp) !important;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--a) !important;
@@ -2137,7 +2121,7 @@ html #load {
 }
 .tlz small {
   display: block;
-  font: 600 10.5px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--mut);
@@ -2217,7 +2201,7 @@ html #load {
   gap: 10px;
 }
 .ec2 small {
-  font: 600 11px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--mut);
@@ -2313,7 +2297,7 @@ html #load {
 }
 .ff small,
 .fbk small {
-  font: 600 10.5px/1.3 var(--disp);
+  font: 600 12px/1.3 var(--disp);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--mut);
@@ -2343,7 +2327,7 @@ html #load {
   color: #e8ecf7;
 }
 .fc .hint {
-  font: 600 9.5px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   font-style: normal;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -2364,11 +2348,11 @@ html #load {
   }
   .ff small,
   .fbk small {
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0.14em;
   }
   .fc .hint {
-    font-size: 8.5px;
+    font-size: 12px;
   }
 }
 /* control room on phones: a clean, stacked console */
@@ -2411,7 +2395,7 @@ html #load {
   }
   .scr header span {
     gap: 12px !important;
-    font-size: 10px !important;
+    font-size: 12px !important;
   }
   .scr .bd {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -2454,7 +2438,7 @@ html #load {
   #chips button {
     min-width: 0;
     padding: 0 8px !important;
-    font-size: 10.5px !important;
+    font-size: 12px !important;
     letter-spacing: 0.08em !important;
     min-height: 44px;
   }
@@ -2566,7 +2550,7 @@ figure > .dcap {
 }
 #tend small {
   display: block;
-  font: 600 11px/1.3 var(--disp);
+  font: 600 12px/1.3 var(--disp);
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--a);
@@ -2793,8 +2777,7 @@ figure > .dcap {
     gap: 14px;
     align-items: stretch;
   }
-  #stage .hbt .nx,
-  #stage .hbt .nx2 {
+  #stage .hbt .nx {
     margin: 0 !important;
     min-height: 52px;
     padding: 0 28px;
@@ -2894,24 +2877,24 @@ footer .fl .li {
 @media (max-width: 700px) {
   .ff small,
   .fbk small {
-    font-size: 10px;
+    font-size: 12px;
   }
   .fc .hint {
-    font-size: 10px;
+    font-size: 12px;
   }
   .hs span {
-    font-size: 11.5px;
+    font-size: 12px;
   }
   #nav a {
-    font-size: 11px;
+    font-size: 12px;
   }
   .dcap em {
-    font-size: 11px;
+    font-size: 12px;
   }
   small,
   .tag,
   dt {
-    font-size: max(10.5px, 1em);
+    font-size: max(12px, 1em);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2929,7 +2912,7 @@ footer .fl .li {
 }
 @media (max-width: 700px) {
   .idt span {
-    font-size: 10.5px !important;
+    font-size: 12px !important;
     letter-spacing: 0.16em;
   }
   #srows .row,
@@ -2943,13 +2926,12 @@ footer .fl .li {
     gap: 8px;
     margin-top: 16px;
   }
-  #stage .hbt .nx,
-  #stage .hbt .nx2 {
+  #stage .hbt .nx {
     flex: 1 1 0;
     justify-content: center;
     min-height: 48px;
     padding: 0 10px;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.14em;
     margin: 0;
   }
@@ -2989,10 +2971,9 @@ footer .fl .li {
   }
 }
 @media (max-width: 380px) {
-  #stage .hbt .nx,
-  #stage .hbt .nx2 {
+  #stage .hbt .nx {
     white-space: nowrap;
-    font-size: 10.5px;
+    font-size: 12px;
     letter-spacing: 0.1em;
     padding: 0 8px;
   }
@@ -3104,7 +3085,7 @@ footer .fl .li {
 }
 #nav a {
   padding: 10px 11px;
-  font: 600 11.5px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   text-decoration: none;
@@ -3127,7 +3108,7 @@ footer .fl .li {
   #nav a {
     padding: 10px 8px;
     letter-spacing: 0.14em;
-    font-size: 10.5px;
+    font-size: 12px;
   }
 }
 #story {
@@ -3166,7 +3147,7 @@ footer .fl .li {
 }
 .pn small {
   display: block;
-  font: 600 11px/1.4 var(--disp);
+  font: 600 12px/1.4 var(--disp);
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--a);
@@ -3191,7 +3172,7 @@ footer .fl .li {
   border: 1px solid var(--line2);
   border-radius: 999px;
   padding: 6px 12px;
-  font: 600 10.5px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -3235,7 +3216,7 @@ footer .fl .li {
   background: transparent;
   padding: 0 18px;
   min-height: 42px;
-  font: 600 11.5px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #fff;
@@ -3275,7 +3256,7 @@ footer .fl .li {
   white-space: nowrap;
 }
 .pn.hero .kick {
-  font: 600 11px/1.4 var(--disp);
+  font: 600 12px/1.4 var(--disp);
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--a);
@@ -3304,7 +3285,7 @@ footer .fl .li {
   position: absolute;
   left: var(--pad);
   bottom: 24px;
-  font: 600 10.5px/1.5 var(--disp);
+  font: 600 12px/1.5 var(--disp);
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: #6e6e79;
@@ -3333,7 +3314,7 @@ footer .fl .li {
   gap: 8px;
   min-height: 26px;
   padding: 0 4px;
-  font: 600 10px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #5e5e69;
@@ -3385,7 +3366,7 @@ footer .fl .li {
   opacity: 1;
 }
 #alt small {
-  font: 600 9.5px/1.3 var(--disp);
+  font: 600 12px/1.3 var(--disp);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: #6e6e79;
@@ -3407,7 +3388,7 @@ footer .fl .li {
 #alt .lad em {
   position: absolute;
   left: 10px;
-  font: 600 10px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   font-style: normal;
   color: #55555f;
   transform: translateY(-50%);
@@ -3458,7 +3439,7 @@ footer .fl .li {
   }
   #alt b::before {
     content: "Market ";
-    font: 600 9.5px/1 var(--disp);
+    font: 600 12px/1 var(--disp);
     letter-spacing: 0.2em;
     color: #6e6e79;
     text-transform: uppercase;
@@ -3589,13 +3570,13 @@ footer .fl .li {
   border-bottom: 1px solid #22222a;
 }
 .scr header b {
-  font: 400 0.8em/1 var(--mark);
+  font: 400 max(12px, 0.8em)/1 var(--mark);
   letter-spacing: 0.34em;
 }
 .scr header span {
   display: flex;
   gap: 1.4em;
-  font: 600 0.68em/1 var(--disp);
+  font: 600 max(12px, 0.68em)/1 var(--disp);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #8d8d98;
@@ -3622,7 +3603,7 @@ footer .fl .li {
   color: #8d8d98;
   margin: 0 0 0.8em;
   line-height: 1.4;
-  font-size: 0.66em;
+  font-size: max(12px, 0.66em);
 }
 .scr .big {
   font: 700 2.1em/1 var(--disp);
@@ -3636,14 +3617,14 @@ footer .fl .li {
 }
 .scr .row {
   display: grid;
-  grid-template-columns: 9.5em minmax(0, 1fr) 3.6em;
+  grid-template-columns: 5.6em minmax(0, 1fr) 3.4em;
   gap: 0.7em;
   align-items: center;
   border: 0;
   background: transparent;
   color: #c9c9d1;
   padding: 0.3em 0;
-  font: 500 0.7em/1.2 var(--body);
+  font: 500 max(12px, 0.7em)/1.2 var(--body);
   text-align: left;
 }
 .scr .row .t {
@@ -3682,7 +3663,7 @@ footer .fl .li {
   display: flex;
   align-items: center;
   gap: 0.6em;
-  font: 600 0.85em/1 var(--disp);
+  font: 600 max(12px, 0.85em)/1 var(--disp);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -3768,7 +3749,7 @@ footer .fl .li {
   border-radius: 999px;
   min-height: 40px;
   padding: 0 14px;
-  font: 600 11px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #c9c9d1;
@@ -3791,7 +3772,7 @@ footer .fl .li {
 }
 #bcap small {
   display: block;
-  font: 600 11px/1.4 var(--disp);
+  font: 600 12px/1.4 var(--disp);
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--a);
@@ -3825,7 +3806,7 @@ footer .fl .li {
   pointer-events: none;
 }
 #btitle p {
-  font: 600 11px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--a);
@@ -3903,7 +3884,7 @@ footer .fl .li {
   transition: all 0.3s;
 }
 .tl button span {
-  font: 600 10.5px/1.2 var(--disp);
+  font: 600 12px/1.2 var(--disp);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--mut);
@@ -3952,7 +3933,7 @@ footer .fl .li {
 }
 .tlx em small {
   display: block;
-  font: 600 10px/1.4 var(--disp);
+  font: 600 12px/1.4 var(--disp);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--mut);
@@ -3968,7 +3949,7 @@ footer .fl .li {
     margin-top: 8px;
   }
   .tl button span {
-    font-size: 9.5px;
+    font-size: 12px;
     letter-spacing: 0.08em;
   }
   .tl button b {
@@ -4020,7 +4001,7 @@ footer .fl .li {
 }
 .shot .bar3 span {
   margin-left: 8px;
-  font: 500 11.5px/1 var(--body);
+  font: 500 12px/1 var(--body);
   color: #8d8d98;
   white-space: nowrap;
   overflow: hidden;
@@ -4036,7 +4017,7 @@ footer .fl .li {
   position: absolute;
   right: 10px;
   bottom: 10px;
-  font: 600 10px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   background: rgba(0, 0, 0, 0.72);
@@ -4100,7 +4081,7 @@ footer .fl .li {
   background: none;
   border-radius: 3px;
   min-height: 44px;
-  font: 600 11.5px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #fff;
@@ -4135,7 +4116,7 @@ footer .fl .li {
   border-radius: 99px;
   min-height: 44px;
   padding: 0 18px;
-  font: 600 11px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -4180,7 +4161,7 @@ footer .fl .li {
   border-top: 1px solid var(--line);
 }
 .seat > span {
-  font: 600 11px/1.2 var(--disp);
+  font: 600 12px/1.2 var(--disp);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -4321,7 +4302,7 @@ footer .fl .li {
   border-radius: 99px;
   min-height: 36px;
   padding: 0 14px;
-  font: 600 11px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #8d8d98;
@@ -4345,7 +4326,7 @@ footer .fl .li {
   border-right: 1px solid #1c1c22;
 }
 .con .q2 {
-  font: 600 11px/1.4 var(--disp);
+  font: 600 12px/1.4 var(--disp);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--a);
@@ -4466,7 +4447,7 @@ footer .fl .li {
 }
 .out small {
   display: block;
-  font: 600 10.5px/1.4 var(--disp);
+  font: 600 12px/1.4 var(--disp);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--a);
@@ -4533,7 +4514,7 @@ footer .fl .li {
 }
 #ft small {
   display: block;
-  font: 600 11px/1.4 var(--disp);
+  font: 600 12px/1.4 var(--disp);
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--a);
@@ -4567,7 +4548,7 @@ footer .fl .li {
   }
   #fb span {
     padding: 8px 11px;
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 #fb {
@@ -4590,7 +4571,7 @@ footer .fl .li {
   border: 1px solid #3a3a46;
   border-radius: 999px;
   padding: 9px 14px;
-  font: 600 11px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #e8e8ee;
@@ -4625,7 +4606,7 @@ footer .fl .li {
   color: var(--a);
   border-radius: 999px;
   padding: 8px 14px;
-  font: 600 11px/1 var(--disp);
+  font: 600 12px/1 var(--disp);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   animation: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1);
@@ -4674,7 +4655,7 @@ footer .fl .li {
   .seg button {
     flex: 1;
     padding: 10px 6px !important;
-    font-size: 10.5px !important;
+    font-size: 12px !important;
     letter-spacing: 0.06em !important;
   }
 }
@@ -4911,7 +4892,7 @@ footer .fv {
   flex-direction: column;
   align-items: flex-end;
   gap: 6px;
-  font: 600 10.5px/1.3 var(--disp);
+  font: 600 12px/1.3 var(--disp);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #6f7690;
@@ -4974,7 +4955,7 @@ footer .fv {
   align-items: center;
 }
 .roles .rh b {
-  font: 600 11px/1.2 var(--disp);
+  font: 600 12px/1.2 var(--disp);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #c9c9d1;
@@ -4982,7 +4963,7 @@ footer .fv {
 }
 .roles .rh small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: #6f7690;
   letter-spacing: 0.14em;
   margin-top: 2px;
@@ -5041,7 +5022,7 @@ footer .fv {
     margin-top: 6px;
   }
   .roles .rh b {
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.08em;
   }
   .roles i {
@@ -5070,7 +5051,7 @@ footer .legal div {
   padding-top: 10px;
 }
 footer .legal dt {
-  font: 600 10.5px/1.3 var(--disp);
+  font: 600 12px/1.3 var(--disp);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #a8b2cf;
@@ -5168,74 +5149,6 @@ html.guard footer .fp {
   transition: filter 0.12s ease;
 }
 
-/* the story in one minute: hero button and the floating status chip */
-.hbt #autoplay {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-}
-.hbt #autoplay svg {
-  width: 11px;
-  height: 11px;
-  fill: currentColor;
-}
-#playchip {
-  position: fixed;
-  left: 50%;
-  bottom: calc(18px + env(safe-area-inset-bottom));
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 8px 8px 16px;
-  border: 1px solid rgba(240, 169, 28, 0.45);
-  border-radius: 999px;
-  background: rgba(6, 7, 12, 0.86);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font: 600 11px/1 var(--disp);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #e8e9ef;
-  transform: translate(-50%, 140%);
-  opacity: 0;
-  transition:
-    transform 0.4s ease,
-    opacity 0.4s ease;
-  pointer-events: none;
-}
-#playchip.on {
-  transform: translate(-50%, 0);
-  opacity: 1;
-  pointer-events: auto;
-}
-#playchip i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--a);
-  box-shadow: 0 0 10px var(--a);
-  animation: lpulse 1.6s ease-in-out infinite;
-}
-#playchip button {
-  min-height: 34px;
-  padding: 0 14px;
-  border: 1px solid #3a3b46;
-  border-radius: 999px;
-  background: #101117;
-  color: #fff;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-button.nx2 {
-  background: transparent;
-  cursor: pointer;
-}
-
 /* loader: a launch dial. Six arcs are the six rounds and light up in turn,
    the number is small and precise, and the star warp runs behind. */
 #load .lc0 .ring {
@@ -5281,8 +5194,8 @@ button.nx2 {
   filter: drop-shadow(0 0 4px rgba(240, 169, 28, 0.55));
 }
 #load .ring .ml {
-  font: 600 7px/1 var(--disp);
-  letter-spacing: 0.18em;
+  font: 600 10.6px/1 var(--disp);
+  letter-spacing: 0.08em;
   fill: #46506e;
   transition: fill 0.3s ease;
 }
@@ -5305,7 +5218,7 @@ button.nx2 {
   letter-spacing: 0.62em;
 }
 #load .lc0 small {
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.36em;
   color: #8792b4;
 }
@@ -5411,4 +5324,58 @@ button.nx2 {
 .sup .sph .portrait {
   transform: scale(1.32);
   transform-origin: 50% 28%;
+}
+
+/* small links: the look stays the same, the area that takes a tap is at least 44 px high */
+#top .wm {
+  min-height: 44px;
+}
+.g {
+  position: relative;
+}
+.g::after {
+  content: "";
+  position: absolute;
+  inset: 50% -4px auto;
+  height: 44px;
+  transform: translateY(-50%);
+}
+footer .legal dd a {
+  padding: 15px 10px;
+  margin: 0 -10px;
+}
+
+/* menu on phones: no fade once the last section is in view */
+#nav.end {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* signs in the control room drawing (size set in site.js section 5) */
+#bsvg text {
+  font-size: var(--sign, 16px);
+  letter-spacing: 1px;
+}
+
+/* control room: a larger main screen when the scene is small (see site.js section 5) */
+@media (min-width: 701px) {
+  #scene.tight .scr {
+    left: 27%;
+    top: 34%;
+    width: 46%;
+    height: 45%;
+  }
+  #scene.small .scr {
+    left: 20%;
+    top: 33%;
+    width: 60%;
+    height: 50%;
+  }
+}
+@media (max-width: 700px) {
+  .seg button {
+    letter-spacing: 0.05em !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
 }

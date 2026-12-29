@@ -4,7 +4,7 @@
 
 **From 8th of 10 to 7th of 84 teams worldwide.** An interactive one-page story of how three students from Alliance Manchester Business School, The University of Manchester, came back in the BOSS 2026 business simulation, one month at a time.
 
-![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-f0a91c) ![Licence: all rights reserved](https://img.shields.io/badge/licence-all%20rights%20reserved-555) ![No tracking](https://img.shields.io/badge/tracking-none-3ecf8e) ![No dependencies](https://img.shields.io/badge/dependencies-none-8fb4ff)
+![Version 1.0.1](https://img.shields.io/badge/version-1.0.1-f0a91c) ![Licence: all rights reserved](https://img.shields.io/badge/licence-all%20rights%20reserved-555) ![No tracking](https://img.shields.io/badge/tracking-none-3ecf8e) ![No dependencies](https://img.shields.io/badge/dependencies-none-8fb4ff)
 
 | Result | |
 |---|---|
@@ -34,7 +34,7 @@ Team Synera ran a digital marketing agency. February ended in a loss, which the 
 
 ## 2. A tour of the site
 
-The page reads top to bottom as one story. Press **Play the story** on the opening screen to watch the journey run on its own in about a minute.
+The page reads top to bottom as one story.
 
 **Step 1. The journey.** Each month is a scroll-driven scene. The particles form the month's place, from the grey 8th in February to the gold laurel in May and the turning globe in June.
 
