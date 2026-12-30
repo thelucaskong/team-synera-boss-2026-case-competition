@@ -7,6 +7,10 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ### Added
 - GitHub runs the release check after every push. The check also looks for unexpected file types and very large files.
+- The page may load only its own files. A browser now blocks any other script, picture or connection.
+
+### Changed
+- "Confidential" boxes in the screenshots are flat colour. They had a soft shading left from the screen below, with nothing readable in it.
 
 ## [1.2.0] - 2026-12-30
 

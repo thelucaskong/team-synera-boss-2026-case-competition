@@ -82,7 +82,7 @@ Honest limits: no website can stop a phone's own screenshot or a photo of the sc
 ## 7. Hosting and security
 
 - The site is hosted on **GitHub Pages**, from the `main` branch and the root folder, with **Enforce HTTPS** turned on under Settings, then Pages.
-- The site has been tested under a strict Content Security Policy. If it moves to a host that can send security headers, such as Netlify or Cloudflare Pages, add one there.
+- A Content Security Policy at the top of `index.html` lets the page load only its own files. Keep it, and test in a browser after any change to it. If it moves to a host that can send security headers, such as Netlify or Cloudflare Pages, add one there.
 - Keep the GitHub account behind two-factor authentication. A rule named "Protect main" stops anyone from deleting `main` or rewriting its history.
 - Delete a branch once it is merged. Each release keeps its own tag, so nothing is lost.
 - Pull requests, commit messages and release notes are public too. They follow section 6 like any page.
