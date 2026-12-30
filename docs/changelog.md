@@ -5,6 +5,16 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ## [Unreleased]
 
+### Added
+- Each role result has one line that says what happened behind the number.
+- Each team card links to the results of that person's role.
+- The team section says how many decisions were logged in the first three rounds, and how many were unanimous.
+
+### Changed
+- "Website positioning" reads "search ranking (SEO)", which more people know.
+- The first lesson is open, so visitors see that the others open too.
+- The picture shown when the link is shared matches the page, with 7th in stars.
+
 ## [1.1.1] - 2026-12-30
 
 Clearer colours, real buttons for the walkthroughs and the dates of the competition.

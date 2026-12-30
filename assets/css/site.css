@@ -1113,6 +1113,19 @@ h2 .loss {
   color: #fff;
   font-variant-numeric: tabular-nums;
 }
+/* what happened behind the number */
+.roles .how {
+  margin-top: 6px;
+  color: #fff;
+}
+.roles > div {
+  scroll-margin-top: 90px;
+}
+/* the role a visitor came to see from a team card */
+.roles > div:target {
+  border-color: var(--a);
+  box-shadow: 0 0 34px rgba(240, 169, 28, 0.22);
+}
 .roles .peer {
   margin-top: 4px;
   color: var(--mut);
@@ -1557,6 +1570,19 @@ h2 .loss {
   font-size: 13.5px;
   line-height: 1.4;
   color: var(--ink2);
+}
+.mem .see-role {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--mut);
+}
+.see-role a {
+  display: inline-block;
+  padding: 5px 0;
+  color: #fff;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
 }
 .mem .li {
   grid-column: 2;
