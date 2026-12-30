@@ -1469,7 +1469,7 @@ summary {
   }
 }
 
-@media (max-width: 350px) {
+@media (max-width: 374px) {
   .tool .go {
     padding: 0 4px;
     gap: 5px;
