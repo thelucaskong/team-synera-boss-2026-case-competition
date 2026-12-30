@@ -13,6 +13,10 @@ Every check protects one of the site's promises:
   4. The house style for visible text: no semicolons, no "|" and no "·".
   5. Every page file that the HTML points to exists.
   6. External links open safely (rel="noopener noreferrer").
+  7. Styles, scripts and page fit together. No style is left behind for a class
+     or ID that is gone, no script looks for an ID that is not there, and no
+     ID is used twice.
+  8. The footer, the README badge and the changelog give the same version.
 The script exits with code 1 if anything fails, so it can also run in CI.
 """
 import os
@@ -105,6 +109,38 @@ for p in files((".md",)):
 for tag in re.findall(r"<a [^>]*target=\"_blank\"[^>]*>", html):
     if "noopener" not in tag or "noreferrer" not in tag:
         fail(f"Unsafe external link: {tag[:80]}")
+
+# 7. Styles, scripts and page fit together.
+def read(*path):
+    return open(os.path.join(ROOT, *path), encoding="utf-8").read()
+
+
+page = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+scripts = {n: read("assets", "js", n) for n in ("site.js", "walkthroughs.js")}
+ids = re.findall(r'\sid="([^"]+)"', page)
+for i in sorted({i for i in ids if ids.count(i) > 1}):
+    fail(f"ID used twice in index.html: {i}")
+known = set(ids) | {c for group in re.findall(r'class="([^"]+)"', page) for c in group.split()}
+known |= {w for text in scripts.values() for w in re.findall(r"[\w-]+", re.sub(r"/\*.*?\*/|//.*", "", text))}
+for n in ("site.css", "walkthroughs.css"):
+    css = re.sub(r"/\*.*?\*/", "", read("assets", "css", n), flags=re.S)
+    selectors = " ".join(re.findall(r"([^{};]+)\{", css))
+    for name in sorted(set(re.findall(r"[.#]([A-Za-z][\w-]*)", selectors)) - known):
+        fail(f"{n} styles a name that is not used: {name}")
+for n, text in scripts.items():
+    for i in sorted(set(re.findall(r'\$\("([^"]+)"\)', text)) - set(ids)):
+        fail(f"{n} looks for an ID that is not in index.html: {i}")
+for target in re.findall(r'href="#([^"]+)"', page):
+    if target not in ids and not target.startswith("tutorial-"):
+        fail(f"index.html links to a missing part of the page: #{target}")
+
+# 8. One version number everywhere.
+footer = re.search(r"Version (\d+\.\d+\.\d+)", html)
+badge = re.search(r"badge/version-(\d+\.\d+\.\d+)", read("README.md"))
+newest = re.search(r"^## \[(\d+\.\d+\.\d+)\]", read("docs", "changelog.md"), re.M)
+versions = {m.group(1) if m else "missing" for m in (footer, badge, newest)}
+if len(versions) > 1:
+    fail(f"The footer, README and changelog give different versions: {sorted(versions)}")
 
 if problems:
     print("FAILED")

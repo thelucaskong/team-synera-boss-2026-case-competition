@@ -8,9 +8,10 @@ A single static page. There is no build step, no framework, no server code, no d
 
 | File | Job |
 |---|---|
-| `index.html` | All page text and structure. Each section starts with a `<!-- ===== NN Name ===== -->` comment. |
-| `assets/css/site.css` | All styles. Opens with a guide. Phone layouts sit in `max-width: 700px` blocks. |
-| `assets/js/site.js` | All behaviour, in 14 numbered sections. Opens with a "How to edit" list. |
+| `index.html` | All page text, figures and structure. Each section starts with a numbered comment. |
+| `assets/css/site.css` | The look of the page, one part for each section in the same order. Opens with a guide to colours, fonts and screen sizes. |
+| `assets/js/site.js` | How the page behaves, in 14 numbered sections. Opens with a list of where things are. |
+| `assets/css/walkthroughs.css` and `assets/js/walkthroughs.js` | The two walkthroughs. They stand apart from the page, so they can move to another site. |
 | `assets/js/portraits.js` | The four portraits, encoded. Never edit by hand. |
 | `assets/images/` | Workbook and Synera Intelligence screenshots, already redacted. |
 | `scripts/check-before-release.py` | Pre-release checks. Run before every commit. |
@@ -23,21 +24,32 @@ A single static page. There is no build step, no framework, no server code, no d
 
 | To change | Do this |
 |---|---|
-| A sentence on the page | Edit `index.html`, or the story steps in `site.js` section 3 |
-| A figure | Change it everywhere it appears. Search the number across `index.html`, `site.js` and `README.md`. Every figure must come from the game's own screens. |
-| A walkthrough highlight box | `site.js`, search `const HOT =`. Each box is `[left %, top %, width %, height %, caption]` of the screenshot. Place edges on the panel edges. |
+| A sentence on the page | Edit `index.html` |
+| A figure | Change it everywhere it appears. Search the number across `index.html`, both scripts and `README.md`. A bar has its width beside its figure. Every figure must come from the game's own screens. |
+| The two sums in the opening | `site.js` section 5, `MONEY` |
+| The line under each ranking | `site.js` section 6, `PLACES`, and the first one in `index.html` |
+| A glossary word | `site.js` section 2, `GLOSSARY` |
+| A walkthrough step | The text is in `index.html`, in `<article class="ts">` |
+| A walkthrough highlight box | `walkthroughs.js` section 7, `HOT`. Each box is `[left %, top %, width %, height %, caption]` of the screenshot. |
+| A colour or font | `site.css` part 1, `:root` |
+| The layout of one section | The part of `site.css` with the same name. Desktop rules come first, then smaller screens. |
 | A portrait | See section 4 |
 | A screenshot | See section 5 |
-| Colours or fonts | `site.css`, `:root` at the top |
 
-House style for visible text: short plain sentences, third person ("the team", "Synera"), British English, no semicolons, no "|" or "·".
+**House style for visible text.** Short, plain sentences in the third person ("the team", "Synera"). British English. No semicolons, no "|" and no "·". Write "of ten" for the market and "of 84" for the world.
+
+**Colours.** Gold is Synera and what it gained. Blue grey is costs, rivals and earlier months. Red is a loss. White is for facts and things to tap. In the Synera Intelligence walkthrough, blue takes the place of gold.
+
+**Effects.** Each one shows something about the result, such as the width of a river branch. If a new effect says nothing, leave it out. Every effect must show its final state when a visitor asks for reduced motion.
 
 ## 3. Before every release
 
 1. `python3 scripts/check-before-release.py` must say "All checks passed".
-2. Open `index.html` in a browser at phone width (375 px), tablet width (820 px) and laptop width (1440 px). Scroll the whole page and open both walkthroughs.
-3. Update `docs/changelog.md` and the version in the footer of `index.html`.
-4. Commit, tag and push (commands in `README.md`).
+2. Open `index.html` in a browser at 375, 820 and 1440 pixels wide. Scroll the whole page and open both walkthroughs. Test Safari as well as Chrome.
+3. Choose the number. Use `1.0.1` for a fix, `1.1.0` for new content and `2.0.0` for a redesign.
+4. Move the Unreleased notes in `docs/changelog.md` under the new number, and update the links at its foot.
+5. Put the same number in the footer of `index.html` and the badge in `README.md`.
+6. Commit, merge into `main`, then publish a GitHub release with a tag such as `v1.0.1`.
 
 ## 4. Portraits and privacy
 

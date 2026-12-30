@@ -8,9 +8,10 @@ A static, single-page portfolio site about Team Synera's run in the BOSS 2026 ca
 
 ## Files
 
-- `index.html`: page text and structure. Sections start with `<!-- ===== NN Name ===== -->`.
-- `assets/css/site.css`: all styles. Read its opening comment first.
-- `assets/js/site.js`: all behaviour, in 14 numbered sections. Read its opening "How to edit" list first.
+- `index.html`: all page text, figures and structure. Sections start with `<!-- ===== N Name ===== -->`.
+- `assets/css/site.css`: the look of the page, one part for each section. Read its opening comment first.
+- `assets/js/site.js`: how the page behaves, in 14 numbered sections. Read its opening list first.
+- `assets/css/walkthroughs.css` and `assets/js/walkthroughs.js`: the two walkthroughs. Keep them independent of `site.js`.
 - `assets/js/portraits.js`: encoded portraits. Never edit, decode, print or summarise its contents.
 - `scripts/check-before-release.py`: run after every change.
 - `scripts/encode-portraits.py`: the only supported way to change a portrait.
@@ -31,6 +32,14 @@ A static, single-page portfolio site about Team Synera's run in the BOSS 2026 ca
 ## House style for visible text
 
 British English. Short, plain sentences in the third person ("the team", "Synera"). No semicolons, no "|" and no "·". Humble and factual, never boastful.
+
+## House style for code
+
+- One selector, one place for each screen size. Edit the existing rule. Never add a second one further down to override it.
+- Give a class or ID a full, plain name, such as `hero-stats`.
+- A comment says why, not what.
+- Each colour has one meaning, listed at the top of `site.css`.
+- Every effect must show something about the result and respect reduced motion.
 
 ## How to work
 

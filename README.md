@@ -2,9 +2,9 @@
 
 ![Team Synera, 7th of 84 teams worldwide at the BOSS 2026 Case Competition](assets/images/social-preview.jpg)
 
-**From 8th of 10 to 7th of 84 teams worldwide.** An interactive one-page story of how three students from Alliance Manchester Business School, The University of Manchester, came back in the BOSS 2026 business simulation, one month at a time.
+**From €40,000 to €197,158 in six months.** A one-page site about Synera, a digital marketing agency that three students from Alliance Manchester Business School, The University of Manchester, ran in the BOSS 2026 business simulation.
 
-![Version 1.0.1](https://img.shields.io/badge/version-1.0.1-f0a91c) ![Licence: all rights reserved](https://img.shields.io/badge/licence-all%20rights%20reserved-555) ![No tracking](https://img.shields.io/badge/tracking-none-3ecf8e) ![No dependencies](https://img.shields.io/badge/dependencies-none-8fb4ff)
+![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-f0a91c) ![Licence: all rights reserved](https://img.shields.io/badge/licence-all%20rights%20reserved-555) ![No tracking](https://img.shields.io/badge/tracking-none-3ecf8e) ![No dependencies](https://img.shields.io/badge/dependencies-none-8fb4ff)
 
 | Result | |
 |---|---|
@@ -26,35 +26,42 @@
 
 ## 1. The story
 
-![February 8th, May 1st, June 7th worldwide](docs/readme-images/comeback.jpg)
+BOSS is a business simulation run by Revas. Each university team runs a virtual company against nine rivals in the same market, over six rounds that each stand for one month. Every market feeds one global ranking.
 
-BOSS is a business simulation run by Revas. Each university team runs a virtual company against nine rivals in the same market, over six weekly rounds that each stand for one month. Every market feeds one global ranking.
+Synera made a loss in January and February, then a profit in each of the next four months. It finished 1st of the ten agencies in its market and 7th of 84 teams worldwide.
 
-Team Synera ran a digital marketing agency. February ended in a loss, which the game scores as zero, and left Synera 8th of 10. The team rebuilt its approach, won April, May and June, and finished 1st in its market and 7th of 84 teams worldwide.
+| Business result | |
+|---|---|
+| Revenue | €677,350 |
+| Profit before tax | €198,104, which is 29% of revenue |
+| Revenue for each €1 spent | €1.41 |
+| Clients served | 241 |
+| Cash | €40,000 at the start, €197,158 at the end, with no borrowing |
 
 ## 2. A tour of the site
 
-The page reads top to bottom as one story.
+| Section | What it shows |
+|---|---|
+| Opening | The starting cash becomes the final cash, spelt in stars |
+| Ranking | One set of stars moves from the world, to the UK, to Synera's own market |
+| Impact | Revenue flows like a river and splits into costs and profit, at their true widths |
+| Services | What Synera sold, in four groups |
+| Roles | What sales, HR, marketing and finance delivered, compared with nine rivals |
+| Timeline | Profit month by month, red for the losses and gold from the first profit |
+| Decisions | The two tools behind the choices, each with a seven-step walkthrough |
+| Team and lessons | The supervisor, the team, and five things they learnt |
 
-**Step 1. The journey.** Each month is a scroll-driven scene. The particles form the month's place, from the grey 8th in February to the gold laurel in May and the turning globe in June.
+![The three rankings. A globe for 7th in the world, a map for 2nd in the UK and ten agencies for 1st in the market](docs/readme-images/ranking.jpg)
 
-**Step 2. Mission control.** The five-step routine the team followed every round: read, build, test, decide and check. Tap a station to see what happened there.
-
-![Mission control, the routine the team followed every round](docs/readme-images/control-room.jpg)
-
-**Step 3. The team workbook.** A shared Excel file used in all six rounds. It was the main decision tool in Rounds 1 to 3, and from Round 4 the single source of data, records and finance. A seven-step walkthrough plays like a product demo.
+**The team workbook.** A shared Excel file used in all six rounds. It was the main decision tool in Rounds 1 to 3. From Round 4 it was the single source of data, records and finance.
 
 ![The workbook walkthrough, with a highlight on the part being explained](docs/readme-images/workbook-walkthrough.jpg)
 
-**Step 4. Synera Intelligence.** The team's own planning tool, built for Round 4 to compare whole plans and estimate each plan's chance of reaching the goal. Its walkthrough includes a stress test you can try.
+**Synera Intelligence.** The team's own planning tool, built for Round 4 to compare whole plans and estimate each plan's chance of reaching the goal. Its walkthrough includes a stress test you can try.
 
 ![The Synera Intelligence walkthrough, showing the stress test](docs/readme-images/intelligence-walkthrough.jpg)
 
-**Step 5. The result.** The final ranking scene shows all 84 teams, followed by the record cards and charts of profit, monthly score and place in the market.
-
-![The final ranking, 84 teams in orbit](docs/readme-images/final-ranking.jpg)
-
-**Step 6. The people and the lessons.** The supervisor and the team, the skills the competition tested, four lessons, and an epilogue.
+**Each colour has one meaning.** Gold is Synera and what it gained. Blue grey is costs, rivals and earlier months. Red is a loss. White is for facts and things to tap.
 
 ## 3. Privacy and confidentiality
 
@@ -99,8 +106,10 @@ team-synera-boss-2026-case-competition/
 ├── README.md                     this guide
 │
 ├── assets/                       everything the website loads
-│   ├── css/site.css              all styles
-│   ├── js/site.js                all behaviour, in 14 numbered sections
+│   ├── css/site.css              the look of the page, one part for each section
+│   ├── css/walkthroughs.css      the look of the two walkthroughs
+│   ├── js/site.js                how the page behaves, in 14 numbered sections
+│   ├── js/walkthroughs.js        the two walkthroughs and their demos
 │   ├── js/portraits.js           team portraits, in encoded form
 │   ├── fonts/                    Barlow, Inter and Michroma, with their licences
 │   ├── icons/                    the Team Synera logo for tabs and home screens
@@ -127,18 +136,9 @@ team-synera-boss-2026-case-competition/
 - **AI assistants** follow [`docs/ai-assistant-guide.md`](docs/ai-assistant-guide.md).
 - **Before every commit**, run `python3 scripts/check-before-release.py`. It must print "All checks passed".
 - **To change a portrait**, prepare a square 520 by 520 JPEG outside this repository and run `python3 scripts/encode-portraits.py /path/to/folder`. Never commit a plain portrait. Anything pushed once stays in the repository's history.
-- **To release a new version**, record the change in `docs/changelog.md` and update the version in the footer of `index.html`, then commit, tag and push:
+- **To release a new version**, follow section 3 of the maintenance guide.
 
-```bash
-git add .
-git commit -m "Release 1.0.1"
-git tag -a v1.0.1 -m "Version 1.0.1"
-git push --follow-tags
-```
-
-Use `1.0.1` for a fix, `1.1.0` for new content and `2.0.0` for a redesign.
-
-**Quality.** Checked at phone, tablet and desktop sizes from 375 to 1920 pixels wide, with no script errors, broken images, dead links or sideways scrolling, and no violations in an axe-core accessibility audit.
+**Quality.** Checked in Chrome at 17 screen sizes from 320 to 1920 pixels wide, with no script errors, broken images or sideways scrolling. An axe-core accessibility audit of the page and every walkthrough step found no violations.
 
 ## 8. Team and contact
 

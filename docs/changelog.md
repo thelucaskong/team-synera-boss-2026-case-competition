@@ -5,7 +5,45 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ## [Unreleased]
 
-Nothing yet. Add changes here as they are made, then move them under a new version when it is published.
+## [1.1.0] - 2026-12-30
+
+A shorter page that leads with the business results, and shows them with new effects.
+
+### Added
+- An impact section with money in, money out and return, shown as a river of stars. Its branches are as wide as costs and profit.
+- What Synera did, in four groups of services.
+- What each role delivered in sales, HR, marketing and finance, and how it compared with the market.
+- A business timeline from January to June.
+
+### Changed
+- The page now presents Synera as a digital marketing agency in a business simulation, and leads with business results.
+- The opening shows the starting cash becoming the final cash.
+- Each walkthrough has one picture and a link. The page has far fewer words.
+- Figures roll up, bars draw themselves and a light follows the timeline. All of it stops for visitors who ask for less motion.
+- The three rankings share one picture made of stars. It moves from the world, to the UK, to the ten agencies in Synera's market, and a gold star marks Synera. Tap one, or swipe the stars. A gold line shows when the next one comes.
+- Each colour has one meaning. Gold is Synera and what it gained, blue grey is costs, rivals and earlier months, red is a loss, and white is for facts and links.
+- The opening spells the starting cash with one star in five, and the final cash with all of them.
+- The timeline is red through the two losses and turns gold at the first profit.
+- The ranking comes first, then the money, the services, the roles and the timeline.
+- The light around a mouse is smaller and plain.
+- Stars move away from a finger or a mouse, and a tap sends a ripple through them.
+- Each month lights up as the timeline reaches it, and each rank is stamped onto its card.
+- On phones the page is about a quarter of its former length, and its pictures are much lighter.
+- The fonts are smaller, only pictures on screen are drawn, and a slow device draws fewer stars.
+- The terms fold away in the footer. The contact line stays in view.
+- Wording is shorter and more consistent. "Starting cash" and "final cash" match, abbreviations are written out, and every guide to the tools is called a walkthrough.
+- The code is easier to maintain. The styles follow the order of the page with no repeated overrides, the walkthroughs have their own files, names are written in full, and the lessons sit in the page with the rest of the text.
+- The README and both guides describe the new page.
+
+### Fixed
+- On a phone held sideways, the opening text keeps its size and the button stays in view.
+- The Synera Intelligence walkthrough no longer says that the final ranking comes next, and gives the same chance for "No change" in both places.
+- Every walkthrough step works with a screen reader, and faint notes are easier to read.
+
+### Removed
+- The loading screen. The page opens straight away.
+- The rainbow film and tilt on the cards, and the moving shine on the bars.
+- The scroll story, control room, final ranking animation, flip cards, charts and skills section.
 
 ## [1.0.1] - 2026-12-30
 
@@ -52,6 +90,7 @@ First public release.
 - Fonts are self-hosted, so the site makes no third-party requests. No image carries embedded metadata.
 - Other teams' names and results are not shown. Plan details and methods are not disclosed.
 
-[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.1.0
 [1.0.1]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.0.1
 [1.0.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.0.0
