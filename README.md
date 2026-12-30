@@ -92,7 +92,7 @@ Plain HTML, CSS and JavaScript. There is no build step. Open `index.html` in a b
 | Change anything | [Maintenance guide](docs/maintenance-guide.md) |
 | Work with an AI assistant | [Guide for AI assistants](docs/ai-assistant-guide.md) |
 | See what changed | [Changelog](docs/changelog.md) |
-| Check before every release | `python3 scripts/check-before-release.py` |
+| Check before every release | `python3 scripts/check-before-release.py`. GitHub also runs it after every push |
 
 Checked in Chrome at 17 screen sizes from 320 to 1920 pixels wide. An axe-core accessibility audit of the page and every walkthrough step found no violations.
 

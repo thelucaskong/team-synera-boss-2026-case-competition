@@ -44,12 +44,13 @@ A single static page. There is no build step, no framework, no server code, no d
 
 ## 3. Before every release
 
-1. `python3 scripts/check-before-release.py` must say "All checks passed".
+1. `python3 scripts/check-before-release.py` must say "All checks passed". GitHub runs the same check after every push and shows a red cross if it fails.
 2. Open `index.html` in a browser at 375, 820 and 1440 pixels wide. Scroll the whole page and open both walkthroughs. Test Safari as well as Chrome.
 3. Choose the number. Use `1.0.1` for a fix, `1.1.0` for new content and `2.0.0` for a redesign.
 4. Move the Unreleased notes in `docs/changelog.md` under the new number, and update the links at its foot.
 5. Put the same number in the footer of `index.html` and the badge in `README.md`.
-6. Commit, merge into `main`, then publish a GitHub release with a tag such as `v1.0.1`.
+6. Look at `git status` and add files by name. Never add everything at once, and keep test pictures outside this folder.
+7. Commit, merge into `main`, then publish a GitHub release with a tag such as `v1.0.1`.
 
 ## 4. Portraits and privacy
 
@@ -82,7 +83,9 @@ Honest limits: no website can stop a phone's own screenshot or a photo of the sc
 
 - The site is hosted on **GitHub Pages**, from the `main` branch and the root folder, with **Enforce HTTPS** turned on under Settings, then Pages.
 - The site has been tested under a strict Content Security Policy. If it moves to a host that can send security headers, such as Netlify or Cloudflare Pages, add one there.
-- Keep the GitHub account behind two-factor authentication. Protect the `main` branch so changes need a pull request.
+- Keep the GitHub account behind two-factor authentication. A rule named "Protect main" stops anyone from deleting `main` or rewriting its history.
+- Delete a branch once it is merged. Each release keeps its own tag, so nothing is lost.
+- Pull requests, commit messages and release notes are public too. They follow section 6 like any page.
 - The repository's social preview is `assets/images/social-preview.jpg`, set under Settings, then General.
 - The site has no forms, logins, cookies or user input, so the usual web attacks (injection, cross-site scripting, data theft) have nothing to target. Keep it that way: do not add third-party scripts, analytics, embeds or fonts from other servers.
 

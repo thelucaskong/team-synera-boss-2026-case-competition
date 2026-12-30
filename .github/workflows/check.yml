@@ -1,0 +1,16 @@
+# Runs the release check after every push, so nothing slips through if someone forgets.
+name: Release check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install --quiet pillow
+      - run: python3 scripts/check-before-release.py

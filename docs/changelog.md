@@ -5,6 +5,9 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ## [Unreleased]
 
+### Added
+- GitHub runs the release check after every push. The check also looks for unexpected file types and very large files.
+
 ## [1.2.0] - 2026-12-30
 
 Answers for employers, and a new share picture.

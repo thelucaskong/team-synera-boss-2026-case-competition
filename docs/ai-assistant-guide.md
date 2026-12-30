@@ -27,7 +27,8 @@ A static, single-page portfolio site about Team Synera's run in the BOSS 2026 ca
 6. Never reveal individual team members' votes, original plan names or personal contact details.
 7. Never change a figure unless the person asking supplies the source. All figures come from the game's own screens.
 8. Never undo a redaction in a screenshot or replace it with a CSS blur. Redactions are painted into the image files.
-9. Do not commit zip files or anything from outside this folder.
+9. Do not commit zip files, test pictures or anything from outside this folder. Save test output elsewhere, add files by name and read `git status` before each commit.
+10. Pull requests, commit messages and release notes are public. The rules above apply to them too. Name no product used to build the site.
 
 ## House style for visible text
 
