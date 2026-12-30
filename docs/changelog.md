@@ -5,6 +5,10 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-30
+
+Clearer colours, real buttons for the walkthroughs and the dates of the competition.
+
 ### Changed
 - Seven small stars take the place of the arrow beside each walkthrough link, one for each step. They light up in order.
 - Each tool has its own colour. The workbook has the purple and gold of its cover, and Synera Intelligence has blue. The walkthrough links are now filled buttons in those colours, at the same height.
@@ -102,7 +106,8 @@ First public release.
 - Fonts are self-hosted, so the site makes no third-party requests. No image carries embedded metadata.
 - Other teams' names and results are not shown. Plan details and methods are not disclosed.
 
-[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.1.1
 [1.1.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.1.0
 [1.0.1]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.0.1
 [1.0.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.0.0
