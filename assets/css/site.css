@@ -1322,20 +1322,22 @@ summary {
     radial-gradient(120% 60% at 0% 100%, var(--glow), transparent 70%),
     linear-gradient(160deg, #10131f, #080a11 70%);
   border: 1px solid var(--edge);
-  padding: 12px 14px 6px;
+  padding: 12px 14px 14px;
   overflow: hidden;
 }
 /* each tool has its own colours: the purple and gold of the workbook's cover, and the blue of
    the Synera Intelligence walkthrough */
 .tool.workbook {
-  --from: #a66bff;
-  --to: #ffc23d;
+  --button: #6526c4;
+  --from: #d9bcff;
+  --to: #ffc845;
   --edge: #5b3f8c;
   --glow: rgba(125, 60, 220, 0.28);
 }
 .tool.intelligence {
-  --from: #5479ff;
-  --to: #a9ccff;
+  --button: #2555d8;
+  --from: #9fbcff;
+  --to: #ffffff;
   --edge: #35579a;
   --glow: rgba(70, 120, 255, 0.25);
 }
@@ -1352,18 +1354,29 @@ summary {
   transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 .tool p {
-  margin: 6px 0 0;
+  margin: 6px 0 16px;
   color: var(--ink2);
   font-size: 15.5px;
 }
 .tool .go {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
   margin-top: auto;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: var(--button);
   font: 600 16px/1 var(--disp);
   color: #fff;
+  transition: filter 0.2s;
+}
+.tool:hover .go {
+  filter: brightness(1.18);
+}
+.tool:active .go {
+  filter: brightness(0.88);
 }
 /* one star for each of the seven steps. They light up in order */
 .seven-stars {
@@ -1436,12 +1449,18 @@ summary {
     line-height: 1.45;
   }
   .tool {
-    padding: 8px 10px 2px;
+    padding: 8px 10px 10px;
   }
   .tool .go {
     white-space: nowrap;
-    font-size: 13.5px;
-    gap: 5px;
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 14px;
+    gap: 7px;
+  }
+  .seven-stars {
+    width: 46px;
+    height: 17px;
   }
 }
 @media (hover: hover) {
@@ -1452,11 +1471,13 @@ summary {
 
 @media (max-width: 350px) {
   .tool .go {
-    gap: 6px;
+    padding: 0 4px;
+    gap: 5px;
+    font-size: 13px;
   }
   .seven-stars {
-    width: 35px;
-    height: 13px;
+    width: 27px;
+    height: 10px;
   }
 }
 

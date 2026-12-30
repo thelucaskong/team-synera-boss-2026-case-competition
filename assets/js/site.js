@@ -60,7 +60,7 @@
   const GLOSSARY = {
     boss: [
       "BOSS",
-      "An online business simulation competition run by Revas for university teams. Each team runs a virtual company, one month per round.",
+      "An online competition for university teams, run by Revas. It lasted over five weeks, from 5 November to 13 December 2026. Each of the six rounds stood for one month in the life of a virtual company.",
     ],
     sim: [
       "Business simulation",
