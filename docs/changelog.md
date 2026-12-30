@@ -5,6 +5,10 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-30
+
+Answers for employers, and a new share picture.
+
 ### Added
 - Each role result has one line that says what happened behind the number.
 - Each team card links to the results of that person's role.
@@ -116,7 +120,8 @@ First public release.
 - Fonts are self-hosted, so the site makes no third-party requests. No image carries embedded metadata.
 - Other teams' names and results are not shown. Plan details and methods are not disclosed.
 
-[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.2.0
 [1.1.1]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.1.1
 [1.1.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.1.0
 [1.0.1]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.0.1
