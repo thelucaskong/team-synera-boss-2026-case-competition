@@ -6,7 +6,7 @@
 
 ### [Visit the site](https://thelucaskong.github.io/team-synera-boss-2026-case-competition/)
 
-![Version 1.2.0](https://img.shields.io/badge/version-1.2.0-f0a91c) ![Licence: all rights reserved](https://img.shields.io/badge/licence-all%20rights%20reserved-555) ![No tracking](https://img.shields.io/badge/tracking-none-3ecf8e) ![No dependencies](https://img.shields.io/badge/dependencies-none-8fb4ff)
+![Version 1.2.1](https://img.shields.io/badge/version-1.2.1-f0a91c) ![Licence: all rights reserved](https://img.shields.io/badge/licence-all%20rights%20reserved-555) ![No tracking](https://img.shields.io/badge/tracking-none-3ecf8e) ![No dependencies](https://img.shields.io/badge/dependencies-none-8fb4ff)
 
 ## The results
 

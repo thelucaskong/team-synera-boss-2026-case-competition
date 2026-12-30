@@ -5,6 +5,10 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-30
+
+A safer page and a repository that checks itself.
+
 ### Added
 - GitHub runs the release check after every push. The check also looks for unexpected file types and very large files.
 - The page may load only its own files. A browser now blocks any other script, picture or connection.
@@ -134,7 +138,8 @@ First public release.
 - Fonts are self-hosted, so the site makes no third-party requests. No image carries embedded metadata.
 - Other teams' names and results are not shown. Plan details and methods are not disclosed.
 
-[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.2.1
 [1.2.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.2.0
 [1.1.1]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.1.1
 [1.1.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.1.0
