@@ -12,6 +12,7 @@
  *   Blue grey    var(--peer)  costs, rivals and earlier months
  *   Red          var(--bad)   a loss
  *   White        #fff         facts, and things to tap
+ *   Each tool has its own pair, set in part 9: purple to gold, and blue
  *
  * FONTS, stored in assets/fonts so that no page loads anything from another server
  *   Barlow       var(--disp)  headings, labels and numbers
@@ -1314,12 +1315,29 @@ summary {
 .tool {
   color: inherit;
   text-decoration: none;
-  display: block;
+  display: flex;
+  flex-direction: column;
   border-radius: 10px;
-  background: linear-gradient(160deg, #10131f, #080a11 70%);
-  border: 1px solid var(--line2);
+  background:
+    radial-gradient(120% 60% at 0% 100%, var(--glow), transparent 70%),
+    linear-gradient(160deg, #10131f, #080a11 70%);
+  border: 1px solid var(--edge);
   padding: 12px 14px 6px;
   overflow: hidden;
+}
+/* each tool has its own colours: the purple and gold of the workbook's cover, and the blue of
+   the Synera Intelligence walkthrough */
+.tool.workbook {
+  --from: #a66bff;
+  --to: #ffc23d;
+  --edge: #5b3f8c;
+  --glow: rgba(125, 60, 220, 0.28);
+}
+.tool.intelligence {
+  --from: #5479ff;
+  --to: #a9ccff;
+  --edge: #35579a;
+  --glow: rgba(70, 120, 255, 0.25);
 }
 .tool img {
   display: block;
@@ -1339,19 +1357,67 @@ summary {
   font-size: 15.5px;
 }
 .tool .go {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  gap: 10px;
   min-height: 44px;
-  gap: 8px;
+  margin-top: auto;
   font: 600 16px/1 var(--disp);
   color: #fff;
 }
-.tool .go i {
-  font-style: normal;
-  transition: transform 0.2s;
+/* one star for each of the seven steps. They light up in order */
+.seven-stars {
+  flex: none;
+  width: 54px;
+  height: 20px;
+  overflow: visible;
 }
-.tool:hover .go i {
-  transform: translateX(4px);
+.seven-stars polyline {
+  fill: none;
+  stroke: var(--to);
+  stroke-width: 0.8;
+  opacity: 0.45;
+}
+.seven-stars circle,
+.seven-stars path {
+  fill: var(--to);
+  fill: color-mix(in srgb, var(--to) calc(var(--n) * 16.6%), var(--from));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: step 4.2s calc(var(--n) * 0.35s) infinite backwards;
+}
+.seven-stars :nth-child(2) {
+  --n: 0;
+}
+.seven-stars :nth-child(3) {
+  --n: 1;
+}
+.seven-stars :nth-child(4) {
+  --n: 2;
+}
+.seven-stars :nth-child(5) {
+  --n: 3;
+}
+.seven-stars :nth-child(6) {
+  --n: 4;
+}
+.seven-stars :nth-child(7) {
+  --n: 5;
+}
+.seven-stars :nth-child(8) {
+  --n: 6;
+}
+@keyframes step {
+  0%,
+  24%,
+  100% {
+    opacity: 0.85;
+    transform: none;
+  }
+  8% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
 }
 @media (max-width: 700px) {
   .tools {
@@ -1381,6 +1447,16 @@ summary {
 @media (hover: hover) {
   .tool:hover img {
     transform: scale(1.025);
+  }
+}
+
+@media (max-width: 350px) {
+  .tool .go {
+    gap: 6px;
+  }
+  .seven-stars {
+    width: 35px;
+    height: 13px;
   }
 }
 

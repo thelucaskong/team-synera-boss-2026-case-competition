@@ -38,7 +38,7 @@ A single static page. There is no build step, no framework, no server code, no d
 
 **House style for visible text.** Short, plain sentences in the third person ("the team", "Synera"). British English. No semicolons, no "|" and no "·". Write "of ten" for the market and "of 84" for the world.
 
-**Colours.** Gold is Synera and what it gained. Blue grey is costs, rivals and earlier months. Red is a loss. White is for facts and things to tap. In the Synera Intelligence walkthrough, blue takes the place of gold.
+**Colours.** Gold is Synera and what it gained. Blue grey is costs, rivals and earlier months. Red is a loss. White is for facts and things to tap. Each tool card has its own colours, purple to gold for the workbook and blue for Synera Intelligence. In the Synera Intelligence walkthrough, blue takes the place of gold.
 
 **Effects.** Each one shows something about the result, such as the width of a river branch. If a new effect says nothing, leave it out. Every effect must show its final state when a visitor asks for reduced motion.
 

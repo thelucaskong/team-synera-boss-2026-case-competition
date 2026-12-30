@@ -5,6 +5,13 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ## [Unreleased]
 
+### Changed
+- Seven small stars take the place of the arrow beside each walkthrough link, one for each step. They light up in order.
+- Each tool has its own colour. The workbook has the purple and gold of its cover, and Synera Intelligence has blue. The two links now sit at the same height.
+
+### Removed
+- The note about the simulation under the impact section. The opening already says it.
+
 ### Fixed
 - On narrow screens, the step dots in a walkthrough no longer overlap the step name.
 
