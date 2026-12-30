@@ -5,6 +5,12 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ## [Unreleased]
 
+### Changed
+- The README and guides are shorter, and describe privacy steps only as far as a maintainer needs.
+
+### Removed
+- Two helper scripts that the repository did not need.
+
 ## [1.2.1] - 2026-12-30
 
 A safer page and a repository that checks itself.

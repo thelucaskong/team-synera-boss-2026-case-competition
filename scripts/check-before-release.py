@@ -52,7 +52,7 @@ def fail(msg):
 for p in files(IMG_EXT):
     r = rel(p).replace("\\", "/")
     if "/team/" in r or re.search(r"(portrait|headshot|profile|louie|anita|lucas|william)", r, re.I):
-        fail(f"Possible portrait image file: {r}. Encode it with scripts/encode-portraits.py instead.")
+        fail(f"Possible portrait image file: {r}. Take it out. Pictures of people never belong here.")
 
 # 2. No metadata in images.
 try:

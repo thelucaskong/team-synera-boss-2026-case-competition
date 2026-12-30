@@ -63,12 +63,9 @@ All three voted on every decision, so the results belong to the team. Their supe
 
 ## Privacy
 
-- **Portraits are not published as image files.** They are stored in encoded form and drawn only for people browsing the page. They cannot be saved, dragged or printed, and they blur when the page is hidden.
-- **Screenshots are redacted in the files themselves.** Confidential areas are painted over and marked "Confidential", so the files here show exactly what the site shows.
-- **Nothing private is described.** Other teams are not named, and the methods behind Synera Intelligence are not explained.
-- **Visitors are not tracked.** There are no cookies, no analytics and no requests to other servers.
+For privacy reasons, the team's photos are not published as image files, and parts of the tool screenshots are painted over. The files here show exactly what the site shows.
 
-No website can stop a phone's own screenshot. These measures stop automated collection and casual copying, and the licence covers the rest.
+Visitors are not tracked. There are no cookies, no analytics and no requests to other servers.
 
 ## For maintainers
 
@@ -79,12 +76,12 @@ Plain HTML, CSS and JavaScript. There is no build step. Open `index.html` in a b
 ├── 404.html        the page for a broken link
 ├── assets/         everything the website loads
 │   ├── css/        the page and the walkthroughs
-│   ├── js/         the page, the walkthroughs and the encoded portraits
+│   ├── js/         the page, the walkthroughs and the portraits
 │   ├── fonts/      Barlow, Inter and Michroma, with their licences
 │   ├── icons/      the Team Synera logo
 │   └── images/     tool screenshots and the share picture
 ├── docs/           guides, version history and the pictures in this README
-└── scripts/        three small helpers in Python 3
+└── scripts/        the release check, in Python 3
 ```
 
 | To | Read or run |

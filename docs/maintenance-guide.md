@@ -12,11 +12,9 @@ A single static page. There is no build step, no framework, no server code, no d
 | `assets/css/site.css` | The look of the page, one part for each section in the same order. Opens with a guide to colours, fonts and screen sizes. |
 | `assets/js/site.js` | How the page behaves, in 14 numbered sections. Opens with a list of where things are. |
 | `assets/css/walkthroughs.css` and `assets/js/walkthroughs.js` | The two walkthroughs. They stand apart from the page, so they can move to another site. |
-| `assets/js/portraits.js` | The four portraits, encoded. Never edit by hand. |
+| `assets/js/portraits.js` | The four portraits. Never open or edit. |
 | `assets/images/` | Workbook and Synera Intelligence screenshots, already redacted. |
 | `scripts/check-before-release.py` | Pre-release checks. Run before every commit. |
-| `scripts/encode-portraits.py` | Rebuilds `portraits.js` when a portrait changes. |
-| `scripts/set-site-address.py` | Adds the live address so shared links show the Team Synera card. |
 | `docs/changelog.md` | Version history. |
 | `404.html` | The page shown for a broken link. Self-contained. |
 
@@ -56,20 +54,13 @@ A single static page. There is no build step, no framework, no server code, no d
 
 For privacy reasons, the site ships no image file of a person.
 
-- The portraits are stored in `portraits.js` as encoded data, not as an image format.
-- `site.js` section 13 decodes and draws them on a canvas only for a visitor browsing the page: after a real pointer, touch, wheel or key input, near the team section, and never in an automated browser.
-- Drawn portraits cannot be exported with the usual canvas calls. A shield blocks "Save image", drag and long-press. Portraits are hidden when printed.
-- On a computer, portraits, names and titles blur when a screenshot shortcut starts or the page loses focus.
-- On phones and tablets, portraits blur whenever the page is hidden, so the app switcher never shows them. Phones take screenshots outside the browser and never tell the page, so no website can blur a phone screenshot.
-
-To replace a portrait: prepare a square 520 by 520 JPEG with the faint "© TEAM SYNERA" mark, keep it in a folder outside the repository, then run `python3 scripts/encode-portraits.py /path/to/folder`. Never commit a plain portrait. Once a file is in a repository's history, it stays there even after deletion.
-
-Honest limits: no website can stop a phone's own screenshot or a photo of the screen. Someone who reads the code can decode the portraits by hand. The measures stop automated collection and casual copying.
+- Never add a picture of a person to this repository. A file stays in the history even after it is deleted.
+- Never open, edit or change `portraits.js` or section 13 of `site.js`.
+- To replace a portrait, ask Lucas Kong. The steps are kept outside this repository.
 
 ## 5. Screenshots: how confidential parts are hidden
 
 - Confidential areas are replaced in the image file itself with plain colour, then labelled "Confidential". Nothing is hidden with CSS, so the file on GitHub shows exactly what the website shows.
-- Each redaction was tested against deblurring and text recognition.
 - To add a screenshot: redact in an image editor by painting over the area (do not blur), export a fresh JPEG with no metadata, then run `scripts/check-before-release.py`.
 
 ## 6. What must never appear
@@ -91,6 +82,6 @@ Honest limits: no website can stop a phone's own screenshot or a photo of the sc
 
 ## 8. Known limits and ideas for later
 
-- Link previews need the live address. If the site moves, run `python3 scripts/set-site-address.py NEW-ADDRESS OWNER/REPOSITORY` and commit the result.
+- Link previews need the live address. If the site moves, replace the old address in the head of `index.html`, in `README.md` and in the links at the foot of the changelog.
 - The page is in English only.
-- If the team wants the portraits off the public site entirely, replace them with initials. The canvas code in section 13 already draws a placeholder.
+- If the team wants the portraits off the public site entirely, replace them with initials.

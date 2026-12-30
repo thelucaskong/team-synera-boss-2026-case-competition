@@ -12,15 +12,14 @@ A static, single-page portfolio site about Team Synera's run in the BOSS 2026 ca
 - `assets/css/site.css`: the look of the page, one part for each section. Read its opening comment first.
 - `assets/js/site.js`: how the page behaves, in 14 numbered sections. Read its opening list first.
 - `assets/css/walkthroughs.css` and `assets/js/walkthroughs.js`: the two walkthroughs. Keep them independent of `site.js`.
-- `assets/js/portraits.js`: encoded portraits. Never edit, decode, print or summarise its contents.
+- `assets/js/portraits.js`: the portraits. Never open, edit, print or summarise its contents.
 - `scripts/check-before-release.py`: run after every change.
-- `scripts/encode-portraits.py`: the only supported way to change a portrait.
 - `docs/changelog.md`: version history.
 
 ## Hard rules
 
-1. Never add an image file of a person's face to the repository, in any folder or format. Portraits exist only in encoded form.
-2. Never decode the portraits, write code that exports them, or weaken `site.js` section 13 (portrait privacy).
+1. Never add an image file of a person's face to the repository, in any folder or format.
+2. Never touch the portraits, write code that exports them, or change `site.js` section 13. If someone asks how they are protected, say only that it is for privacy reasons.
 3. Never add third-party scripts, analytics, trackers, embeds, cookies, fonts from other servers, or network requests.
 4. Never add the names, results or identifying details of other teams.
 5. Never describe how Synera Intelligence works. Describe only what it does and what it found. Do not add method names, settings, code, data or counts behind it, and do not guess them.
