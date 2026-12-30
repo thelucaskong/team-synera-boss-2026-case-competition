@@ -17,6 +17,7 @@ Every check protects one of the site's promises:
      or ID that is gone, no script looks for an ID that is not there, and no
      ID is used twice.
   8. The footer, the README badge and the changelog give the same version.
+  9. Nothing extra in the main folder, and every image is in use.
 The script exits with code 1 if anything fails, so it can also run in CI.
 """
 import os
@@ -141,6 +142,15 @@ newest = re.search(r"^## \[(\d+\.\d+\.\d+)\]", read("docs", "changelog.md"), re.
 versions = {m.group(1) if m else "missing" for m in (footer, badge, newest)}
 if len(versions) > 1:
     fail(f"The footer, README and changelog give different versions: {sorted(versions)}")
+
+# 9. Nothing extra in the main folder, and every image is in use.
+EXPECTED = {".git", ".gitignore", ".nojekyll", "404.html", "LICENSE", "README.md", "index.html", "assets", "docs", "scripts"}
+for n in sorted(set(os.listdir(ROOT)) - EXPECTED - {".DS_Store", "node_modules"}):
+    fail(f"Unexpected item in the main folder: {n}")
+users = html + "".join(scripts.values()) + "".join(open(p, encoding="utf-8").read() for p in files((".md",)))
+for p in files(IMG_EXT):
+    if os.path.basename(p) not in users:
+        fail(f"Image is not used anywhere: {rel(p)}")
 
 if problems:
     print("FAILED")

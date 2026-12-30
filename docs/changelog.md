@@ -18,6 +18,13 @@ Answers for employers, and a new share picture.
 - "Website positioning" reads "search ranking (SEO)", which more people know.
 - The first lesson is open, so visitors see that the others open too.
 - The picture shown when the link is shared matches the page, with 7th in stars.
+- The README is shorter. It leads with the results and the team, then the tour, privacy and maintenance.
+- The release check also looks for files that do not belong in the repository.
+
+### Removed
+- One screenshot that the site no longer used.
+- Test pictures added to the main folder by mistake in 1.1.1. They showed only the public page.
+- `robots.txt`, which had no effect at this address. The page's own robots tag still asks search engines not to index its images.
 
 ## [1.1.1] - 2026-12-30
 

@@ -11,3 +11,8 @@ node_modules/
 # Plain portrait files must never be committed. Keep them outside this folder.
 portraits/
 *.heic
+
+# Test pictures. Images belong in assets/images or docs/readme-images.
+/*.png
+/*.jpg
+/*.jpeg

@@ -1,4 +1,0 @@
-# Privacy: personal images on this site are not for indexing or collection.
-User-agent: *
-Allow: /
-Disallow: /assets/js/portraits.js
