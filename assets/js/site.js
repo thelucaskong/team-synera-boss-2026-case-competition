@@ -27,6 +27,9 @@
   const $ = (id) => document.getElementById(id);
   const red = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  // words in the page's own language, from assets/js/languages. English needs no file
+  const t = (s, v = {}) =>
+    ((window.SYNERA_TEXT || {})[s] || s).replace(/\{(\w)\}/g, (m, k) => (k in v ? v[k] : m));
   let VH = innerHeight,
     VW = innerWidth;
   const setVH = () => document.documentElement.style.setProperty("--vh", VH / 100 + "px");
@@ -71,7 +74,7 @@
   function showTip(el) {
     const d = GLOSSARY[el.dataset.g];
     if (!d) return;
-    tip.innerHTML = `<b>${d[0]}</b>${d[1]}`;
+    tip.innerHTML = `<b>${t(d[0])}</b>${t(d[1])}`;
     tip.style.display = "block";
     const r = el.getBoundingClientRect(),
       w = tip.offsetWidth,
@@ -534,7 +537,7 @@
       cur = to = i;
       t0 = 0;
       if (red) draw(1);
-      cap.textContent = PLACES[i];
+      cap.textContent = t(PLACES[i]);
       box.classList.toggle("auto", auto);
       bs.forEach((b, k) => {
         b.classList.toggle("on", k === i);
@@ -661,16 +664,14 @@
     // each word rises on its own and keeps its colour
     let i = 0;
     el.innerHTML = [...el.childNodes]
-      .flatMap((n) =>
-        n.textContent
-          .split(" ")
-          .filter(Boolean)
-          .map(
-            (w) =>
-              `<span class="word ${n.className || ""}"><span style="transition-delay:${i++ * 70}ms">${w}</span></span>`,
-          ),
+      .map((n) =>
+        n.textContent.replace(
+          /\S+/g,
+          (w) =>
+            `<span class="word ${n.className || ""}"><span style="transition-delay:${i++ * 70}ms">${w}</span></span>`,
+        ),
       )
-      .join(" ");
+      .join("");
   });
   const io = new IntersectionObserver(
     (es) =>
@@ -1024,13 +1025,31 @@
   // links that open a new tab say so
   document.querySelectorAll('a[target="_blank"]').forEach((a) => {
     if (a.hasAttribute("aria-label"))
-      a.setAttribute("aria-label", a.getAttribute("aria-label") + " (opens in a new tab)");
+      a.setAttribute("aria-label", a.getAttribute("aria-label") + " " + t("(opens in a new tab)"));
     else
       a.insertAdjacentHTML(
         "beforeend",
-        '<span class="visually-hidden"> (opens in a new tab)</span>',
+        `<span class="visually-hidden"> ${t("(opens in a new tab)")}</span>`,
       );
   });
+  // the language menu keeps the reader's place, and closes on a tap elsewhere
+  {
+    const menu = document.querySelector(".language");
+    menu.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => {
+        const here = document.querySelector("#nav a.on");
+        a.hash = here ? here.hash : "";
+      }),
+    );
+    document.addEventListener("click", (e) => {
+      if (!menu.contains(e.target)) menu.open = false;
+    });
+    menu.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      menu.open = false;
+      menu.firstElementChild.focus();
+    });
+  }
   // the star figures are traced from the heading font, so wait for it, but not for long
   Promise.race([
     document.fonts ? document.fonts.load("800 100px Barlow") : null,

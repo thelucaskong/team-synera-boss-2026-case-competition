@@ -14,6 +14,9 @@ A single static page. There is no build step, no framework, no server code, no d
 | `assets/css/walkthroughs.css` and `assets/js/walkthroughs.js` | The two walkthroughs. They stand apart from the page, so they can move to another site. |
 | `assets/js/portraits.js` | The four portraits. Never open or edit. |
 | `assets/images/` | Workbook and Synera Intelligence screenshots, already redacted. |
+| `assets/js/languages/` | The Traditional Chinese and Korean words, beside the English they replace. |
+| `zh-Hant/` and `ko/` | The two pages in other languages. Written by a script. Never edit by hand. |
+| `scripts/build-languages.py` | Writes those two pages from `index.html`. |
 | `scripts/check-before-release.py` | Pre-release checks. Run before every commit. |
 | `docs/changelog.md` | Version history. |
 | `404.html` | The page shown for a broken link. Self-contained. |
@@ -22,7 +25,7 @@ A single static page. There is no build step, no framework, no server code, no d
 
 | To change | Do this |
 |---|---|
-| A sentence on the page | Edit `index.html` |
+| A sentence on the page | Edit `index.html`, change the same sentence in both files in `assets/js/languages/`, then run `python3 scripts/build-languages.py`. Ask someone who speaks the language to read it. |
 | A figure | Change it everywhere it appears. Search the number across `index.html`, both scripts and `README.md`. A bar has its width beside its figure. Every figure must come from the game's own screens. |
 | The two sums in the opening | `site.js` section 5, `MONEY` |
 | The line under each ranking | `site.js` section 6, `PLACES`, and the first one in `index.html` |
@@ -39,6 +42,8 @@ A single static page. There is no build step, no framework, no server code, no d
 **Colours.** Gold is Synera, by name or by star, and what it gained. In a heading, colour only the words that name Synera or give a result, with the classes `gain` and `loss`. Most text stays white, so the rest stands out. Blue grey is costs, rivals and earlier months. Red is a loss. White is for facts and things to tap. Each tool card has its own colours, purple to gold for the workbook and blue for Synera Intelligence. In the Synera Intelligence walkthrough, blue takes the place of gold.
 
 **Effects.** Each one shows something about the result, such as the width of a river branch. If a new effect says nothing, leave it out. Every effect must show its final state when a visitor asks for reduced motion.
+
+**Languages.** Name the language, never a place, and use no flags. The menu lists English, 繁體中文 and 한국어 in that order. Names of people, the business school and the two tools stay in English.
 
 ## 3. Before every release
 
@@ -82,6 +87,6 @@ For privacy reasons, the site ships no image file of a person.
 
 ## 8. Known limits and ideas for later
 
-- Link previews need the live address. If the site moves, replace the old address in the head of `index.html`, in `README.md` and in the links at the foot of the changelog.
-- The page is in English only.
+- Link previews need the live address. If the site moves, replace the old address in the head of `index.html`, then build the languages again. Replace it too in `README.md` and in the links at the foot of the changelog.
+- Chinese and Korean use the fonts on the visitor's own device, so letters look slightly different on each one. The pictures of the tools stay in English.
 - If the team wants the portraits off the public site entirely, replace them with initials.

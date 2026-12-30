@@ -19,10 +19,12 @@ Every check protects one of the site's promises:
   8. The footer, the README badge and the changelog give the same version.
   9. Nothing extra anywhere: only expected files in the main folder, only
      expected file types, no very large file, and every image is in use.
+  10. The Chinese and Korean pages are complete and match index.html.
 The script exits with code 1 if anything fails, so it can also run in CI.
 """
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -145,7 +147,7 @@ if len(versions) > 1:
     fail(f"The footer, README and changelog give different versions: {sorted(versions)}")
 
 # 9. Nothing extra. This catches test pictures and downloads before they are published.
-EXPECTED = {".git", ".github", ".gitignore", ".nojekyll", "404.html", "LICENSE", "README.md", "index.html", "assets", "docs", "scripts"}
+EXPECTED = {".git", ".github", ".gitignore", ".nojekyll", "404.html", "LICENSE", "README.md", "index.html", "assets", "docs", "ko", "scripts", "zh-Hant"}
 for n in sorted(set(os.listdir(ROOT)) - EXPECTED - {".DS_Store", "node_modules"}):
     fail(f"Unexpected item in the main folder: {n}")
 ALLOWED = (".html", ".css", ".js", ".md", ".txt", ".py", ".yml", ".svg", ".jpg", ".png", ".ico", ".woff2")
@@ -158,6 +160,15 @@ users = html + "".join(scripts.values()) + "".join(open(p, encoding="utf-8").rea
 for p in files(IMG_EXT):
     if os.path.basename(p) not in users:
         fail(f"Image is not used anywhere: {rel(p)}")
+
+# 10. The other languages are complete, up to date and follow the same house style.
+done = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build-languages.py"), "--check"], capture_output=True, text=True)
+for line in done.stdout.splitlines() + done.stderr.splitlines()[-1:]:
+    fail(line.strip(" -"))
+for code in ("zh-Hant", "ko"):
+    words = read("assets", "js", "languages", code + ".js").split("window.SYNERA_TEXT", 1)[-1].rsplit(";", 1)[0]
+    for ch in re.findall("[；｜·・]", words):
+        fail(f"{code}: separator not used in this house style: {ch}")
 
 if problems:
     print("FAILED")

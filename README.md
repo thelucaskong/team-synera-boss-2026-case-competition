@@ -6,7 +6,9 @@
 
 ### [Visit the site](https://thelucaskong.github.io/team-synera-boss-2026-case-competition/)
 
-![Version 1.2.1](https://img.shields.io/badge/version-1.2.1-f0a91c) ![Licence: all rights reserved](https://img.shields.io/badge/licence-all%20rights%20reserved-555) ![No tracking](https://img.shields.io/badge/tracking-none-3ecf8e) ![No dependencies](https://img.shields.io/badge/dependencies-none-8fb4ff)
+In English, [繁體中文](https://thelucaskong.github.io/team-synera-boss-2026-case-competition/zh-Hant/) and [한국어](https://thelucaskong.github.io/team-synera-boss-2026-case-competition/ko/)
+
+![Version 1.3.0](https://img.shields.io/badge/version-1.3.0-f0a91c) ![Licence: all rights reserved](https://img.shields.io/badge/licence-all%20rights%20reserved-555) ![No tracking](https://img.shields.io/badge/tracking-none-3ecf8e) ![No dependencies](https://img.shields.io/badge/dependencies-none-8fb4ff)
 
 ## The results
 
@@ -73,15 +75,16 @@ Plain HTML, CSS and JavaScript. There is no build step. Open `index.html` in a b
 
 ```
 ├── index.html      the website, one page
+├── zh-Hant/ ko/    the same page in 繁體中文 and 한국어
 ├── 404.html        the page for a broken link
 ├── assets/         everything the website loads
 │   ├── css/        the page and the walkthroughs
-│   ├── js/         the page, the walkthroughs and the portraits
+│   ├── js/         the page, the walkthroughs, the languages and the portraits
 │   ├── fonts/      Barlow, Inter and Michroma, with their licences
 │   ├── icons/      the Team Synera logo
 │   └── images/     tool screenshots and the share picture
 ├── docs/           guides, version history and the pictures in this README
-└── scripts/        the release check, in Python 3
+└── scripts/        the release check and the language builder, in Python 3
 ```
 
 | To | Read or run |

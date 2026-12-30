@@ -13,6 +13,7 @@ A static, single-page portfolio site about Team Synera's run in the BOSS 2026 ca
 - `assets/js/site.js`: how the page behaves, in 14 numbered sections. Read its opening list first.
 - `assets/css/walkthroughs.css` and `assets/js/walkthroughs.js`: the two walkthroughs. Keep them independent of `site.js`.
 - `assets/js/portraits.js`: the portraits. Never open, edit, print or summarise its contents.
+- `assets/js/languages/`: the Traditional Chinese and Korean words. `zh-Hant/` and `ko/` are written by `scripts/build-languages.py`. Never edit them by hand.
 - `scripts/check-before-release.py`: run after every change.
 - `docs/changelog.md`: version history.
 
@@ -44,9 +45,10 @@ British English. Short, plain sentences in the third person ("the team", "Synera
 ## How to work
 
 1. Read the opening comment of any file before editing it.
-2. Make the smallest change that does the job. Keep the existing section numbering and comments up to date.
-3. Run `python3 scripts/check-before-release.py`. It must print "All checks passed".
-4. Check the page at 375 px, 820 px and 1440 px wide if layout changed.
-5. Record the change under "Unreleased" in `docs/changelog.md`.
+2. If the English changes, change both languages and run `python3 scripts/build-languages.py`.
+3. Make the smallest change that does the job. Keep the existing section numbering and comments up to date.
+4. Run `python3 scripts/check-before-release.py`. It must print "All checks passed".
+5. Check the page at 375 px, 820 px and 1440 px wide if layout changed.
+6. Record the change under "Unreleased" in `docs/changelog.md`.
 
 If a request conflicts with a hard rule, stop and explain the conflict to the person instead of working around it.

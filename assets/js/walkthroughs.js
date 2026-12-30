@@ -20,12 +20,15 @@
   const $ = (id) => document.getElementById(id),
     red = matchMedia("(prefers-reduced-motion:reduce)").matches,
     clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  // words in the page's own language, from assets/js/languages. English needs no file
+  const t = (s, v = {}) =>
+    ((window.SYNERA_TEXT || {})[s] || s).replace(/\{(\w)\}/g, (m, k) => (k in v ? v[k] : m));
 
   /* ========== 2  Full-size pictures */
   let lbBack = null;
   const openLB = (src) => {
     const f = document.querySelector(`[data-full="${src}"] img`);
-    $("lbi").alt = f && f.alt ? f.alt : "Screenshot, full size";
+    $("lbi").alt = f && f.alt ? f.alt : t("Screenshot, full size");
     $("lbi").src = src;
     lbBack = document.activeElement;
     $("lb").classList.add("on");
@@ -52,10 +55,11 @@
   /* ========== 3  Decision card: three picks show how the team would settle it */
   const OPT = ["A", "B", "C"],
     pick = ["B", "B", "C"];
-  $("seats").innerHTML = ["Member 1", "Member 2", "Member 3"]
+  $("seats").innerHTML = [1, 2, 3]
+    .map((n) => t("Member {n}", { n }))
     .map(
       (c, i) =>
-        `<div class="seat"><span>${c}</span><div>${OPT.map((o) => `<button type="button" data-s="${i}" data-o="${o}" aria-label="Supplier ${o}">${o}</button>`).join("")}</div></div>`,
+        `<div class="seat"><span>${c}</span><div>${OPT.map((o) => `<button type="button" data-s="${i}" data-o="${o}" aria-label="${t("Supplier {o}", { o })}">${o}</button>`).join("")}</div></div>`,
     )
     .join("");
   function verdict() {
@@ -65,13 +69,14 @@
     const n = new Set(pick).size,
       v = $("verdict");
     v.className = "verdict " + (n === 1 ? "u" : n === 2 ? "m" : "d");
-    v.querySelector("b").textContent = n === 1 ? "Unanimous" : n === 2 ? "Majority" : "Discuss";
-    v.querySelector("span").textContent =
+    v.querySelector("b").textContent = t(n === 1 ? "Unanimous" : n === 2 ? "Majority" : "Discuss");
+    v.querySelector("span").textContent = t(
       n === 1
         ? "All three agree. The card is settled."
         : n === 2
           ? "Two agree. The odd pick is flagged for the meeting."
-          : "No two picks match. The team talks it through and settles it together.";
+          : "No two picks match. The team talks it through and settles it together.",
+    );
   }
   $("seats").addEventListener("click", (e) => {
     const b = e.target.closest("button");
@@ -86,7 +91,7 @@
     {
       r: "April",
       q: "Chance of finishing 1st in the market",
-      e: "Synera Intelligence, version 1",
+      e: "Synera Intelligence, version {n}",
       team: 1,
       pl: [
         ["Plan A", "", 78],
@@ -103,7 +108,7 @@
     {
       r: "May",
       q: "Chance of finishing 1st in the market",
-      e: "Synera Intelligence, version 2",
+      e: "Synera Intelligence, version {n}",
       team: 3,
       pl: [
         ["Plan A", "", 90.8],
@@ -121,7 +126,7 @@
     {
       r: "June",
       q: "Chance of a global top three",
-      e: "Synera Intelligence, version 3",
+      e: "Synera Intelligence, version {n}",
       team: 0,
       pl: [
         ["Plan A", "", 67.2],
@@ -136,19 +141,20 @@
       ],
     },
   ];
+  const planName = (p) => (/^Plan .$/.test(p) ? t("Plan {o}", { o: p.slice(-1) }) : t(p));
   let round = 0,
     plan = 0,
     running = false;
   const seen = new Set();
   $("rtab").innerHTML = ROUNDS.map(
-    (d, i) => `<button type="button" data-i="${i}">${d.r}</button>`,
+    (d, i) => `<button type="button" data-i="${i}">${t(d.r)}</button>`,
   ).join("");
   function drawPlans() {
     const d = ROUNDS[round];
     $("pl").innerHTML = d.pl
       .map((p, i) => {
         const k = round + ":" + i;
-        return `<button type="button" data-i="${i}" class="${i === plan ? "on" : ""}${$("out").classList.contains("on") && i === d.team ? " team" : ""}"><b>${p[0]}</b>${p[1] ? `<small>${p[1]}</small>` : ""}<i class="${seen.has(k) ? "v" : ""}">${seen.has(k) ? p[2] + "%" : "?"}</i></button>`;
+        return `<button type="button" data-i="${i}" class="${i === plan ? "on" : ""}${$("out").classList.contains("on") && i === d.team ? " team" : ""}"><b>${planName(p[0])}</b>${p[1] ? `<small>${t(p[1])}</small>` : ""}<i class="${seen.has(k) ? "v" : ""}">${seen.has(k) ? p[2] + "%" : "?"}</i></button>`;
       })
       .join("");
   }
@@ -158,12 +164,12 @@
     $("rtab")
       .querySelectorAll("button")
       .forEach((b, k) => b.classList.toggle("on", k === i));
-    $("q2").textContent = ROUNDS[i].q;
-    $("eng").textContent = ROUNDS[i].e;
+    $("q2").textContent = t(ROUNDS[i].q);
+    $("eng").textContent = t(ROUNDS[i].e, { n: i + 1 });
     $("out").classList.remove("on");
     $("rev").style.display = "";
     $("pct").textContent = "0%";
-    $("pcs").textContent = "Pick a plan, then tap Show chance";
+    $("pcs").textContent = t("Pick a plan, then tap Show chance");
     drawPlans();
     dialClear();
   }
@@ -177,7 +183,7 @@
     plan = +b.dataset.i;
     drawPlans();
     $("pct").textContent = "0%";
-    $("pcs").textContent = "Ready";
+    $("pcs").textContent = t("Ready");
     dialClear();
   });
   const dial = $("field"),
@@ -222,7 +228,7 @@
     running = true;
     const d = ROUNDS[round],
       p = d.pl[plan][2] / 100;
-    $("pcs").textContent = "Working it out";
+    $("pcs").textContent = t("Working it out");
     const t0 = performance.now(),
       dur = red ? 0 : 1300;
     const step = (now) => {
@@ -234,7 +240,7 @@
       else {
         running = false;
         $("pct").textContent = d.pl[plan][2] + "%";
-        $("pcs").textContent = `${d.pl[plan][0]}, estimated chance`;
+        $("pcs").textContent = t("{p}, estimated chance", { p: planName(d.pl[plan][0]) });
         seen.add(round + ":" + plan);
         drawPlans();
       }
@@ -246,9 +252,9 @@
     d.pl.forEach((_, i) => seen.add(round + ":" + i));
     $("out").classList.add("on");
     $("rev").style.display = "none";
-    $("osm").textContent = d.res[0];
-    $("oh").textContent = d.res[1];
-    $("op").textContent = d.res[2];
+    $("osm").textContent = t(d.res[0]);
+    $("oh").textContent = t(d.res[1]);
+    $("op").textContent = t(d.res[2]);
     drawPlans();
   });
   showRound(2);
@@ -263,11 +269,11 @@
     ["Demand bounces back", [64.3, 59.4, 51.4, 38.3]],
   ];
   $("bel").innerHTML = SCENARIOS.map(
-    (b, i) => `<button type="button" data-i="${i}" aria-pressed="false">${b[0]}</button>`,
+    (b, i) => `<button type="button" data-i="${i}" aria-pressed="false">${t(b[0])}</button>`,
   ).join("");
   $("sb").innerHTML = STRESS_PLANS.map(
     (n, i) =>
-      `<div class="r${i === 0 ? " a" : ""}"><span>${n}</span><div class="t"><i style="width:0"></i></div><b>0%</b></div>`,
+      `<div class="r${i === 0 ? " a" : ""}"><span>${planName(n)}</span><div class="t"><i style="width:0"></i></div><b>0%</b></div>`,
   ).join("");
   function showScenario(i) {
     $("bel")
@@ -327,11 +333,11 @@
     $("tPP").innerHTML = '<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>';
     $("tbar").style.width = "100%";
     const d = TUT[tSet].done;
-    $("tendK").textContent = TUT[tSet].k;
-    $("tendT").textContent = d[0];
-    $("tendP").textContent = d[1];
+    $("tendK").textContent = t(TUT[tSet].k);
+    $("tendT").textContent = t(d[0]);
+    $("tendP").textContent = t(d[1]);
     $("tendB").innerHTML =
-      `<button type="button" class="pri" data-go="next">Continue the journey</button><button type="button" data-go="other">${d[2]}</button><button type="button" class="q" data-go="replay">Replay this walkthrough</button>`;
+      `<button type="button" class="pri" data-go="next">${t("Continue the journey")}</button><button type="button" data-go="other">${t(d[2])}</button><button type="button" class="q" data-go="replay">${t("Replay this walkthrough")}</button>`;
     e.classList.add("on");
     setTimeout(() => $("tendB").querySelector("button").focus(), 60);
   }
@@ -373,7 +379,7 @@
       st[tI + 1].querySelectorAll("img[data-src]").forEach((im) => {
         new Image().src = im.dataset.src;
       });
-    $("tCount").textContent = `Step ${tI + 1} of ${st.length}`;
+    $("tCount").textContent = t("Step {i} of {n}", { i: tI + 1, n: st.length });
     $("tprog").style.width = ((tI + 1) / st.length) * 100 + "%";
     $("tdots")
       .querySelectorAll("button")
@@ -383,7 +389,7 @@
         b.setAttribute("aria-current", k === tI ? "step" : "false");
       });
     $("tPrev").disabled = tI === 0;
-    $("tNext").textContent = tI === st.length - 1 ? "Finish" : "Next";
+    $("tNext").textContent = t(tI === st.length - 1 ? "Finish" : "Next");
     tEnd(false);
     $("tbody").scrollTop = 0;
     if (a.querySelector("#field"))
@@ -408,11 +414,11 @@
     tut.classList.toggle("si", s === "si");
     tut.classList.add("on");
     document.documentElement.style.overflow = "hidden";
-    $("tutK").textContent = TUT[s].k;
+    $("tutK").textContent = t(TUT[s].k);
     $("tdots").innerHTML = tSteps()
       .map(
         (a, k) =>
-          `<button type="button" data-i="${k}" aria-label="Step ${k + 1}, ${a.dataset.t}"><i></i><span>${a.dataset.t}</span></button>`,
+          `<button type="button" data-i="${k}" aria-label="${t("Step {i}, {s}", { i: k + 1, s: a.dataset.t })}"><i></i><span>${a.dataset.t}</span></button>`,
       )
       .join("");
     tPlay = true;
@@ -588,13 +594,16 @@
     dz.insertAdjacentHTML("beforeend", `<div class="dcur">${CURSOR}</div>`);
     dz.insertAdjacentHTML(
       "afterend",
-      '<div class="dcap"><em></em><span>The highlights play here</span></div>',
+      `<div class="dcap"><em></em><span>${t("The highlights play here")}</span></div>`,
     );
   });
   document
     .querySelectorAll("#tut .ts .tx2")
     .forEach((x) =>
-      x.insertAdjacentHTML("afterbegin", '<span class="chap"><i></i><b>Demo playing</b></span>'),
+      x.insertAdjacentHTML(
+        "afterbegin",
+        `<span class="chap"><i></i><b>${t("Demo playing")}</b></span>`,
+      ),
     );
   let tPlay = true,
     tTimers = [],
@@ -617,10 +626,10 @@
     $("tPP").innerHTML = on
       ? '<svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>'
       : '<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>';
-    $("tPP").setAttribute("aria-label", on ? "Pause the demo" : "Play the demo");
+    $("tPP").setAttribute("aria-label", t(on ? "Pause the demo" : "Play the demo"));
     document
       .querySelectorAll("#tut .chap b")
-      .forEach((b) => (b.textContent = on ? "Demo playing" : "Demo paused"));
+      .forEach((b) => (b.textContent = t(on ? "Demo playing" : "Demo paused")));
     document
       .querySelectorAll("#tut .chap i")
       .forEach((i) => (i.style.animationPlayState = on ? "running" : "paused"));
@@ -637,7 +646,7 @@
       hl = zi.querySelector(".dhl"),
       cur = dz.querySelector(".dcur"),
       cap = f.querySelector(".dcap"),
-      hs = HOT[f.dataset.full] || [];
+      hs = HOT[f.dataset.full.replace("../", "")] || [];
     const small = innerWidth < 700;
     let at = 1600;
     cur.style.left = "88%";
@@ -665,8 +674,8 @@
           void cur.offsetWidth;
           cur.classList.add("tap");
         });
-        cap.querySelector("em").textContent = `${i + 1} of ${hs.length}`;
-        cap.querySelector("span").textContent = h[4];
+        cap.querySelector("em").textContent = t("{i} of {n}", { i: i + 1, n: hs.length });
+        cap.querySelector("span").textContent = t(h[4]);
         cap.classList.add("on");
       });
       at += 5600;
@@ -711,7 +720,15 @@
     return 9000;
   }
   const readMs = (a) => {
-    const w = (a.querySelector(".tx2") || a).textContent.trim().split(/\s+/).length;
+    // Chinese has no spaces between words, so two characters count as one word
+    const text = (a.querySelector(".tx2") || a).textContent.trim(),
+      han = (text.match(/\p{Script=Han}/gu) || []).length,
+      w =
+        text
+          .replace(/\p{Script=Han}+/gu, " ")
+          .trim()
+          .split(/\s+/).length +
+        han / 2;
     return 2500 + w * 320;
   };
   function tRun() {

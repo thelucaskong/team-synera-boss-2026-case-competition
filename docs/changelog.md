@@ -5,7 +5,19 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [1.3.0] - 2026-12-30
+
+The whole page in Traditional Chinese and Korean.
+
+### Added
+- Traditional Chinese and Korean versions of the whole page and both walkthroughs. A globe in the menu switches language and keeps your place.
+- `scripts/build-languages.py` writes both pages from `index.html`. It stops if a sentence has no translation.
+- With JavaScript off, the notice appears in the language of the page and all the main text can still be read.
+
 ### Changed
+- The release check also confirms that both languages are complete and up to date.
 - The README and guides are shorter, and describe privacy steps only as far as a maintainer needs.
 
 ### Removed
@@ -138,13 +150,13 @@ First public release.
 - An illustrated README, a handover guide, a guide for AI assistants, this changelog and a pre-release check (`scripts/check-before-release.py`).
 
 ### Privacy and security
-- For privacy reasons, no portrait is stored as an image file, and portraits are shown only to visitors browsing the page.
-- Portraits, names and titles blur when a screenshot shortcut starts on a computer.
+- For privacy reasons, no portrait is stored as an image file.
 - Confidential areas of screenshots are replaced in the image files, not hidden by the website.
 - Fonts are self-hosted, so the site makes no third-party requests. No image carries embedded metadata.
 - Other teams' names and results are not shown. Plan details and methods are not disclosed.
 
-[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.3.0
 [1.2.1]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.2.1
 [1.2.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.2.0
 [1.1.1]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.1.1
