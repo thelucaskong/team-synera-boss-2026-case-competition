@@ -69,6 +69,7 @@
   min-width: 0;
 }
 .tdots button {
+  flex: none;
   border: 0;
   background: none;
   justify-content: center;
@@ -85,6 +86,7 @@
   white-space: nowrap;
 }
 .tdots button i {
+  flex: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -240,7 +242,13 @@
   position: relative;
   z-index: 7;
 }
-@media (max-width: 560px) {
+/* the step name is already on the left, so narrow screens show only the dots */
+@media (max-width: 900px) {
+  .tdots button.on span {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
   .tdots {
     display: none;
   }

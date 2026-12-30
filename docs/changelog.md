@@ -5,6 +5,9 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ## [Unreleased]
 
+### Fixed
+- On narrow screens, the step dots in a walkthrough no longer overlap the step name.
+
 ## [1.1.0] - 2026-12-30
 
 A shorter page that leads with the business results, and shows them with new effects.
