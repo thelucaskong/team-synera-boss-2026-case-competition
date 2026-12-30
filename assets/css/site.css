@@ -8,11 +8,12 @@
  *   A selector appears once for each screen size, so there is one place to edit it.
  *
  * WHAT THE COLOURS MEAN
- *   Gold         var(--a)     Synera and what it gained
- *   Blue grey    var(--peer)  costs, rivals and earlier months
+ *   Gold         var(--a)     Synera, by name or by star, and what it gained
+ *   Blue grey    in part 8    costs, rivals and earlier months
  *   Red          var(--bad)   a loss
- *   White        #fff         facts, and things to tap
- *   Each tool has its own pair, set in part 9: purple to gold, and blue
+ *   White        #fff         facts, and things to tap. Most text stays white, so the rest stands out
+ *   Each tool has its own pair, set in part 10: purple to gold, and blue
+ *   A heading colours only the words that name Synera or give a result: .gain and .loss
  *
  * FONTS, stored in assets/fonts so that no page loads anything from another server
  *   Barlow       var(--disp)  headings, labels and numbers
@@ -238,6 +239,28 @@ summary {
     radial-gradient(1px 1px at 201px 260px, rgba(255, 255, 255, 0.45), transparent 1.4px),
     radial-gradient(1px 1px at 300px 170px, rgba(190, 210, 255, 0.4), transparent 1.4px);
   background-size: 320px 300px;
+}
+/* words in a heading that name Synera or give a result */
+h1 .gain,
+h2 .gain {
+  color: var(--a);
+}
+h2 .loss {
+  color: #ff6b70;
+}
+/* a soft light behind three sections, in the colours of what they show */
+#ranking {
+  background: radial-gradient(60% 70% at 24% 50%, rgba(110, 135, 215, 0.13), transparent 70%);
+}
+#impact {
+  background:
+    radial-gradient(60% 55% at 100% 82%, rgba(240, 169, 28, 0.15), transparent 70%),
+    radial-gradient(60% 55% at 100% 35%, rgba(110, 135, 215, 0.13), transparent 70%);
+}
+#timeline {
+  background:
+    radial-gradient(70% 34% at 0% 24%, rgba(242, 85, 90, 0.15), transparent 70%),
+    radial-gradient(80% 50% at 0% 78%, rgba(240, 169, 28, 0.13), transparent 70%);
 }
 .band > .wrap {
   position: relative;
@@ -1208,6 +1231,7 @@ summary {
   align-items: center;
 }
 .profit-row b {
+  color: var(--a);
   text-align: right;
   font: 700 19px/1 var(--disp);
   font-variant-numeric: tabular-nums;

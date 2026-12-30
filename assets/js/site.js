@@ -658,11 +658,17 @@
     .forEach((el) => el.classList.add("reveal"));
   document.querySelectorAll(".band h2").forEach((el) => {
     el.classList.add("split");
-    el.innerHTML = el.textContent
-      .split(" ")
-      .map(
-        (w, i) =>
-          `<span class="word"><span style="transition-delay:${i * 70}ms">${w}</span></span>`,
+    // each word rises on its own and keeps its colour
+    let i = 0;
+    el.innerHTML = [...el.childNodes]
+      .flatMap((n) =>
+        n.textContent
+          .split(" ")
+          .filter(Boolean)
+          .map(
+            (w) =>
+              `<span class="word ${n.className || ""}"><span style="transition-delay:${i++ * 70}ms">${w}</span></span>`,
+          ),
       )
       .join(" ");
   });

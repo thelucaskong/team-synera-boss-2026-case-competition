@@ -8,6 +8,7 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 ### Changed
 - Seven small stars take the place of the arrow beside each walkthrough link, one for each step. They light up in order.
 - Each tool has its own colour. The workbook has the purple and gold of its cover, and Synera Intelligence has blue. The walkthrough links are now filled buttons in those colours, at the same height.
+- Headings colour the words that name Synera or give a result. Monthly profits are gold, and three sections have a soft light behind them in the colours of what they show.
 - Tap "BOSS" in the opening to see when the competition ran and how long it lasted.
 
 ### Removed
