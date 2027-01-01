@@ -3,5 +3,5 @@
 991aae190e03ec0e  assets/images/social-preview.jpg
 bf22f0bd719b24b7  docs/readme-images/competition.jpg
 33086e25d5243ec3  docs/readme-images/decisions.jpg
-60f520e3af63a820  docs/readme-images/phones.jpg
+ae0f92d1f0282428  docs/readme-images/phones.jpg
 f32e94fc71b75689  docs/readme-images/ranking.jpg

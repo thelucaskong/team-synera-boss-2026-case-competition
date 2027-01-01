@@ -5,7 +5,12 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ## [Unreleased]
 
+## [2.0.1] - 2027-01-02
+
 ### Changed
+- The cover no longer lists the supervisor, the team and the university, because part 2 introduces them. The three results now spread across the full width.
+- Each link to a LinkedIn profile shows the LinkedIn logo in place of the word. In Team it sits in the bottom right corner of each card.
+- The phone picture in the README shows the new cover.
 - The README opens with one link to the site, as on the other two Synera sites. The site itself did not change.
 
 ## [2.0.0] - 2027-01-01
@@ -180,7 +185,8 @@ First public release.
 - Fonts are self-hosted, so the site makes no third-party requests. No image carries embedded metadata.
 - Other teams' names and results are not shown. Plan details and methods are not disclosed.
 
-[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v2.0.1
 [2.0.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v2.0.0
 [1.3.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.3.0
 [1.2.1]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.2.1

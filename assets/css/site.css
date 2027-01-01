@@ -676,25 +676,6 @@ html:is(:lang(zh-Hant), :lang(ko)) :is(h1, h2) {
   line-height: 1.35;
   color: #a5abc0;
 }
-.who {
-  display: grid;
-  gap: 3px;
-  margin: 14px 0 0;
-  font-size: 12.5px;
-  line-height: 1.45;
-}
-.who div {
-  display: grid;
-  grid-template-columns: 76px 1fr;
-}
-.who dt {
-  color: #a5abc0;
-}
-.who dd {
-  margin: 0;
-  color: #fff;
-  text-wrap: balance;
-}
 @media (min-width: 701px) {
   .hero {
     gap: 0;
@@ -710,12 +691,6 @@ html:is(:lang(zh-Hant), :lang(ko)) :is(h1, h2) {
     margin-top: 22px;
     font-size: 19px;
   }
-  .hero-facts {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 30px 60px;
-  }
   .hero-facts .nums {
     gap: clamp(28px, 4vw, 64px);
     padding: 0;
@@ -727,20 +702,6 @@ html:is(:lang(zh-Hant), :lang(ko)) :is(h1, h2) {
   .hero-facts .nums dt {
     max-width: none;
     font-size: 14px;
-  }
-  .who {
-    gap: 5px;
-    margin: 0;
-    font-size: 14.5px;
-  }
-  .who div {
-    grid-template-columns: 92px minmax(0, 21em);
-  }
-}
-@media (min-width: 701px) and (max-width: 999px) {
-  .hero-facts {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 /* a phone on its side */
@@ -759,19 +720,12 @@ html:is(:lang(zh-Hant), :lang(ko)) :is(h1, h2) {
     margin-top: 8px;
     font-size: 13.5px;
   }
-  .hero-facts {
-    flex-direction: row;
-    align-items: flex-end;
-  }
   .hero-facts .nums dd {
     font-size: 22px;
   }
   .hero-facts .nums dt {
     font-size: 12px;
     max-width: 14ch;
-  }
-  .who {
-    display: none;
   }
 }
 
@@ -921,27 +875,24 @@ html:is(:lang(zh-Hant), :lang(ko)) :is(h1, h2) {
   font: 700 14px/1.2 var(--disp);
   color: var(--a);
 }
+/* the link covers the whole card, and its logo sits in the bottom right corner */
 .mem .in {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 30px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #fff;
-  text-decoration: none;
-}
-.mem .in::after {
-  content: "";
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 13px;
+  color: #fff;
 }
 .mem:hover .in {
   color: var(--a);
 }
-.mem .arrow {
-  width: 15px;
-  height: 15px;
+.linkedin {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
 }
 .chief {
   margin-top: 18px;
@@ -953,6 +904,17 @@ html:is(:lang(zh-Hant), :lang(ko)) :is(h1, h2) {
   gap: 10px;
   margin-top: 20px;
 }
+/* room for the logo under the longest titles */
+@media (max-width: 700px) {
+  .chief .mb {
+    padding-bottom: 40px;
+  }
+}
+@media (max-width: 359px) {
+  .team .mb {
+    padding-bottom: 40px;
+  }
+}
 @media (min-width: 701px) {
   .chief {
     margin-top: 30px;
@@ -961,16 +923,7 @@ html:is(:lang(zh-Hant), :lang(ko)) :is(h1, h2) {
     width: clamp(150px, 22svh, 220px);
   }
   .chief .mb {
-    grid-template-columns: 1fr auto;
-    column-gap: 30px;
     padding: 20px 34px;
-  }
-  .chief .mb > :not(.in) {
-    grid-column: 1;
-  }
-  .chief .in {
-    grid-area: 1 / 2 / 4 / 3;
-    align-self: center;
   }
   .chief .role {
     font-size: 17px;
@@ -980,9 +933,6 @@ html:is(:lang(zh-Hant), :lang(ko)) :is(h1, h2) {
   }
   .chief .ttl {
     font-size: 17px;
-  }
-  .mem .in {
-    font-size: 15px;
   }
 }
 @media (min-width: 1000px) {
