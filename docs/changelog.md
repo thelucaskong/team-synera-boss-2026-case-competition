@@ -5,7 +5,8 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+- The README opens with one link to the site, as on the other two Synera sites. The site itself did not change.
 
 ## [2.0.0] - 2027-01-01
 

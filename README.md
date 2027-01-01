@@ -6,8 +6,6 @@
 
 ### [Visit the site](https://thelucaskong.github.io/team-synera-boss-2026-case-competition/)
 
-In English, [繁體中文](https://thelucaskong.github.io/team-synera-boss-2026-case-competition/zh-Hant/) and [한국어](https://thelucaskong.github.io/team-synera-boss-2026-case-competition/ko/)
-
 ![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-f0a91c) ![Licence: all rights reserved](https://img.shields.io/badge/licence-all%20rights%20reserved-555) ![No tracking](https://img.shields.io/badge/tracking-none-3ecf8e)
 
 ## The results in figures
