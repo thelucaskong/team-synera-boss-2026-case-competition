@@ -20,8 +20,12 @@ Every check protects one of the site's promises:
   9. Nothing extra anywhere: only expected files in the main folder, only
      expected file types, no very large file, and every image is in use.
   10. The Chinese and Korean pages are complete and match index.html.
+  11. Every picture is on the approved list, with its fingerprint. A new or
+     changed picture fails until someone has looked at it at full size and
+     run this script with --approve-pictures.
 The script exits with code 1 if anything fails, so it can also run in CI.
 """
+import hashlib
 import os
 import re
 import subprocess
@@ -120,13 +124,13 @@ def read(*path):
 
 
 page = re.sub(r"<!--.*?-->", "", html, flags=re.S)
-scripts = {n: read("assets", "js", n) for n in ("site.js", "walkthroughs.js")}
+scripts = {n: read("assets", "js", n) for n in ("site.js",)}
 ids = re.findall(r'\sid="([^"]+)"', page)
 for i in sorted({i for i in ids if ids.count(i) > 1}):
     fail(f"ID used twice in index.html: {i}")
 known = set(ids) | {c for group in re.findall(r'class="([^"]+)"', page) for c in group.split()}
 known |= {w for text in scripts.values() for w in re.findall(r"[\w-]+", re.sub(r"/\*.*?\*/|//.*", "", text))}
-for n in ("site.css", "walkthroughs.css"):
+for n in ("site.css",):
     css = re.sub(r"/\*.*?\*/", "", read("assets", "css", n), flags=re.S)
     selectors = " ".join(re.findall(r"([^{};]+)\{", css))
     for name in sorted(set(re.findall(r"[.#]([A-Za-z][\w-]*)", selectors)) - known):
@@ -135,7 +139,7 @@ for n, text in scripts.items():
     for i in sorted(set(re.findall(r'\$\("([^"]+)"\)', text)) - set(ids)):
         fail(f"{n} looks for an ID that is not in index.html: {i}")
 for target in re.findall(r'href="#([^"]+)"', page):
-    if target not in ids and not target.startswith("tutorial-"):
+    if target not in ids:
         fail(f"index.html links to a missing part of the page: #{target}")
 
 # 8. One version number everywhere.
@@ -169,6 +173,25 @@ for code in ("zh-Hant", "ko"):
     words = read("assets", "js", "languages", code + ".js").split("window.SYNERA_TEXT", 1)[-1].rsplit(";", 1)[0]
     for ch in re.findall("[；｜·・]", words):
         fail(f"{code}: separator not used in this house style: {ch}")
+
+# 11. Only approved pictures.
+LIST = os.path.join(ROOT, "scripts", "approved-pictures.txt")
+now = {rel(p).replace("\\", "/"): hashlib.sha256(open(p, "rb").read()).hexdigest()[:16] for p in files(IMG_EXT)}
+if "--approve-pictures" in sys.argv:
+    with open(LIST, "w", encoding="utf-8") as out:
+        out.write("# Pictures that were looked at, at full size, before they went public\n")
+        out.writelines(f"{now[p]}  {p}\n" for p in sorted(now))
+approved = {}
+if os.path.exists(LIST):
+    for line in open(LIST, encoding="utf-8"):
+        if line.strip() and not line.startswith("#"):
+            mark, p = line.split(None, 1)
+            approved[p.strip()] = mark
+for p in sorted(now):
+    if approved.get(p) != now[p]:
+        fail(f"Picture not approved yet: {p}. Look at it at full size, then run this script with --approve-pictures")
+for p in sorted(set(approved) - set(now)):
+    fail(f"An approved picture is gone, so take it off the list: {p}")
 
 if problems:
     print("FAILED")

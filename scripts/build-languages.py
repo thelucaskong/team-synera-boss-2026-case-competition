@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 LANGUAGES = {"zh-Hant": "zh_Hant", "ko": "ko_KR"}
 # names that stay in English in every language
-KEEP = r"Alliance Manchester Business School|MSc Business Analysis and Strategic Management|William|Il-kuk Kang|Louie Koo|Anita Chang|Lucas Kong|Synera Intelligence|Team Synera|Synera|LinkedIn|BOSS|Revas|English|Excel|JavaScript|SEO|Senior Lecturer|vibe coding|[A-E]\b"
+KEEP = r"Alliance Manchester Business School|MSc Business Analysis and Strategic Management|William|Il-kuk Kang|Louie Koo|Anita Chang|Lucas Kong|Synera Workbook|Synera Intelligence|Team Synera|Synera|LinkedIn|BOSS|Revas|English|Excel|ERP|JavaScript|SEO|Senior Lecturer|vibe coding"
 TEXT_ATTRIBUTES = r'(?:aria-label|alt|data-t|content)'
 
 
@@ -33,7 +33,7 @@ def words(code):
 
 def build(code):
     html, used, problems = read("index.html"), set(), []
-    script = read("assets", "js", "site.js") + read("assets", "js", "walkthroughs.js")
+    script = read("assets", "js", "site.js")
     # longest first, so a sentence is changed before a word inside it
     for english, local in sorted(words(code).items(), key=lambda x: -len(x[0])):
         pattern = re.escape(english).replace(r"\{n\}", r"([\d.,]+)")

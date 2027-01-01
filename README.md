@@ -1,100 +1,102 @@
-# Team Synera at the BOSS 2026 Case Competition
+# Team Synera
 
-![Team Synera, 7th of 84 teams worldwide at the BOSS 2026 Case Competition](assets/images/social-preview.jpg)
+![Team Synera. Three students, one agency, six months. 7th of 84 teams worldwide](assets/images/social-preview.jpg)
 
-**From €40,000 to €197,158 in six months.** Three students from Alliance Manchester Business School, The University of Manchester, ran Synera, a digital marketing agency, in the BOSS 2026 business simulation. This is the site that shows what they achieved.
+**Three students, one agency, six months.** Louie Koo, Anita Chang and Lucas Kong, from Alliance Manchester Business School, The University of Manchester, ran Synera, a digital marketing agency, in the BOSS 2026 business simulation. This site shows what they achieved.
 
 ### [Visit the site](https://thelucaskong.github.io/team-synera-boss-2026-case-competition/)
 
 In English, [繁體中文](https://thelucaskong.github.io/team-synera-boss-2026-case-competition/zh-Hant/) and [한국어](https://thelucaskong.github.io/team-synera-boss-2026-case-competition/ko/)
 
-![Version 1.3.0](https://img.shields.io/badge/version-1.3.0-f0a91c) ![Licence: all rights reserved](https://img.shields.io/badge/licence-all%20rights%20reserved-555) ![No tracking](https://img.shields.io/badge/tracking-none-3ecf8e) ![No dependencies](https://img.shields.io/badge/dependencies-none-8fb4ff)
+![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-f0a91c) ![Licence: all rights reserved](https://img.shields.io/badge/licence-all%20rights%20reserved-555) ![No tracking](https://img.shields.io/badge/tracking-none-3ecf8e)
 
-## The results
+## The results in figures
 
-| Ranking | |
-|---|---|
+| | |
+| --- | --- |
 | Worldwide | 7th of 84 teams from 30 countries |
-| United Kingdom | 2nd among teams from 15 UK universities |
+| United Kingdom | 2nd among teams from 15 universities |
 | Its market | 1st of ten agencies |
-
-| Business | |
-|---|---|
-| Cash | €40,000 at the start, €197,158 at the end, with no borrowing |
+| Cash | €40,000 at the start, €197,158 after six months, with no debt |
 | Revenue | €677,350 from 241 clients |
 | Profit before tax | €198,104, which is 29% of revenue |
-| Return | €1.41 of revenue for each €1 spent |
 
-BOSS is run by [Revas](https://www.revas.online/boss/). Each university team runs a virtual company against nine rivals, over six rounds that each stand for one month. Synera made a loss in January and February, then a profit in each of the next four months.
+BOSS is run by [Revas](https://www.revas.online/boss/). Each university team runs a virtual company over six rounds, and each round stands for one month. Ten agencies compete in one market, and the cumulative scores from every market form one global ranking. These are results in a simulation, not a real company.
 
 ## The team
 
-| | Role | Result, against nine rivals |
-|---|---|---|
+**Academic supervisor.** [William Il-kuk Kang](https://www.linkedin.com/in/william-il-kuk-kang-b06399a1/), Senior Lecturer at Alliance Manchester Business School. He chose Synera as one of two teams to represent The University of Manchester.
+
+| | Role | Result, against nine other agencies |
+| --- | --- | --- |
 | [Louie Koo](https://www.linkedin.com/in/dongjaekoo/) | Chief Sales Officer and Chief HR Officer | Sales 1st of ten, HR joint 3rd |
 | [Anita Chang](https://www.linkedin.com/in/anita-chang1213/) | Chief Marketing Officer | Marketing 1st of ten |
 | [Lucas Kong](https://www.linkedin.com/in/thelucaskong/) | Chief Financial Officer and Chief Sustainability Officer | Finance 1st of ten |
 
-All three voted on every decision, so the results belong to the team. Their supervisor was [William Il-kuk Kang](https://www.linkedin.com/in/william-il-kuk-kang-b06399a1/), Senior Lecturer at Alliance Manchester Business School.
-
-**Fair play.** The students discussed, voted on and entered every decision themselves. They built both tools through vibe coding, using only what the game showed every team, the public guide and the organisers' answers. The BOSS rules place no limits on tools.
+All three voted on every decision, so the results belong to the team.
 
 ## A tour of the site
 
-| Section | What it shows |
-|---|---|
-| Opening | The starting cash becomes the final cash, spelt in stars |
-| Ranking | One set of stars moves from the world, to the UK, to Synera's own market |
-| Impact | Revenue splits into costs and profit, at their true widths |
-| Services | What Synera sold, in four groups |
-| Roles | What each role delivered against nine rivals, and what happened behind the number |
-| Timeline | Profit month by month, red for the losses and gold from the first profit |
-| Decisions | The two tools behind the choices, each with a seven-step walkthrough |
-| Team | The supervisor and the three students, each linked to the results of their role |
-| Lessons | Five things the team learnt |
+| Part | Question it answers |
+| --- | --- |
+| 1. Competition | What is the competition? |
+| 2. Team | Who is the team? |
+| 3. Journey | How did Synera perform? |
+| 4. Decisions | How did the team decide? |
+| 5. Business | What did the agency earn? |
+| 6. Roles | What did each role deliver? |
+| 7. Ranking | Where did Synera finish? |
+| 8. Lessons | What did the team learn? |
 
-![The three rankings. A globe for 7th in the world, a map for 2nd in the UK and ten agencies for 1st in the market](docs/readme-images/ranking.jpg)
+The parts follow the order of an interview. The situation, the people, what happened, how they decided, and what came of it.
 
-**The team workbook.** One shared Excel file for every decision and every number, used in all six rounds.
+**One star.** On the cover, three lights for the three students become one star, and it climbs. The first part then explains the competition to someone who has never heard of it.
 
-![The workbook walkthrough, with a highlight on the part being explained](docs/readme-images/workbook-walkthrough.jpg)
+![One gold star, beside the five steps of the competition](docs/readme-images/competition.jpg)
 
-**Synera Intelligence.** The team's own planning tool. It compared whole plans before each vote in the last three rounds. Its walkthrough includes a stress test you can try.
+**Two tools, three votes.** Each tool has a site of its own, and the team made every decision.
 
-![The Synera Intelligence walkthrough, showing the stress test](docs/readme-images/intelligence-walkthrough.jpg)
+![How 189 decisions were settled, above a card for each tool](docs/readme-images/decisions.jpg)
+
+**Three rankings.** One set of stars moves from the world, to the UK, to Synera's own market.
+
+![A globe of stars beside the three rankings](docs/readme-images/ranking.jpg)
+
+**On a phone, in three languages.**
+
+![Three phone screens, in English, Traditional Chinese and Korean](docs/readme-images/phones.jpg)
+
+## How the repository is organised
+
+| Folder | What it holds |
+| --- | --- |
+| `index.html` | The page to edit |
+| `zh-Hant`, `ko` | The same page in 繁體中文 and 한국어, written by a script |
+| `assets` | The styles, scripts, languages, fonts and icons |
+| `scripts` | The release check, the language builder and the list of approved pictures |
+| `docs` | The guides and the changelog |
+
+There is no build step. Open `index.html` in a browser to see the page.
+
+## Fair play
+
+The students made every decision themselves. The team developed both tools during the competition. They used only what the game showed every team, the public guide and the organisers' answers. The BOSS rules place no limits on tools.
 
 ## Privacy
 
-For privacy reasons, the team's photos are not published as image files, and parts of the tool screenshots are painted over. The files here show exactly what the site shows.
+For privacy reasons, the team's photos are not published as image files. Other teams are not named, and no individual vote is shown.
 
 Visitors are not tracked. There are no cookies, no analytics and no requests to other servers.
 
-## For maintainers
+## The three sites
 
-Plain HTML, CSS and JavaScript. There is no build step. Open `index.html` in a browser, or run `python3 -m http.server 8000`. GitHub Pages publishes every push to `main`.
+Synera Portfolio has three sites. Team Synera tells the story of the team. The other two show the tools behind it.
 
-```
-├── index.html      the website, one page
-├── zh-Hant/ ko/    the same page in 繁體中文 and 한국어
-├── 404.html        the page for a broken link
-├── assets/         everything the website loads
-│   ├── css/        the page and the walkthroughs
-│   ├── js/         the page, the walkthroughs, the languages and the portraits
-│   ├── fonts/      Barlow, Inter and Michroma, with their licences
-│   ├── icons/      the Team Synera logo
-│   └── images/     tool screenshots and the share picture
-├── docs/           guides, version history and the pictures in this README
-└── scripts/        the release check and the language builder, in Python 3
-```
-
-| To | Read or run |
-|---|---|
-| Change anything | [Maintenance guide](docs/maintenance-guide.md) |
-| Work with an AI assistant | [Guide for AI assistants](docs/ai-assistant-guide.md) |
-| See what changed | [Changelog](docs/changelog.md) |
-| Check before every release | `python3 scripts/check-before-release.py`. GitHub also runs it after every push |
-
-Checked in Chrome at 17 screen sizes from 320 to 1920 pixels wide. An axe-core accessibility audit of the page and every walkthrough step found no violations.
+| Site | Question it answers |
+| --- | --- |
+| [Team Synera](https://thelucaskong.github.io/team-synera-boss-2026-case-competition/) | What did the team achieve? |
+| [Synera Workbook](https://thelucaskong.github.io/synera-workbook/) | How did each decision affect profit? |
+| [Synera Intelligence](https://thelucaskong.github.io/synera-intelligence/) | Which plan was most likely to reach the goal? |
 
 ## Contact and licence
 
@@ -102,4 +104,4 @@ For any question, or to ask about using any part of this work, please contact Lu
 
 © 2026 Team Synera. All rights reserved. See [LICENSE](LICENSE). The fonts are under the SIL Open Font Licence 1.1.
 
-This is an independent student project. It is not affiliated with or endorsed by Revas or The University of Manchester.
+This is an independent student project. It is not affiliated with or endorsed by Revas, which runs BOSS, or The University of Manchester.

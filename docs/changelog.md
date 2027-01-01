@@ -7,6 +7,30 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 Nothing yet.
 
+## [2.0.0] - 2027-01-01
+
+The head of a family of three sites, with a new cover and a clearer order.
+
+### Added
+- A new cover. Three lights, for the three students, become one gold star and climb.
+- A first part that explains the competition in five steps, from running a company to the global ranking.
+- A LinkedIn link on each card in Team, and one card for the whole team at the end, with the same line of stars on both sides.
+- Cards that open Synera Workbook and Synera Intelligence, which now have sites of their own, and a strip that links all three.
+- Each part opens with a question in a speech mark, answers it in its heading and holds still for a moment. A line of stars beside the question shows how far the reader has come.
+- How the 189 decisions of the first three rounds were settled, as one bar.
+- The release check knows every approved picture by its fingerprint, and fails if one is new or changed.
+
+### Changed
+- Eight parts in the order of an interview. Competition, Team, Journey, Decisions, Business, Roles, Ranking and Lessons.
+- Less text, and no result is explained twice. Square corners throughout.
+- The supervisor comes first, on a card of his own.
+- More professional wording, with no full stop at the end of a line.
+- The progress line in the menu is gold, with more space above it.
+
+### Removed
+- The two walkthroughs and their screenshots, because the two tools now have sites of their own.
+- The opening that spelt the cash in stars, one lesson, and the two glossary notes.
+
 ## [1.3.0] - 2026-12-30
 
 The whole page in Traditional Chinese and Korean.
@@ -155,7 +179,8 @@ First public release.
 - Fonts are self-hosted, so the site makes no third-party requests. No image carries embedded metadata.
 - Other teams' names and results are not shown. Plan details and methods are not disclosed.
 
-[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v2.0.0
 [1.3.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.3.0
 [1.2.1]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.2.1
 [1.2.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.2.0

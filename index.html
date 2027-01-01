@@ -34,47 +34,159 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/walkthroughs.css">
 </head>
 <body>
 
-<svg class="icons" width="0" height="0" aria-hidden="true">
- <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2 3.77-2 4.03 0 4.77 2.65 4.77 6.1v5.3h-4v-4.7c0-1.12-.02-2.56-1.56-2.56-1.56 0-1.8 1.22-1.8 2.48v4.78h-4z"/></symbol>
- <symbol id="icon-zoom" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
-</svg>
-<div id="glossary-tip" role="tooltip"></div>
 <div id="cursor-light" aria-hidden="true"></div>
-<noscript><p style="position:relative;z-index:300;margin:0;padding:14px 20px;background:#f0a91c;color:#000;font:600 14px/1.5 Arial,sans-serif">Turn JavaScript on to see the star pictures, walkthroughs and portraits.</p></noscript>
-<a class="skip" href="#ranking">Skip to the results</a>
+<noscript><p style="position:relative;z-index:300;margin:0;padding:14px 20px;background:#f0a91c;color:#000;font:600 14px/1.5 Arial,sans-serif">Turn JavaScript on to see the star pictures and portraits</p></noscript>
+<a class="skip" href="#challenge">Skip to the first part</a>
 <header id="top">
  <div class="wrap">
-  <a class="wordmark" href="#story" aria-label="Synera, back to the start"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6" fill="none" stroke="#f0a91c" stroke-width="8.4" stroke-linecap="round"/><circle cx="43.2" cy="24.2" r="5" fill="#f0a91c"/></svg><span>Synera</span></a>
-  <nav id="nav" aria-label="Sections"><a href="#ranking">Ranking</a><a href="#impact">Impact</a><a href="#services">Services</a><a href="#results">Roles</a><a href="#timeline">Timeline</a><a href="#decisions">Decisions</a><a href="#team">Team</a><a href="#lessons">Lessons</a></nav>
+  <a class="wordmark" href="#story" aria-label="Team Synera, back to the start"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg><span>Team Synera</span></a>
+  <nav id="nav" aria-label="Sections"><a href="#challenge">Competition</a><a href="#team">Team</a><a href="#journey">Journey</a><a href="#decisions">Decisions</a><a href="#business">Business</a><a href="#results">Roles</a><a href="#ranking">Ranking</a><a href="#lessons">Lessons</a></nav>
   <details class="language"><summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg></summary><ul><li><a href="./" lang="en-GB" hreflang="en-GB" aria-current="page">English</a></li><li><a href="zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="ko/" lang="ko" hreflang="ko">한국어</a></li></ul></details><i id="page-progress" aria-hidden="true"></i>
  </div>
 </header>
 
 <main id="main">
-<!-- ===== 1 Opening ===== -->
+<!-- ===== Opening ===== -->
 <section id="story" aria-label="Synera in one screen">
- <div id="stage">
-  <canvas id="opening-stars" aria-hidden="true"></canvas>
-  <div class="hero">
-   <div class="identity"><b>Synera</b><span class="affiliation"><span>Alliance Manchester Business School</span><span>The University of Manchester</span></span></div>
-   <h1>Six months running a <span class="gain">digital marketing agency</span></h1>
-   <p>Three Manchester students ran Synera in <button type="button" class="term" data-g="boss">BOSS</button>, a <button type="button" class="term" data-g="sim">business simulation</button> for university teams.</p>
-   <div class="hero-stats"><div><b>€40,000</b><span>starting cash</span></div><div class="final"><b>€197,158</b><span>final cash</span></div><div><b>7th</b><span>of 84 teams worldwide</span></div></div>
-   <div class="hero-action"><a href="#ranking">Begin the journey</a></div>
+ <canvas id="sky" role="img" aria-label="A night sky. Three lights meet on the horizon and become one gold star, Synera, which climbs."></canvas>
+ <div class="wrap hero">
+  <div class="hero-title">
+   <h1><span>Three students</span> <span>One agency</span> <span>Six months</span></h1>
+   <p><span>Synera is a digital marketing agency in the</span> <span>BOSS 2026 Case Competition</span></p>
+  </div>
+  <div class="hero-facts">
+   <dl class="nums"><div class="gold"><dt>of 84 teams worldwide</dt><dd>7th</dd></div><div><dt>of ten agencies in its market</dt><dd>1st</dd></div><div><dt>closing cash, from €40,000</dt><dd>€197,158</dd></div></dl>
+   <dl class="who"><div><dt>Supervisor</dt><dd>William Il-kuk Kang</dd></div><div><dt>Team</dt><dd>Louie Koo, Anita Chang and Lucas Kong</dd></div><div><dt>University</dt><dd><span class="nw">Alliance Manchester Business School,</span> <span class="nw">The University of Manchester</span></dd></div></dl>
   </div>
  </div>
 </section>
 
-<!-- ===== 2 Ranking ===== -->
+<!-- ===== 1 Competition ===== -->
+<section id="challenge" class="band">
+ <div class="wrap">
+  <p class="ask"><b>1</b><span>What is the competition?</span></p>
+  <h2>An international business simulation competition</h2>
+  <p class="lead">University teams from 30 countries competed online from <span class="nw">5 November</span> to <span class="nw">13 December 2026</span></p>
+  <div class="pair">
+   <figure class="field"><canvas id="teams" role="img" aria-label="One gold star, Synera"></canvas><figcaption><span><b>6</b>monthly rounds</span><span><b>10</b>agencies in one market</span><span><b>84</b>teams ranked worldwide</span></figcaption></figure>
+   <dl class="case"><div><dt>Run a company</dt><dd>A supervisor and three students run a virtual digital marketing agency</dd></div><div><dt>Make decisions</dt><dd>Each round is one month of decisions on services, prices, staff, equipment and marketing</dd></div><div><dt>Compete in a market</dt><dd>Ten agencies in the same market compete for the same clients</dd></div><div><dt>Earn a score</dt><dd>Each month is scored on profit, staff, customers, growth and debt</dd></div><div><dt>Rank worldwide</dt><dd>Cumulative scores from every market form one global ranking, which decides the winner</dd></div></dl>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 2 Team ===== -->
+<section id="team" class="band">
+ <div class="wrap">
+  <p class="ask"><b>2</b><span>Who is the team?</span></p>
+  <h2>One supervisor, three students</h2>
+  <p class="lead">One of two teams chosen by the supervisor to represent The University of Manchester</p>
+  <article class="mem chief">
+   <div class="ph sph"><canvas class="portrait" data-portrait="william-kang" width="520" height="520" role="img" aria-label="Portrait of William Il-kuk Kang"></canvas></div>
+   <div class="mb"><p class="role">Academic supervisor</p><h3>William <span class="nw">Il-kuk Kang</span></h3><p class="ttl">Senior Lecturer at Alliance Manchester Business School</p><a class="in" href="https://www.linkedin.com/in/william-il-kuk-kang-b06399a1/" target="_blank" rel="noopener noreferrer" aria-label="William Il-kuk Kang on LinkedIn">LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+  </article>
+  <div class="team">
+   <article class="mem">
+    <div class="ph"><canvas class="portrait" data-portrait="louie-koo" width="520" height="520" role="img" aria-label="Portrait of Louie Koo"></canvas></div>
+    <div class="mb"><h3>Louie Koo</h3><p class="ttl">Chief Sales Officer<br>Chief HR Officer</p><a class="in" href="https://www.linkedin.com/in/dongjaekoo/" target="_blank" rel="noopener noreferrer" aria-label="Louie Koo on LinkedIn">LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+   </article>
+   <article class="mem">
+    <div class="ph"><canvas class="portrait" data-portrait="anita-chang" width="520" height="520" role="img" aria-label="Portrait of Anita Chang"></canvas></div>
+    <div class="mb"><h3>Anita Chang</h3><p class="ttl">Chief Marketing Officer</p><a class="in" href="https://www.linkedin.com/in/anita-chang1213/" target="_blank" rel="noopener noreferrer" aria-label="Anita Chang on LinkedIn">LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+   </article>
+   <article class="mem">
+    <div class="ph"><canvas class="portrait" data-portrait="lucas-kong" width="520" height="520" role="img" aria-label="Portrait of Lucas Kong"></canvas></div>
+    <div class="mb"><h3>Lucas Kong</h3><p class="ttl">Chief Financial Officer<br>Chief Sustainability Officer</p><a class="in" href="https://www.linkedin.com/in/thelucaskong/" target="_blank" rel="noopener noreferrer" aria-label="Lucas Kong on LinkedIn">LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 3 Journey ===== -->
+<section id="journey" class="band">
+ <div class="wrap">
+  <p class="ask"><b>3</b><span>How did Synera perform?</span></p>
+  <h2><span class="loss">Two monthly losses</span> followed by <span class="gain">four profits</span></h2>
+  <p class="lead">Profit before tax, month by month</p>
+  <ol class="months">
+   <li><h3><em>January</em>Setting up the agency</h3><div class="profit-row"><div class="bar"><i class="loss" style="width:9.7%"></i></div><b class="loss">−€7,330</b></div><p class="facts"><span>€0 revenue</span></p></li>
+   <li><h3><em>February</em>Client demand well below forecast</h3><div class="profit-row"><div class="bar"><i class="loss" style="width:13.4%"></i></div><b class="loss">−€10,070</b></div><p class="facts"><span>€39,900 revenue</span><span>3 staff</span><span>3 services</span></p></li>
+   <li><h3><em>March</em>First profit, with website services added</h3><div class="profit-row"><div class="bar"><i style="width:21.0%"></i></div><b>€15,791</b></div><p class="facts"><span>€87,305 revenue</span><span>4 staff</span><span>6 services</span></p></li>
+   <li><h3><em>April</em>Larger team, with app and design services added</h3><div class="profit-row"><div class="bar"><i style="width:73.5%"></i></div><b>€55,302</b></div><p class="facts"><span>€199,845 revenue</span><span>7 staff</span><span>9 services</span></p></li>
+   <li><h3><em>May</em>Highest profit, with the full range of services</h3><div class="profit-row"><div class="bar"><i style="width:100.0%"></i></div><b>€75,213</b></div><p class="facts"><span>€181,130 revenue</span><span>7 staff</span><span>12 services</span></p></li>
+   <li><h3><em>June</em>Lower demand, with every client served</h3><div class="profit-row"><div class="bar"><i style="width:92.0%"></i></div><b>€69,199</b></div><p class="facts"><span>€169,170 revenue</span><span>7 staff</span><span>12 services</span></p></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ===== 4 Decisions ===== -->
+<section id="decisions" class="band">
+ <div class="wrap">
+  <p class="ask"><b>4</b><span>How did the team decide?</span></p>
+  <h2>Informed by two tools, decided by the team</h2>
+  <p class="lead">The team developed both tools during the competition to make more informed strategic decisions</p>
+  <div class="votes"><p><b>189</b> decisions in the first three rounds</p><div role="img" aria-label="130 unanimous, 34 by majority and 25 after discussion"><i style="flex:130"></i><i style="flex:34"></i><i style="flex:25"></i></div><ul><li><b>130</b> unanimous</li><li><b>34</b> by majority</li><li><b>25</b> after discussion</li></ul></div>
+  <div class="tools">
+   <a class="tool book" href="https://thelucaskong.github.io/synera-workbook/" target="_blank" rel="noopener noreferrer"><svg class="art" viewBox="0 0 480 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><h3><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg>Synera Workbook</h3><p class="of">How did each decision affect profit?</p><p>An Excel ERP system linked six departments to profit and cash in all six rounds</p><span class="go">Open Synera Workbook<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+   <a class="tool mind" href="https://thelucaskong.github.io/synera-intelligence/" target="_blank" rel="noopener noreferrer"><svg class="art" viewBox="0 0 480 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><h3><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg>Synera Intelligence</h3><p class="of">Which plan was most likely to reach the goal?</p><p>A decision simulator compared complete plans before each vote in the final three rounds</p><span class="go">Open Synera Intelligence<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 5 Business ===== -->
+<section id="business" class="band">
+ <div class="wrap">
+  <p class="ask"><b>5</b><span>What did the agency earn?</span></p>
+  <h2>Every €1 of cost generated <span class="gain">€1.41</span> of revenue</h2>
+  <p class="lead">Revenue from four service lines, with percentages rounded</p>
+  <div class="river" role="img" aria-label="Revenue of €677,350 split into costs of €479,245 and profit before tax of €198,104, which is 29% of revenue">
+   <canvas id="impact-stars" aria-hidden="true"></canvas>
+   <p class="river-revenue"><b>€677,350</b>revenue</p>
+   <p class="river-costs"><b>€479,245</b>costs</p>
+   <p class="river-profit"><b>€198,104</b>profit before tax, 29% of revenue</p>
+  </div>
+  <ul class="service-list">
+   <li><div><h3>Marketing</h3><p>Content, social media and SEO</p></div><div class="bar"><i style="width:47%"></i></div><p class="facts"><b>€318,780</b><span>47%</span><span>145 clients</span></p></li>
+   <li><div><h3>Apps</h3><p>Mobile and augmented reality apps</p></div><div class="bar"><i style="width:23%"></i></div><p class="facts"><b>€158,870</b><span>23%</span><span>21 clients</span></p></li>
+   <li><div><h3>Websites</h3><p>Landing pages and full websites</p></div><div class="bar"><i style="width:22%"></i></div><p class="facts"><b>€151,300</b><span>22%</span><span>45 clients</span></p></li>
+   <li><div><h3>Design</h3><p>Desktop publishing, logos and visual identity</p></div><div class="bar"><i style="width:7%"></i></div><p class="facts"><b>€48,400</b><span>7%</span><span>30 clients</span></p></li>
+  </ul>
+ </div>
+</section>
+
+<!-- ===== 6 Roles ===== -->
+<section id="results" class="band">
+ <div class="wrap">
+  <p class="ask"><b>6</b><span>What did each role deliver?</span></p>
+  <h2><span class="gain">Sales, marketing and profit</span> ranked first</h2>
+  <p class="lead">Compared with the nine other agencies in the same market</p>
+  <div class="roles">
+   <div id="role-sales"><h3>Sales<strong>1st of ten</strong></h3><b>241 clients</b><p>served from February to June</p>
+    <p class="peer">Ranked by the value of client demand</p>
+    <div class="compare"><span>February</span><i style="width:20.0%"></i><em>€39,900</em><span>April, the highest</span><i class="best" style="width:100%"></i><em>€199,845</em></div></div>
+   <div id="role-hr"><h3>HR<strong class="outline">Joint 3rd of ten</strong></h3><b>€24,167</b><p>revenue per employee in June, with a team of seven</p>
+    <p class="peer">Ranked by employee satisfaction</p>
+    <div class="compare"><span>February</span><i style="width:55.0%"></i><em>€13,300</em><span>June</span><i class="best" style="width:100%"></i><em>€24,167</em></div></div>
+   <div id="role-marketing"><h3>Marketing<strong>1st of ten</strong></h3><b>15.5%</b><p>share of clients in the market, 290 in total</p>
+    <p class="peer">Ranked by clients attracted</p>
+    <div class="compare"><span>Peer average</span><i style="width:60.5%"></i><em>175</em><span>Synera</span><i class="best" style="width:100%"></i><em>290</em></div></div>
+   <div id="role-finance"><h3>Finance<strong>1st of ten</strong></h3><b>€157,158</b><p>profit after tax, generated without borrowing</p>
+    <p class="peer">Ranked by profit</p>
+    <div class="compare"><span>Starting cash</span><i style="width:20.3%"></i><em>€40,000</em><span>Final cash</span><i class="best" style="width:100%"></i><em>€197,158</em></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 7 Ranking ===== -->
 <section id="ranking" class="band">
  <div class="wrap">
-  <h2>Where <span class="gain">Synera</span> finished</h2>
+  <p class="ask"><b>7</b><span>Where did Synera finish?</span></p>
+  <h2><span class="gain">7th</span> of 84 teams worldwide</h2>
+  <p class="lead">From the organisers' final ranking of teams from 30 countries</p>
   <div class="place">
-   <div><canvas id="ranking-stars" aria-hidden="true"></canvas><p class="place-note">Only six teams in the world finished higher.</p></div>
+   <div><canvas id="ranking-stars" aria-hidden="true"></canvas><p class="place-note">Only six teams worldwide ranked higher</p></div>
    <div class="place-list" role="group" aria-label="Choose a ranking to see it in stars">
     <button type="button" class="on" aria-pressed="true"><b>7th</b><strong>Worldwide</strong><span>of 84 teams from 30 countries</span></button>
     <button type="button" aria-pressed="false"><b>2nd</b><strong>In the UK</strong><span>among teams from 15 universities</span></button>
@@ -84,288 +196,52 @@
  </div>
 </section>
 
-<!-- ===== 3 Impact ===== -->
-<section id="impact" class="band">
- <div class="wrap">
-  <h2>Every €1 spent brought back <span class="gain">€1.41</span></h2>
-  <div class="river" role="img" aria-label="Revenue of €677,350 split into costs of €479,245 and profit before tax of €198,104, which is 29% of revenue">
-   <canvas id="impact-stars" aria-hidden="true"></canvas>
-   <p class="river-revenue"><b>€677,350</b>revenue</p>
-   <p class="river-costs"><b>€479,245</b>costs</p>
-   <p class="river-profit"><b>€198,104</b>profit before tax, 29% of revenue</p>
-  </div>
- </div>
-</section>
-
-<!-- ===== 4 Services ===== -->
-<section id="services" class="band">
- <div class="wrap">
-  <h2>What <span class="gain">Synera</span> did</h2>
-  <ul class="service-list">
-   <li><div><h3>Marketing</h3><p>Content, social media and search ranking (SEO)</p></div><div class="bar"><i style="width:47%"></i></div><p class="facts"><b>€318,780</b><span>47%</span><span>145 clients</span></p></li>
-   <li><div><h3>Apps</h3><p>Mobile and augmented reality apps</p></div><div class="bar"><i style="width:23%"></i></div><p class="facts"><b>€158,870</b><span>23%</span><span>21 clients</span></p></li>
-   <li><div><h3>Websites</h3><p>Landing pages and full websites</p></div><div class="bar"><i style="width:22%"></i></div><p class="facts"><b>€151,300</b><span>22%</span><span>45 clients</span></p></li>
-   <li><div><h3>Design</h3><p>Desktop publishing, logos and visual identity</p></div><div class="bar"><i style="width:7%"></i></div><p class="facts"><b>€48,400</b><span>7%</span><span>30 clients</span></p></li>
-  </ul>
-  <p class="note">Percentages are rounded shares of revenue.</p>
- </div>
-</section>
-
-<!-- ===== 5 Roles ===== -->
-<section id="results" class="band">
- <div class="wrap">
-  <h2>What each role delivered</h2>
-  <p class="lead">Compared with the nine other agencies in the same market.</p>
-  <div class="roles">
-   <div id="role-sales"><h3>Sales<strong>1st of ten</strong></h3><b>241 clients</b><p>served, worth €677,350 in revenue</p>
-    <p class="how">Revenue more than doubled in April, when apps and design were added.</p>
-    <p class="peer">Ranked by the value of work clients asked for</p>
-    <div class="compare"><span>February</span><i style="width:20.0%"></i><em>€39,900</em><span>April, the best</span><i class="best" style="width:100%"></i><em>€199,845</em></div></div>
-   <div id="role-hr"><h3>HR<strong class="outline">Joint 3rd of ten</strong></h3><b>€24,167</b><p>revenue per employee in June, with a team of seven</p>
-    <p class="how">The team grew from three people in February to seven in April.</p>
-    <p class="peer">Ranked by employee satisfaction</p>
-    <div class="compare"><span>February</span><i style="width:55.0%"></i><em>€13,300</em><span>June</span><i class="best" style="width:100%"></i><em>€24,167</em></div></div>
-   <div id="role-marketing"><h3>Marketing<strong>1st of ten</strong></h3><b>15.5%</b><p>of the market's clients came to Synera, 290 in all</p>
-    <p class="how">New clients rose from 15 in February to 87 in May.</p>
-    <p class="peer">Ranked by clients attracted</p>
-    <div class="compare"><span>Average rival</span><i style="width:60.5%"></i><em>175</em><span>Synera</span><i class="best" style="width:100%"></i><em>290</em></div></div>
-   <div id="role-finance"><h3>Finance<strong>1st of ten</strong></h3><b>€157,158</b><p>profit after tax, added to the bank without borrowing</p>
-    <p class="how">Cash never fell below €22,600 at a month-end, so no loan was needed.</p>
-    <p class="peer">Ranked by profit</p>
-    <div class="compare"><span>Starting cash</span><i style="width:20.3%"></i><em>€40,000</em><span>Final cash</span><i class="best" style="width:100%"></i><em>€197,158</em></div></div>
-  </div>
-  <p class="note">All three voted on every decision, so the results belong to the team.</p>
- </div>
-</section>
-
-<!-- ===== 6 Timeline ===== -->
-<section id="timeline" class="band">
- <div class="wrap">
-  <h2><span class="loss">Two losses,</span> then <span class="gain">four profits</span></h2>
-  <p class="lead">Profit before tax, month by month.</p>
-  <ol class="months">
-   <li><h3><em>January</em>Setting up the agency</h3><div class="profit-row"><div class="bar"><i class="loss" style="width:9.7%"></i></div><b class="loss">−€7,330</b></div><p class="facts"><span>€0 revenue</span></p></li>
-   <li><h3><em>February</em>Far fewer clients than forecast</h3><div class="profit-row"><div class="bar"><i class="loss" style="width:13.4%"></i></div><b class="loss">−€10,070</b></div><p class="facts"><span>€39,900 revenue</span><span>3 staff</span><span>3 services</span></p></li>
-   <li><h3><em>March</em>The first profit, with websites added</h3><div class="profit-row"><div class="bar"><i style="width:21.0%"></i></div><b>€15,791</b></div><p class="facts"><span>€87,305 revenue</span><span>4 staff</span><span>6 services</span></p></li>
-   <li><h3><em>April</em>A bigger team, with apps and design added</h3><div class="profit-row"><div class="bar"><i style="width:73.5%"></i></div><b>€55,302</b></div><p class="facts"><span>€199,845 revenue</span><span>7 staff</span><span>9 services</span></p></li>
-   <li><h3><em>May</em>The best profit, with every service on sale</h3><div class="profit-row"><div class="bar"><i style="width:100.0%"></i></div><b>€75,213</b></div><p class="facts"><span>€181,130 revenue</span><span>7 staff</span><span>12 services</span></p></li>
-   <li><h3><em>June</em>Fewer clients, and all of them served</h3><div class="profit-row"><div class="bar"><i style="width:92.0%"></i></div><b>€69,199</b></div><p class="facts"><span>€169,170 revenue</span><span>7 staff</span><span>12 services</span></p></li>
-  </ol>
- </div>
-</section>
-
-<!-- ===== 7 Decisions ===== -->
-<section id="decisions" class="band">
- <div class="wrap">
-  <h2>How the team decided</h2>
-  <p class="lead">Two tools informed the choices. The team made them.</p>
-  <div class="tools">
-   <a class="tool workbook" href="#tutorial-workbook"><img decoding="async" loading="lazy" src="assets/images/workbook/00-card.jpg" alt="The cover of the team workbook" width="880" height="498"><h3>The team workbook</h3><p>One Excel file for every decision and every number.</p><span class="go">Walkthrough<svg class="seven-stars" viewBox="0 0 54 20" aria-hidden="true"><polyline points="3,15 10,10.5 17,13 24,7.5 31,10.5 38,5.5 48,8"/><circle cx="3" cy="15" r="1.8"/><circle cx="10" cy="10.5" r="1.8"/><circle cx="17" cy="13" r="1.8"/><circle cx="24" cy="7.5" r="1.8"/><circle cx="31" cy="10.5" r="1.8"/><circle cx="38" cy="5.5" r="1.8"/><path d="M48 1.6L49.4 6.6L54.4 8L49.4 9.4L48 14.4L46.6 9.4L41.6 8L46.6 6.6z"/></svg></span></a>
-   <a class="tool intelligence" href="#tutorial-intelligence"><img decoding="async" loading="lazy" src="assets/images/synera-intelligence/00-card.jpg" alt="Two Synera Intelligence screens" width="880" height="512"><h3>Synera Intelligence</h3><p>A planning tool that compared whole plans before each vote in the last three rounds.</p><span class="go">Walkthrough<svg class="seven-stars" viewBox="0 0 54 20" aria-hidden="true"><polyline points="3,15 10,10.5 17,13 24,7.5 31,10.5 38,5.5 48,8"/><circle cx="3" cy="15" r="1.8"/><circle cx="10" cy="10.5" r="1.8"/><circle cx="17" cy="13" r="1.8"/><circle cx="24" cy="7.5" r="1.8"/><circle cx="31" cy="10.5" r="1.8"/><circle cx="38" cy="5.5" r="1.8"/><path d="M48 1.6L49.4 6.6L54.4 8L49.4 9.4L48 14.4L46.6 9.4L41.6 8L46.6 6.6z"/></svg></span></a>
-  </div>
- </div>
-</section>
-
-<!-- ===== Walkthroughs: the full-size picture, the player, then the steps of both ===== -->
-<div id="lb" role="dialog" aria-modal="true" aria-label="Screenshot full size"><button type="button" id="lbx">Close</button><img decoding="async" id="lbi" alt=""></div>
-
-<div id="tut" role="dialog" aria-modal="true" aria-labelledby="tutT">
- <div class="th">
-  <div class="tt"><small id="tutK">Walkthrough</small><b id="tutT"></b></div>
-  <div class="tdots" id="tdots" role="group" aria-label="Steps"></div>
-  <button type="button" class="tx" id="tutX" aria-label="Close the walkthrough">Close<i aria-hidden="true">✕</i></button>
- </div>
- <div class="tprog"><i id="tprog"></i></div>
- <div class="tbody" id="tbody">
-
-  <!-- workbook walkthrough -->
-  <article class="ts" data-set="wb" data-t="Open the file">
-   <div class="tx2"><span class="n">01</span><h3>Open the file</h3>
-    <p>Every round starts on the cover. The top row shows the version, the deadline and the plan the team voted for.</p>
-    <p>The next row shows where the team stands, straight from the game.</p>
-    <ul class="look"><li>May's profit before tax was <b>€75,213</b>. The team's estimate sits right under it, so every gap is visible.</li><li>Rank in the market, <b>1 of 10</b>.</li><li>Each team member's role, at the bottom.</li></ul></div>
-   <div class="vis"><figure class="shot" data-full="assets/images/workbook/01-cover.jpg"><div class="bar3"><i></i><i></i><i></i><span>Workbook, cover</span></div><img decoding="async" data-src="assets/images/workbook/01-cover.jpg" alt="Workbook cover" width="1400" height="731"><button type="button" class="zm" aria-label="Open the picture full size"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="wb" data-t="Find your way">
-   <div class="tx2"><span class="n">02</span><h3>Find your way</h3>
-    <p>The file has nearly 20 tabs, so colour does the guiding. Nobody has to learn the whole file to do their part.</p>
-    <ul class="look"><li><b>Gold</b> tabs are where the work happens, with the picks, the reasons and the game entry.</li><li><b>Purple</b> tabs fill themselves in from the gold ones.</li><li><b>Grey</b> tabs hold the facts, earlier rounds and the game's own screens.</li></ul></div>
-   <div class="vis"><figure class="shot" data-full="assets/images/workbook/02-sheet-tabs.jpg"><div class="bar3"><i></i><i></i><i></i><span>Workbook, tabs</span></div><img decoding="async" data-src="assets/images/workbook/02-sheet-tabs.jpg" alt="The list of tabs in the workbook, grouped by colour" width="1400" height="752"><button type="button" class="zm" aria-label="Open the picture full size"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="wb" data-t="Every choice is a card">
-   <div class="tx2"><span class="n">03</span><h3>Every choice is a card</h3>
-    <p>Each decision gets its own card, with the facts, the options and the likely effect of each one.</p>
-    <p>Each team member picks an option, and the card sorts itself. Try it below.</p>
-    <ul class="look"><li>Across Rounds 1 to 3, <b>189</b> decisions. <b>130</b> were unanimous, <b>34</b> went to a majority and <b>25</b> were settled by discussion.</li></ul></div>
-   <div class="vis">
-    <div class="card2">
-     <div><h4>Example card</h4><p class="q">Which supplier should the agency use this month, A, B or C?</p><div id="seats"></div></div>
-     <div class="verdict" id="verdict" aria-live="polite"><b></b><span></span></div>
-    </div>
-   </div>
-  </article>
-  <article class="ts" data-set="wb" data-t="Compare whole plans">
-   <div class="tx2"><span class="n">04</span><h3>Compare whole plans</h3>
-    <p>In Round 4 the team built Synera Intelligence to compare whole plans. The workbook was redesigned to match, and single cards became whole plans.</p>
-    <p>A plan is a full month of choices, judged as one package. Plans sit side by side, each with its estimated chance and its likely place after each round.</p>
-    <ul class="look"><li>One pick at the top sets the plan, and every card below follows it.</li><li>The cards stay, so every choice is still recorded.</li></ul></div>
-   <div class="vis"><figure class="shot" data-full="assets/images/workbook/03-plans-april.jpg"><div class="bar3"><i></i><i></i><i></i><span>Plans, April</span></div><img decoding="async" data-src="assets/images/workbook/03-plans-april.jpg" alt="Three plans compared side by side in the April workbook" width="1400" height="496"><button type="button" class="zm" aria-label="Open the picture full size"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="wb" data-t="The answer in one look">
-   <div class="tx2"><span class="n">05</span><h3>The answer in one look</h3>
-    <p>Synera Intelligence then compared the plans. The workbook showed its answer at the top of the page, so everyone started from the same facts.</p>
-    <ul class="look"><li>The strongest plans often scored close together.</li><li>Simply repeating last month usually scored far lower.</li><li>The team could add a plan of its own and check it the same way.</li></ul></div>
-   <div class="vis"><figure class="shot" data-full="assets/images/workbook/04-chances-may.jpg"><div class="bar3"><i></i><i></i><i></i><span>Plan chances, May</span></div><img decoding="async" data-src="assets/images/workbook/04-chances-may.jpg" alt="The May scenario sheet, showing each plan's chance of finishing first in the market" width="1400" height="289"><button type="button" class="zm" aria-label="Open the picture full size"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="wb" data-t="Check against the game">
-   <div class="tx2"><span class="n">06</span><h3>Check against the game</h3>
-    <p>After each round, the estimate sits next to the game's real numbers. Every gap gets a reason, and the lesson goes into the next round.</p>
-    <ul class="look"><li>In May the team expected <b>91</b> clients, and <b>87</b> came.</li><li>Profit came in <b>€15,133</b> under the estimate, so June's plans were built with more caution.</li></ul></div>
-   <div class="vis"><figure class="shot" data-full="assets/images/workbook/05-results-may.jpg"><div class="bar3"><i></i><i></i><i></i><span>Estimate and result, May</span></div><img decoding="async" data-src="assets/images/workbook/05-results-may.jpg" alt="The team's May estimate compared with the game's results, line by line" width="1400" height="745"><button type="button" class="zm" aria-label="Open the picture full size"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="wb" data-t="From file to result">
-   <div class="tx2"><span class="n">07</span><h3>From file to result</h3>
-    <p>The workbook never made a choice. It made each choice clear and kept an honest record.</p>
-    <p>That is how three people handled 189 decisions in three rounds without losing track, then kept every number in order for the rounds that followed.</p></div>
-   <div class="vis"><div class="outc">
-    <div><small>April</small><b>1st</b><span>of ten in the month</span></div>
-    <div><small>May</small><b>1st</b><span>in the month, and 1st overall</span></div>
-    <div class="am"><small>Final</small><b>7th</b><span>of 84 teams worldwide</span></div>
-   </div></div>
-  </article>
-
-  <!-- Synera Intelligence walkthrough -->
-  <article class="ts" data-set="si" data-t="Read everything">
-   <div class="tx2"><span class="n">01</span><h3>Read everything</h3>
-    <p>Every number starts in the game. Each round, every screen and file the game showed was read into one data set, and each number keeps its source.</p>
-    <ul class="look"><li><b>567</b> screens and files read across six rounds.</li><li><b>96%</b> trace back to a screen or a file. The rest are stated assumptions.</li></ul></div>
-   <div class="vis"><figure class="shot dk" data-full="assets/images/synera-intelligence/02-guide.jpg"><div class="bar3"><i></i><i></i><i></i><span>Guide</span></div><img decoding="async" data-src="assets/images/synera-intelligence/02-guide.jpg" alt="Screens and files read in each round" width="1600" height="1874"><button type="button" class="zm" aria-label="Open the picture full size"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="si" data-t="Review last month">
-   <div class="tx2"><span class="n">02</span><h3>Review last month</h3>
-    <p>Each round opens with a look back at the month before. It covers what went to plan, what did not, and what that says about the market.</p>
-    <p>The surprises matter most. They are where the next plan can do better.</p>
-    <ul class="look"><li>Each review ends with a short list of lessons for the next plan.</li></ul></div>
-   <div class="vis"><figure class="shot dk" data-full="assets/images/synera-intelligence/03-review-june.jpg"><div class="bar3"><i></i><i></i><i></i><span>Review, June</span></div><img decoding="async" data-src="assets/images/synera-intelligence/03-review-june.jpg" alt="The June review page, what May showed and what it taught the team" width="1600" height="2036"><button type="button" class="zm" aria-label="Open the picture full size"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="si" data-t="Write the plans">
-   <div class="tx2"><span class="n">03</span><h3>Write the plans</h3>
-    <p>A plan is a full month of choices, from services to staff to finance.</p>
-    <p>The plans sit side by side, with &ldquo;no change&rdquo; as the yardstick. Each card shows the headline figures first, so the team can compare before looking deeper.</p></div>
-   <div class="vis"><figure class="shot dk" data-full="assets/images/synera-intelligence/04-plans-june.jpg"><div class="bar3"><i></i><i></i><i></i><span>Plans, June</span></div><img decoding="async" data-src="assets/images/synera-intelligence/04-plans-june.jpg" alt="Four June plans side by side, with each plan's choices listed" width="1600" height="2036"><button type="button" class="zm" aria-label="Open the picture full size"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="si" data-t="Compare the chances">
-   <div class="tx2"><span class="n">04</span><h3>Compare the chances</h3>
-    <p>Synera Intelligence gives every plan an estimated chance of reaching the round's goal, so the plans can be compared fairly, side by side.</p>
-    <p>Try it. Pick a round and a plan to see its chance, then reveal what the team chose.</p>
-    <button type="button" class="see" data-full="assets/images/synera-intelligence/05-run-june.jpg">View the screen</button></div>
-   <div class="vis">
-    <div class="con">
-     <div class="hd"><b>Synera Intelligence</b><div class="rtab" id="rtab" role="group" aria-label="Choose a round"></div></div>
-     <div class="bd">
-      <div class="lft"><p class="q2" id="q2"></p><p class="eng" id="eng"></p><div class="pl" id="pl"></div></div>
-      <div class="rgt">
-       <canvas id="field" aria-label="Estimated chance for the selected plan"></canvas>
-       <div class="ro"><div><b id="pct">0%</b><span id="pcs">Pick a plan, then tap Show chance</span></div><button type="button" id="run">Show chance</button></div>
-       <button type="button" class="rev" id="rev">Reveal the team's choice</button>
-       <div class="out" id="out" aria-live="polite"><small id="osm"></small><h5 id="oh"></h5><p id="op"></p></div>
-      </div>
-     </div>
-     <div class="ft2">Every percentage is Synera Intelligence's own estimate at the time of the vote. Estimates, not promises.</div>
-    </div>
-   </div>
-  </article>
-  <article class="ts" data-set="si" data-t="Stress test">
-   <div class="tx2"><span class="n">05</span><h3>Stress test</h3>
-    <p>No forecast is certain, so the team asked &ldquo;what if the market changes?&rdquo; and checked every plan again.</p>
-    <p>Tap a scenario and watch the plans move. The plan that holds up best is usually the safer choice.</p>
-    <ul class="look"><li>Plan A beat or tied Plans B and C in <b>26 of 27</b> tests.</li><li>Its lowest chance in any test was <b>56.2%</b>.</li></ul></div>
-   <div class="vis"><div class="stress">
-    <div class="bel" id="bel" role="group" aria-label="Choose a scenario"></div>
-    <div class="sb" id="sb"></div>
-    <p class="sn">Chance of a global top three for each June plan. A selection of the tests, simplified.</p>
-   </div></div>
-  </article>
-  <article class="ts" data-set="si" data-t="Vote together">
-   <div class="tx2"><span class="n">06</span><h3>Vote together</h3>
-    <p>Synera Intelligence never chooses. The team meets, talks through every plan and votes, one vote each.</p>
-    <p>The vote page sums up what the chosen plan is likely to deliver.</p>
-    <ul class="look"><li><b>67.2%</b> estimated chance of a global top three.</li><li><b>100%</b> estimated chance of 1st in the market.</li><li>A typical June profit before tax of <b>€101,100</b>.</li></ul></div>
-   <div class="vis"><figure class="shot dk" data-full="assets/images/synera-intelligence/06-vote-june.jpg"><div class="bar3"><i></i><i></i><i></i><span>Vote, June</span></div><img decoding="async" data-src="assets/images/synera-intelligence/06-vote-june.jpg" alt="The team's June decision, Plan A, with its chances and what to watch" width="1600" height="1972"><button type="button" class="zm" aria-label="Open the picture full size"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="si" data-t="Check what happened">
-   <div class="tx2"><span class="n">07</span><h3>Check what happened</h3>
-    <p>When a round closes, the site switches from decision to result. It checks the estimate against the game and carries the lessons into the next round.</p>
-    <ul class="look"><li>May ranked <b>1st</b> of ten, with a score almost four times the next agency's.</li><li>Synera moved from 2nd to <b>1st</b> overall, then finished <b>7th of 84</b> worldwide.</li></ul></div>
-   <div class="vis"><figure class="shot dk" data-full="assets/images/synera-intelligence/07-result-may.jpg"><div class="bar3"><i></i><i></i><i></i><span>Result, May</span></div><img decoding="async" data-src="assets/images/synera-intelligence/07-result-may.jpg" alt="The May result page, first in May and first overall" width="1600" height="1568"><button type="button" class="zm" aria-label="Open the picture full size"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
- </div>
- <div id="tend" role="region" aria-live="polite" aria-labelledby="tendT"><div class="in"><div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><small id="tendK"></small><h3 id="tendT"></h3><p id="tendP"></p><div class="bt" id="tendB"></div></div></div>
- <div class="tf"><button type="button" id="tPrev">Back</button><div class="tplay"><button type="button" id="tPP" aria-label="Pause the demo"></button><div class="tbar"><i id="tbar"></i></div><span id="tCount"></span></div><button type="button" class="pri" id="tNext">Next</button></div>
-</div>
-
-
-<!-- ===== 8 Team ===== -->
-<section id="team" class="band">
- <div class="wrap">
-  <h2>Three people, one vote each</h2>
-  <p class="lead">All three study MSc Business Analysis and Strategic Management. Synera was one of two teams chosen to represent Alliance Manchester Business School. They logged 189 decisions in the first three rounds, and 130 were unanimous.</p>
-  <p class="group-label">Supervisor</p>
-  <div class="sup">
-   <div class="ph sph"><canvas class="portrait" data-portrait="william-kang" width="520" height="520" role="img" aria-label="Portrait of William Il-kuk Kang"></canvas></div>
-   <div><h3>William <span class="nw">Il-kuk Kang</span></h3><p class="ttl">Senior Lecturer, Alliance Manchester Business School</p><p class="role2">Academic supervisor of Team Synera</p></div>
-   <a class="li" href="https://www.linkedin.com/in/william-il-kuk-kang-b06399a1/" target="_blank" rel="noopener noreferrer" aria-label="William Il-kuk Kang on LinkedIn"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg></a>
-  </div>
-  <p class="group-label">The team</p>
-  <div class="team">
-   <article class="mem">
-    <div class="ph"><canvas class="portrait" data-portrait="louie-koo" width="520" height="520" role="img" aria-label="Portrait of Louie Koo"></canvas></div>
-    <div class="mb"><h3>Louie Koo</h3><p class="ttl">Chief Sales Officer and Chief HR Officer</p><p class="see-role">Results for <a href="#role-sales">sales</a> and <a href="#role-hr">HR</a></p><a class="li" href="https://www.linkedin.com/in/dongjaekoo/" target="_blank" rel="noopener noreferrer" aria-label="Louie Koo on LinkedIn"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg></a></div>
-   </article>
-   <article class="mem">
-    <div class="ph"><canvas class="portrait" data-portrait="anita-chang" width="520" height="520" role="img" aria-label="Portrait of Anita Chang"></canvas></div>
-    <div class="mb"><h3>Anita Chang</h3><p class="ttl">Chief Marketing Officer</p><p class="see-role">Results for <a href="#role-marketing">marketing</a></p><a class="li" href="https://www.linkedin.com/in/anita-chang1213/" target="_blank" rel="noopener noreferrer" aria-label="Anita Chang on LinkedIn"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg></a></div>
-   </article>
-   <article class="mem">
-    <div class="ph"><canvas class="portrait" data-portrait="lucas-kong" width="520" height="520" role="img" aria-label="Portrait of Lucas Kong"></canvas></div>
-    <div class="mb"><h3>Lucas Kong</h3><p class="ttl">Chief Financial Officer and Chief Sustainability Officer</p><p class="see-role">Results for <a href="#role-finance">finance</a></p><a class="li" href="https://www.linkedin.com/in/thelucaskong/" target="_blank" rel="noopener noreferrer" aria-label="Lucas Kong on LinkedIn"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg></a></div>
-   </article>
-  </div>
-   <div class="fair"><h3>Fair play</h3><p>The three students discussed, voted on and entered every decision themselves. They built both tools through vibe coding, using only what the game showed every team, the public guide and the organisers' answers. The BOSS rules place no limits on tools.</p></div>
- </div>
-</section>
-
-<!-- ===== 9 Lessons ===== -->
+<!-- ===== 8 Lessons ===== -->
 <section id="lessons" class="band">
  <div class="wrap">
-  <h2>What the team learnt</h2>
+  <p class="ask"><b>8</b><span>What did the team learn?</span></p>
+  <h2>Four lessons for future business decisions</h2>
+  <p class="lead">Select a lesson to read more</p>
   <div class="lessons">
-   <details open><summary><em>01</em><b>A setback is information</b><i aria-hidden="true">+</i></summary><p>February's forecast was too hopeful, and far fewer clients came. The comeback began when every forecast started from real results.</p></details>
-   <details><summary><em>02</em><b>A loss wipes out the month</b><i aria-hidden="true">+</i></summary><p>Five scores are multiplied, so one loss scores the month zero and holds back the cumulative score to the very end.</p></details>
-   <details><summary><em>03</em><b>Capacity is revenue</b><i aria-hidden="true">+</i></summary><p>In March, clients were turned away because the agency was full. Growing in April turned that lost demand into the first month at the top.</p></details>
-   <details><summary><em>04</em><b>Build the base before the big decisions</b><i aria-hidden="true">+</i></summary><p>The workbook held every number from Round 1. When whole plans had to be compared in Round 4, the data was already there, so Synera Intelligence could be built on top of it in time.</p></details>
-   <details><summary><em>05</em><b>Growth is not satisfaction</b><i aria-hidden="true">+</i></summary><p>Synera attracted the most clients in its market, yet ranked 9th of ten for customer satisfaction. A business needs both.</p></details>
+   <details open><summary><em>1</em><b>Forecast from evidence</b><i aria-hidden="true">+</i></summary><p>The recovery began when every forecast was based on actual results</p></details>
+   <details><summary><em>2</em><b>Capacity drives revenue</b><i aria-hidden="true">+</i></summary><p>Clients were turned away in March, so the team expanded and ranked first in April</p></details>
+   <details><summary><em>3</em><b>Build the data foundation early</b><i aria-hidden="true">+</i></summary><p>Recording every figure from Round 1 made Synera Intelligence possible in Round 4</p></details>
+   <details><summary><em>4</em><b>Balance growth with satisfaction</b><i aria-hidden="true">+</i></summary><p>Synera attracted the most clients in its market, yet ranked 9th of ten for customer satisfaction</p></details>
   </div>
-  <div class="connect"><h3>Connect with the team</h3>
-   <a class="pill" href="https://www.linkedin.com/in/william-il-kuk-kang-b06399a1/" target="_blank" rel="noopener noreferrer">William Il-kuk Kang</a>
-   <a class="pill" href="https://www.linkedin.com/in/dongjaekoo/" target="_blank" rel="noopener noreferrer">Louie Koo</a>
-   <a class="pill" href="https://www.linkedin.com/in/anita-chang1213/" target="_blank" rel="noopener noreferrer">Anita Chang</a>
-   <a class="pill" href="https://www.linkedin.com/in/thelucaskong/" target="_blank" rel="noopener noreferrer">Lucas Kong</a></div>
+ </div>
+</section>
+
+<!-- ===== Ending ===== -->
+<section id="connect">
+ <div class="wrap">
+  <div class="meet"><svg class="run" aria-hidden="true"></svg>
+   <div class="card"><h2>Connect with the team</h2><a class="first" href="https://www.linkedin.com/in/william-il-kuk-kang-b06399a1/" target="_blank" rel="noopener noreferrer"><b>William Il-kuk Kang</b><small>Academic supervisor</small><span>LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><div><a href="https://www.linkedin.com/in/dongjaekoo/" target="_blank" rel="noopener noreferrer"><b>Louie Koo</b><small>Sales and HR</small><span>LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a href="https://www.linkedin.com/in/anita-chang1213/" target="_blank" rel="noopener noreferrer"><b>Anita Chang</b><small>Marketing</small><span>LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a href="https://www.linkedin.com/in/thelucaskong/" target="_blank" rel="noopener noreferrer"><b>Lucas Kong</b><small>Finance and Sustainability</small><span>LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></div></div>
+  <svg class="run" aria-hidden="true"></svg></div>
+  <a class="up" href="#story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to the top</a>
+ </div>
+</section>
+<section class="family" aria-label="The three Synera sites">
+ <div class="wrap">
+  <p>Synera Portfolio</p>
+  <ul>
+   <li class="head"><span aria-current="true"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg><b>Team Synera</b></span></li>
+   <li class="book"><a href="https://thelucaskong.github.io/synera-workbook/" target="_blank" rel="noopener noreferrer"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg><b>Synera Workbook</b></a></li>
+   <li class="mind"><a href="https://thelucaskong.github.io/synera-intelligence/" target="_blank" rel="noopener noreferrer"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg><b>Synera Intelligence</b></a></li>
+  </ul>
  </div>
 </section>
 </main>
-<footer><div class="wrap"><div class="fm"><span class="wordmark"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6" fill="none" stroke="#f0a91c" stroke-width="8.4" stroke-linecap="round"/><circle cx="43.2" cy="24.2" r="5" fill="#f0a91c"/></svg><span>Synera</span></span><p class="fp">&copy; 2026 Team Synera. All rights reserved.</p>
-<p class="fp">For permission requests or any other question, please contact Lucas Kong on <a href="https://www.linkedin.com/in/thelucaskong/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+<footer><div class="wrap"><div class="fm"><span class="wordmark"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg><span>Synera</span></span><p class="fp">&copy; 2026 Team Synera. All rights reserved</p>
+<p class="fp">For permission requests or any other question, please contact Lucas Kong on <a href="https://www.linkedin.com/in/thelucaskong/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
 <details class="terms"><summary>Terms and notices</summary>
 <dl class="legal">
-<div><dt>Permitted use</dt><dd>You may view this site for personal, non-commercial purposes only.</dd></div>
-<div><dt>Restrictions</dt><dd>No part of this site may be copied, downloaded, adapted, republished or distributed, or used for text and data mining or to train artificial intelligence systems, without the prior written permission of Team Synera.</dd></div>
-<div><dt>Third-party material</dt><dd>BOSS and the screens of the simulation are owned by Revas. They appear for the purposes of review and commentary only. All rights in the portraits are reserved by their owners.</dd></div>
-<div><dt>Disclaimer</dt><dd>An independent student project, not affiliated with or endorsed by Revas or The University of Manchester. Their names are used for identification only. Figures are reported as shown in the game and are provided without warranty of any kind.</dd></div>
-</dl></details></div><div class="fv"><span>Version 1.3.0</span><span>December 2026</span></div></div></footer>
+<div><dt>Permitted use</dt><dd>You may view this site for personal, non-commercial purposes only</dd></div>
+<div><dt>Restrictions</dt><dd>No part of this site may be copied, downloaded, adapted, republished or distributed, or used for text and data mining or to train artificial intelligence systems, without the prior written permission of Team Synera</dd></div>
+<div><dt>Third-party material</dt><dd>BOSS is owned by Revas. All rights in the portraits are reserved by their owners</dd></div>
+<div><dt>Disclaimer</dt><dd>An independent student project, not affiliated with or endorsed by Revas or The University of Manchester. Their names are used for identification only. Figures are reported as shown in the game and are provided without warranty of any kind</dd></div>
+</dl></details></div><div class="fv"><span>Version 2.0.0</span><span>January 2027</span></div></div></footer>
 
 <script src="assets/js/portraits.js"></script>
-<script src="assets/js/walkthroughs.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

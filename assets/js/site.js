@@ -4,20 +4,17 @@
  *
  * WHERE THINGS ARE
  *   Page text and figures ......... index.html
- *   Walkthroughs .................. walkthroughs.js
  *   Portraits ..................... portraits.js (never edit by hand)
- *   The two sums in the opening ... section 5, MONEY
- *   The line under each ranking ... section 6, PLACES
- *   Glossary words ................ section 2, GLOSSARY
+ *   The line under each ranking ... section 7, PLACES
  *
  * CONTENTS
- *   1  Helpers                       8  Things that move as they arrive
- *   2  Glossary                      9  Timeline
- *   3  Pointer and cursor light     10  Keep the opening on one screen
- *   4  Star figures                 11  Page progress and menu
- *   5  Opening                      12  Drawing loop
- *   6  Ranking                      13  Portrait privacy
- *   7  Impact                       14  Start
+ *   1  Helpers                       8  Business
+ *   2  Links                         9  Things that move as they arrive
+ *   3  Pointer and cursor light     10  Journey
+ *   4  Shared by the star pictures  11  The frame of each part
+ *   5  Opening                      12  Page progress, menu and drawing loop
+ *   6  Competition                  13  Portrait privacy
+ *   7  Ranking                      14  Start
  *
  * Everything sits inside one block, so nothing leaks into the global scope.
  * `red` is true when a visitor asks for reduced motion. Each effect then shows its last frame.
@@ -30,17 +27,6 @@
   // words in the page's own language, from assets/js/languages. English needs no file
   const t = (s, v = {}) =>
     ((window.SYNERA_TEXT || {})[s] || s).replace(/\{(\w)\}/g, (m, k) => (k in v ? v[k] : m));
-  let VH = innerHeight,
-    VW = innerWidth;
-  const setVH = () => document.documentElement.style.setProperty("--vh", VH / 100 + "px");
-  setVH();
-  addEventListener("resize", () => {
-    if (Math.abs(innerWidth - VW) > 2) {
-      VW = innerWidth;
-      VH = innerHeight;
-      setVH();
-    }
-  });
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
   // scroll work runs at most once for each picture the screen draws
   function onScroll(f) {
@@ -59,54 +45,16 @@
     );
   }
 
-  /* ========== 2  Glossary: tap a dotted word to see its meaning */
-  const GLOSSARY = {
-    boss: [
-      "BOSS",
-      "An online competition for university teams, run by Revas. It lasted over five weeks, from 5 November to 13 December 2026. Each of the six rounds stood for one month in the life of a virtual company.",
-    ],
-    sim: [
-      "Business simulation",
-      "A computer model of a market. Teams make the decisions a real company would, and the model works out what clients, staff and rivals do in return.",
-    ],
-  };
-  const tip = $("glossary-tip");
-  function showTip(el) {
-    const d = GLOSSARY[el.dataset.g];
-    if (!d) return;
-    tip.innerHTML = `<b>${t(d[0])}</b>${t(d[1])}`;
-    tip.style.display = "block";
-    const r = el.getBoundingClientRect(),
-      w = tip.offsetWidth,
-      h = tip.offsetHeight;
-    let x = clamp(r.left + r.width / 2 - w / 2, 10, innerWidth - w - 10),
-      y = r.top - h - 10;
-    if (y < 70) y = r.bottom + 10;
-    tip.style.left = x + "px";
-    tip.style.top = y + "px";
-  }
-  document.addEventListener("click", (e) => {
-    const g = e.target.closest("button.term");
-    if (g) {
-      e.preventDefault();
-      showTip(g);
-    } else tip.style.display = "none";
+  /* ========== 2  Links: one that opens a new tab says so */
+  document.querySelectorAll('a[target="_blank"]').forEach((a) => {
+    if (a.hasAttribute("aria-label"))
+      a.setAttribute("aria-label", a.getAttribute("aria-label") + " " + t("(opens in a new tab)"));
+    else
+      a.insertAdjacentHTML(
+        "beforeend",
+        `<span class="visually-hidden"> ${t("(opens in a new tab)")}</span>`,
+      );
   });
-  document.addEventListener("mouseover", (e) => {
-    const g = e.target.closest("button.term");
-    if (g && matchMedia("(hover:hover)").matches) showTip(g);
-  });
-  document.addEventListener("mouseout", (e) => {
-    if (e.target.closest && e.target.closest("button.term") && matchMedia("(hover:hover)").matches)
-      tip.style.display = "none";
-  });
-  addEventListener(
-    "scroll",
-    () => {
-      tip.style.display = "none";
-    },
-    { passive: true },
-  );
 
   /* ========== 3  Pointer and cursor light */
   const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
@@ -142,36 +90,9 @@
     $("cursor-light").style.opacity = 0;
   });
 
-  /* ========== 4  Star figures: loose stars gather into a sum of money */
+  /* ========== 4  Shared by the star pictures */
   function rnd(s) {
     return () => (s = (s * 16807) % 2147483647) / 2147483647;
-  }
-  const gauss = (r) => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(6.283 * r());
-  // Points that spell a word, measured from its centre, one unit wide.
-  function textPts(txt) {
-    const c = document.createElement("canvas"),
-      w = 900,
-      h = 300;
-    c.width = w;
-    c.height = h;
-    const g = c.getContext("2d", { willReadFrequently: true });
-    let fs = 230;
-    const face = () => (g.font = `800 ${fs}px Barlow, Arial, sans-serif`);
-    face();
-    while (g.measureText(txt).width > w * 0.94 && fs > 60) {
-      fs -= 10;
-      face();
-    }
-    g.fillStyle = "#fff";
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    g.fillText(txt, w / 2, h / 2 + fs * 0.04);
-    const d = g.getImageData(0, 0, w, h).data,
-      pts = [];
-    for (let y = 0; y < h; y += 2)
-      for (let x = 0; x < w; x += 2)
-        if (d[(y * w + x) * 4 + 3] > 140) pts.push([(x - w / 2) / w, (y - h / 2) / w]);
-    return pts.length ? pts : [[0, 0]];
   }
   // Stars move away from the mouse or finger, and a tap sends a ripple through them.
   function nudge(cv) {
@@ -208,167 +129,324 @@
       return out;
     };
   }
-  // Figures spelt in stars. `figs` is a list of { txt, rgb, share } and go(i) moves to one.
-  // `share` is the part of the stars that spell it. The others wait around it.
-  function starField(cv, figs, place, count) {
-    const g = cv.getContext("2d"),
-      r = rnd(7),
-      rr = rnd(11),
-      N = count,
-      P = Array.from({ length: N }, () => ({
-        ph: r() * 6.283,
-        g1: gauss(r),
-        g2: gauss(r),
-        u: r(),
-        v: r(),
-        star: r() < 0.12,
-      })),
-      pts = figs.map((f) => {
-        const t = textPts(f.txt);
-        return P.map(() => (rr() < (f.share || 1) ? t[Math.floor(rr() * t.length)] : null));
-      });
+  const small = innerWidth < 700;
+
+  /* ========== 5  Opening: a night sky. Three lights, the three students, meet on the horizon,
+     become one gold star, and climb. Tap the sky to see it again. */
+  const TEAMS = 84,
+    PLACE = 7,
+    MEET = 2100, // the three lights come together, in milliseconds
+    CLIMB = 3200; // then the star climbs
+  function makeSky() {
+    const cv = $("sky"),
+      g = cv.getContext("2d"),
+      ground = document.createElement("canvas"),
+      r = rnd(29);
+    // every star keeps its place from the top, and a fixed spot across the sky
+    const sky = Array.from({ length: TEAMS }, (_, i) => ({
+      place: i + 1,
+      x: (i * 0.618034 + r() * 0.07) % 1,
+      up: r() - 0.5,
+      size: 0.7 + r() * 0.75,
+      ph: r() * 6.283,
+    }));
     let W = 0,
       H = 0,
-      A = { x: 0, y: 0, s: 1 },
-      from = -1,
-      to = 0,
-      t0 = 0,
-      sparks = [],
-      live = N;
+      wide = true,
+      from = [0, 0],
+      bend = [0, 0],
+      to = [0, 0],
+      high = 0, // the top of the sky, and the horizon
+      low = 0,
+      t0 = 0;
+    const radius = () => (wide ? W * 3.4 : W * 1.7);
+    const rim = (x) => {
+      const R = radius(),
+        dx = x - W * 0.5;
+      return low + R - Math.sqrt(R * R - dx * dx);
+    };
+    // the height of a place: the first is at the top, the last is just above the horizon
+    const level = (place) => high + (low - 14 - high) * Math.pow((place - 1) / (TEAMS - 1), 0.62);
     const size = () => {
-      const d = Math.min(devicePixelRatio || 1, small ? 1.5 : 2);
+      const d = Math.min(devicePixelRatio || 1, 2);
       W = cv.clientWidth;
       H = cv.clientHeight;
-      cv.width = W * d;
-      cv.height = H * d;
-      g.setTransform(d, 0, 0, d, 0, 0);
-      A = place(W, H);
-    };
-    const at = (k, p, i, out) => {
-      const q = k < 0 ? null : pts[k][i];
-      out[0] = A.x + (q ? q[0] : p.g1 * 0.42) * A.s;
-      out[1] = A.y + (q ? q[1] : p.g2 * 0.26) * A.s;
-      return q ? (figs[k].share ? 1.6 : 1) : k < 0 ? 0.8 : 0.4; // waiting stars are faint
-    };
-    const a = [0, 0],
-      b = [0, 0];
-    const draw = (t) => {
-      if (!t0) t0 = t;
-      const e = red ? 9999 : t - t0,
-        m = ease(clamp(e / (from < 0 ? 1200 : 1500))),
-        c0 = from < 0 ? [255, 255, 255] : figs[from].rgb,
-        c1 = figs[to].rgb,
-        push = nudge(cv),
-        dot = small ? 1.8 : 1.7;
-      g.clearRect(0, 0, W, H);
-      g.globalCompositeOperation = "lighter";
-      // three brightness groups and the loose stars, so the colour changes only four times
-      for (let q = 0; q < 4; q++) {
-        g.globalAlpha = q === 3 ? 0.45 : 0.55 + q * 0.2;
-        g.fillStyle =
-          q === 3 ? "#fff" : `rgb(${c0.map((v, i) => Math.round(v + (c1[i] - v) * m)).join()})`;
-        for (let i = 0; i < live; i++) {
-          const p = P[i];
-          if (p.star ? q !== 3 : i % 3 !== q) continue;
-          const dr = red ? 0 : t;
-          let x,
-            y,
-            z = 1;
-          if (p.star) {
-            x = A.x + p.g1 * A.s * 0.42 + Math.sin(dr / 3000 + p.ph) * 6;
-            y = A.y + p.g2 * A.s * 0.26 + Math.cos(dr / 3400 + p.ph) * 6;
-          } else {
-            z = at(to, p, i, b);
-            x = b[0] + Math.sin(dr / 700 + p.ph) * 0.6;
-            y = b[1] + Math.cos(dr / 800 + p.ph) * 0.6;
-            if (m < 1) {
-              z += (at(from, p, i, a) - z) * (1 - m);
-              const sw = Math.sin(m * Math.PI) * A.s * 0.07 * p.g1;
-              x += (a[0] - b[0]) * (1 - m) + sw;
-              y += (a[1] - b[1]) * (1 - m) - sw * 0.6;
-            }
+      if (!W || !H) return;
+      wide = W > 700;
+      cv.width = ground.width = W * d;
+      cv.height = ground.height = H * d;
+      const short = innerHeight < 480,
+        bar = $("top").offsetHeight,
+        facts = document.querySelector(".hero-facts").getBoundingClientRect(),
+        title = document.querySelector(".hero-title").getBoundingClientRect(),
+        here = cv.getBoundingClientRect().top;
+      high = bar + (wide ? 34 : 26);
+      low = wide
+        ? short
+          ? H * 0.72
+          : facts.top - here - Math.max(34, H * 0.055)
+        : title.top - here - 34;
+      from = [W * (wide ? 0.47 : 0.14), 0];
+      from[1] = rim(from[0]);
+      to = [W * (wide ? 0.79 : 0.76), 0];
+      to[1] = level(PLACE);
+      bend = [W * (wide ? 0.73 : 0.7), from[1] - (from[1] - to[1]) * 0.06];
+      // the six above are spread out, so that they can be counted. The rest keep clear of the words and of each other
+      const R0 = wide ? 27 : 20,
+        words = [title, facts].map((b) => [
+          b.left - 12,
+          b.top - here - 12,
+          b.right + 12,
+          b.bottom - here + 12,
+        ]);
+      words.push([to[0] - R0 - 8, to[1] - R0 - 8, to[0] + R0 + 8, to[1] + R0 + 8]);
+      const set = [];
+      for (const p of sky) {
+        if (p.place === PLACE) continue;
+        p.y = level(p.place) + (p.place > 9 ? p.up * 12 : 0);
+        if (p.place < PLACE)
+          p.at =
+            W *
+            (wide ? [0.45, 0.55, 0.9, 0.64, 0.715, 0.965] : [0.2, 0.33, 0.45, 0.89, 0.07, 0.95])[
+              p.place - 1
+            ];
+        else
+          for (let n = 0; n < 60; n++) {
+            p.at = W * (0.02 + 0.96 * ((p.x + n * 0.381966) % 1));
+            const clear =
+              !words.some((b) => p.at > b[0] && p.at < b[2] && p.y > b[1] && p.y < b[3]) &&
+              !set.some(
+                (q) => Math.hypot(q.at - p.at, q.y - p.y) < (wide ? 46 : 19) * (1 - n / 90),
+              );
+            if (clear) break;
           }
-          if (push) {
-            const q2 = push(x, y);
-            x += q2[0];
-            y += q2[1];
-          }
-          g.fillRect(x, y, dot * z, dot * z);
-        }
+        set.push(p);
       }
-      // sparks fly out as the money turns to gold
-      const k = (e - 1250) / 1000;
-      if (from >= 0 && to > from && k > 0 && k < 1 && !red) {
-        if (!sparks.length)
-          sparks = Array.from({ length: 70 }, () => [Math.random() * 6.283, 0.3 + Math.random()]);
-        const o = 1 - Math.pow(1 - k, 3);
-        g.globalAlpha = 1 - k;
-        g.fillStyle = "#fff1cc";
-        for (const [an, v] of sparks)
-          g.fillRect(
-            A.x + Math.cos(an) * v * o * A.s * 0.6,
-            A.y + Math.sin(an) * v * o * A.s * 0.36,
-            2.2,
-            2.2,
-          );
+      // the ground is drawn once: a dark world with the light of day behind its edge
+      const s = ground.getContext("2d"),
+        R = radius(),
+        mid = [W * 0.5, low + R];
+      s.setTransform(d, 0, 0, d, 0, 0);
+      s.clearRect(0, 0, W, H);
+      const haze = s.createRadialGradient(
+        from[0],
+        from[1] + 10,
+        0,
+        from[0],
+        from[1] + 10,
+        Math.max(W * 0.55, 300),
+      );
+      haze.addColorStop(0, "rgba(240,169,28,.34)");
+      haze.addColorStop(0.22, "rgba(226,120,40,.16)");
+      haze.addColorStop(0.6, "rgba(70,84,170,.10)");
+      haze.addColorStop(1, "rgba(40,50,120,0)");
+      s.fillStyle = haze;
+      s.fillRect(0, 0, W, H);
+      const dusk = s.createLinearGradient(0, low - H * 0.3, 0, low + 20);
+      dusk.addColorStop(0, "rgba(44,58,140,0)");
+      dusk.addColorStop(1, "rgba(62,82,180,.26)");
+      s.fillStyle = dusk;
+      s.fillRect(0, 0, W, H);
+      const shade = s.createLinearGradient(0, low, 0, H);
+      shade.addColorStop(0, "#090b16");
+      shade.addColorStop(0.35, "#04050b");
+      shade.addColorStop(1, "#04050b");
+      s.beginPath();
+      s.arc(mid[0], mid[1], R, 0, 6.2832);
+      s.fillStyle = shade;
+      s.fill();
+      const edge = s.createLinearGradient(0, 0, W, 0),
+        at = from[0] / W;
+      edge.addColorStop(0, "rgba(120,140,235,.25)");
+      edge.addColorStop(Math.max(0.01, at - 0.12), "rgba(246,196,110,.75)");
+      edge.addColorStop(at, "rgba(255,246,222,1)");
+      edge.addColorStop(Math.min(0.9, at + 0.16), "rgba(246,184,54,.7)");
+      edge.addColorStop(1, "rgba(120,140,235,.22)");
+      s.strokeStyle = edge;
+      for (const [w, o] of [
+        [16, 0.05],
+        [8, 0.1],
+        [3.5, 0.3],
+        [1.3, 1],
+      ]) {
+        s.globalAlpha = o;
+        s.lineWidth = w;
+        s.beginPath();
+        s.arc(mid[0], mid[1], R, 0, 6.2832);
+        s.stroke();
+      }
+      s.globalAlpha = 1;
+    };
+    const along = (k) => {
+      const a = (1 - k) * (1 - k),
+        b = 2 * (1 - k) * k,
+        c = k * k;
+      return [a * from[0] + b * bend[0] + c * to[0], a * from[1] + b * bend[1] + c * to[1]];
+    };
+    const glow = (x, y, R, rgb, o) => {
+      const f = g.createRadialGradient(x, y, 0, x, y, R);
+      f.addColorStop(0, `rgba(${rgb},${o})`);
+      f.addColorStop(0.3, `rgba(${rgb},${o * 0.3})`);
+      f.addColorStop(1, `rgba(${rgb},0)`);
+      g.fillStyle = f;
+      g.fillRect(x - R, y - R, R * 2, R * 2);
+    };
+    const spark = (x, y, R) => {
+      g.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const q = i % 2 ? R * 0.2 : R;
+        g.lineTo(x + Math.sin(i * 0.7854) * q, y - Math.cos(i * 0.7854) * q);
+      }
+      g.fill();
+    };
+    const draw = (now) => {
+      if (!W || !H) return;
+      if (!t0) t0 = now;
+      const e = red ? 1e6 : now - t0,
+        meet = ease(clamp((e - 500) / (MEET - 500))),
+        k = e < MEET ? 0 : 1 - Math.pow(1 - clamp((e - MEET) / CLIMB), 2.6),
+        done = clamp((e - MEET - CLIMB * 0.8) / 900);
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, cv.width, cv.height);
+      g.drawImage(ground, 0, 0);
+      const d = cv.width / W;
+      g.setTransform(d, 0, 0, d, 0, 0);
+      // the other 83 teams
+      for (const p of sky) {
+        if (p.place === PLACE) continue;
+        const x = p.at,
+          y = p.y,
+          above = p.place < PLACE,
+          o =
+            (above ? 0.95 : 0.42 + p.size * 0.28) *
+            (red ? 1 : 0.82 + 0.18 * Math.sin(now / 1100 + p.ph)),
+          R = above ? 5.4 : 1.6 + p.size * 1.9;
+        g.globalAlpha = o;
+        g.fillStyle = above ? "#fff" : "#b9c5ee";
+        spark(x, y, R);
       }
       g.globalAlpha = 1;
+      // the three who became one
+      if (meet < 1) {
+        const wait = wide ? W * 0.13 : W * 0.26;
+        [0, 1, 2].forEach((i) => {
+          const x = from[0] + (wide ? (i - 1) * wait : i * wait) * (1 - meet),
+            y = rim(x) - 3 - Math.sin(meet * Math.PI) * (26 + i * 9),
+            o = clamp(e / 250);
+          glow(x, y, 34, "246,184,54", 0.8 * o);
+          g.fillStyle = "#fff3d2";
+          g.globalAlpha = o;
+          spark(x, y, 7);
+          g.globalAlpha = 1;
+        });
+      }
+      if (e > MEET * 0.9) {
+        // the path it took, brightest at the star
+        const flash = clamp(1 - (e - MEET * 0.9) / 900);
+        if (flash > 0 && flash < 1)
+          glow(from[0], from[1], 190 * (1.2 - flash * 0.5), "255,214,130", flash * 0.8);
+        const [x, y] = along(k),
+          path = g.createLinearGradient(from[0], from[1], x + 0.1, y);
+        path.addColorStop(0, "rgba(240,169,28,.1)");
+        path.addColorStop(0.6, "rgba(240,169,28,.75)");
+        path.addColorStop(1, "rgba(255,236,190,1)");
+        g.strokeStyle = path;
+        g.beginPath();
+        for (let i = 0; i <= 60; i++) g.lineTo(...along((i / 60) * k));
+        for (const [w, o] of [
+          [wide ? 14 : 10, 0.1],
+          [wide ? 6 : 4.5, 0.25],
+          [wide ? 2.2 : 1.8, 1],
+        ]) {
+          g.globalAlpha = o;
+          g.lineWidth = w;
+          g.stroke();
+        }
+        g.globalAlpha = 1;
+        const R =
+          (wide ? 27 : 20) * (0.55 + 0.45 * k) * (red ? 1 : 1 + 0.05 * Math.sin(now / 800) * done);
+        glow(x, y, R * 5.2, "246,178,48", 0.55);
+        glow(x, y, R * 1.7, "255,236,190", 0.9);
+        g.fillStyle = "#fff8e6";
+        spark(x, y, R);
+      }
     };
     size();
     new ResizeObserver(() => {
       size();
       if (red) draw(1);
     }).observe(cv);
-    return {
-      cv,
-      draw,
-      ease: () => (live = Math.max(N >> 2, Math.floor(live * 0.65))),
-      go(i, start) {
-        from = start ? -1 : to;
-        to = i;
-        t0 = 0;
-        sparks = [];
+    if (document.fonts)
+      document.fonts.ready.then(() => {
+        size();
         if (red) draw(1);
-      },
-    };
-  }
-  const WHITE = [255, 255, 255],
-    GOLD = [246, 184, 54];
-  const small = innerWidth < 700;
-
-  /* ========== 5  Opening: the starting cash becomes the final cash. Tap to play it again.
-     One star in five spells €40,000 and all of them spell €197,158, because it grew that much. */
-  const MONEY = [
-    { txt: "€40,000", rgb: WHITE, share: 40000 / 197158 },
-    { txt: "€197,158", rgb: GOLD },
-  ];
-  let hero = null,
-    heroT = 0;
-  function playHero(start) {
-    clearTimeout(heroT);
-    hero.go(red ? 1 : 0, start);
-    if (!red) heroT = setTimeout(() => hero.go(1), 2500);
-  }
-  function makeHero() {
-    hero = starField(
-      $("opening-stars"),
-      MONEY,
-      (W, H) =>
-        W > 900
-          ? { x: W * 0.73, y: H * 0.47, s: W * 0.42 }
-          : innerHeight < 480
-            ? { x: W * 0.79, y: H * 0.5, s: W * 0.36 }
-            : { x: W * 0.5, y: Math.min(H * 0.24, 300), s: Math.min(W * 0.92, H * 0.6) },
-      small ? 2400 : 5000,
-    );
-    playHero(true);
-    scene(hero);
-    $("stage").addEventListener("click", (e) => {
-      if (!e.target.closest("a,button")) playHero();
+      });
+    scene({ cv, draw, ease: () => {} });
+    $("story").addEventListener("click", (e) => {
+      if (!e.target.closest("a,button")) t0 = 0;
     });
   }
 
-  /* ========== 6  Ranking: one set of stars moves closer to home, from the world, to the UK,
+  /* ========== 6  Competition: one star, Synera. It opens once, then breathes */
+  function makeTeams() {
+    const cv = $("teams"),
+      g = cv.getContext("2d");
+    let t0 = 0;
+    const draw = (now) => {
+      if (!t0) t0 = now;
+      const d = Math.min(devicePixelRatio || 1, 2),
+        W = cv.clientWidth,
+        H = cv.clientHeight;
+      if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) {
+        cv.width = Math.round(W * d);
+        cv.height = Math.round(H * d);
+      }
+      g.setTransform(d, 0, 0, d, 0, 0);
+      g.clearRect(0, 0, W, H);
+      const e = red ? 1e6 : now - t0,
+        open = ease(clamp(e / 1300)),
+        beat = red ? 0 : Math.sin(now / 1100),
+        x = W / 2,
+        y = H / 2,
+        R = Math.min(W, H) * 0.34 * open * (1 + 0.025 * beat),
+        glow = (r, rgb, o) => {
+          const f = g.createRadialGradient(x, y, 0, x, y, r);
+          f.addColorStop(0, `rgba(${rgb},${o})`);
+          f.addColorStop(0.35, `rgba(${rgb},${o * 0.28})`);
+          f.addColorStop(1, `rgba(${rgb},0)`);
+          g.fillStyle = f;
+          g.fillRect(0, 0, W, H);
+        },
+        star = (r, inner) => {
+          g.beginPath();
+          for (let k = 0; k < 8; k++) {
+            const z = k % 2 ? r * inner : r;
+            g.lineTo(x + Math.sin(k * 0.7854) * z, y - Math.cos(k * 0.7854) * z);
+          }
+          g.fill();
+        };
+      if (R < 1) return;
+      glow(Math.min(W, H) / 2, "240,169,28", 0.7 * open);
+      glow(R * 1.1, "255,226,160", (0.6 + 0.1 * beat) * open);
+      // a thin ray of light to each side
+      const ray = g.createLinearGradient(x - W * 0.46 * open, 0, x + W * 0.46 * open, 0);
+      ray.addColorStop(0, "rgba(246,184,54,0)");
+      ray.addColorStop(0.5, "rgba(255,236,190,.9)");
+      ray.addColorStop(1, "rgba(246,184,54,0)");
+      g.fillStyle = ray;
+      g.fillRect(x - W * 0.46 * open, y - 0.6, W * 0.92 * open, 1.2);
+      const gold = g.createRadialGradient(x, y, 0, x, y, R);
+      gold.addColorStop(0, "#fffaf0");
+      gold.addColorStop(0.3, "#ffe3a1");
+      gold.addColorStop(1, "#f0a91c");
+      g.fillStyle = gold;
+      star(R, 0.19);
+    };
+    new ResizeObserver(() => red && draw(1)).observe(cv);
+    scene({ cv, draw, ease: () => {} });
+  }
+
+  /* ========== 7  Ranking: one set of stars moves closer to home, from the world, to the UK,
      to the ten agencies in Synera's market. The gold star is always Synera.
      LAND and UK are dot maps made from Natural Earth, which is in the public domain. */
   const LAND =
@@ -377,9 +455,9 @@
       "AAAAAAAAAAAAgAAAEAAAAAAAAAAAAAAAACAAAAQAAACAAAAAAAB8AADPgAAz4AAEfAABH/wALf+AAP/gABf8AAP/AADv4AAL/AAAfwAAI/gABX+AAG/wAAH/AB5/4APvfgD8H8A/gf4D4D/AAAP8AAB/gAAP8AA3/wAD/+AA//sAB//4AP/+AB//4B//+AP//wBf/4AAf/AAf/+AD//gA/+QAHgAABoAAAYAAAAAAAA=",
     HOME = [53.48, -2.24], // Manchester
     PLACES = [
-      "Only six teams in the world finished higher.",
-      "Only one UK team finished higher.",
-      "All nine direct rivals finished lower.",
+      "Only six teams worldwide ranked higher",
+      "Only one UK team ranked higher",
+      "All nine direct competitors ranked lower",
     ];
   function makeRank() {
     const box = document.querySelector(".place-list"),
@@ -404,7 +482,7 @@
       r = rnd(3),
       lag = Array.from({ length: N }, () => r() * 0.35);
     // ten agencies in rows of one, two, three and four, with Synera at the top
-    const ten = [];
+    const ten = [33, 34, 35, 36, 47, 48, 49, 50, 61, 62];
     for (let row = 0; row < 4; row++)
       for (let k = 0; k <= row; k++) ten.push([(k - row / 2) * 0.54, row * 0.48 - 0.72]);
     let W = 0,
@@ -570,7 +648,7 @@
     ).observe(cv);
   }
 
-  /* ========== 7  Impact: a river of stars. Its branches are as wide as costs and profit */
+  /* ========== 8  Business: a river of stars. Its branches are as wide as costs and profit */
   function makeRiver() {
     const cv = $("impact-stars"),
       g = cv.getContext("2d"),
@@ -653,10 +731,10 @@
     scene({ cv, draw, ease: () => (live = Math.max(N >> 2, Math.floor(live * 0.65))) });
   }
 
-  /* ========== 8  Things that move as they arrive */
+  /* ========== 9  Things that move as they arrive */
   document
     .querySelectorAll(
-      ".band h2,.band .lead,.place,.river,.service-list li,.roles > div,.months > li,.tool,.team,.fair,.lessons details",
+      ".ask,.band h2,.band .lead,.pair,.votes,.place,.river,.service-list li,.roles > div,.months > li,.tool,.team,.lessons details",
     )
     .forEach((el) => el.classList.add("reveal"));
   document.querySelectorAll(".band h2").forEach((el) => {
@@ -728,7 +806,7 @@
     io.observe(el);
   });
 
-  /* ========== 9  Timeline: a light follows the reader from January to June */
+  /* ========== 10 Journey: a light follows the reader from January to June */
   {
     const ol = document.querySelector(".months"),
       li = [...ol.children];
@@ -743,29 +821,112 @@
     go();
   }
 
-  /* ========== 10 Keep the opening on one screen. On a short window it could grow up under the
-     menu, so it is measured and scaled down just enough to fit. */
+  /* ========== 11 The frame of each part: the line of stars beside the question, and the pause */
   {
-    const stage = $("stage"),
-      hero = stage.querySelector(".hero");
-    const fit = () => {
-      hero.style.transform = "";
-      if (innerHeight < 480) return; // a phone on its side: the opening grows instead
-      const top = $("top").offsetHeight + 14;
-      const bottom = parseFloat(getComputedStyle(hero).bottom) || 0;
-      const room = stage.clientHeight - top - bottom;
-      const k = Math.min(1, room / hero.offsetHeight);
-      if (k < 1) {
-        hero.style.transformOrigin = "left bottom";
-        hero.style.transform = `scale(${Math.max(0.6, k).toFixed(3)})`;
-      }
+    const parts = [...document.querySelectorAll(".band")],
+      star = (x, R) =>
+        `<path d="M${[...Array(8).keys()]
+          .map((i) => {
+            const q = i % 2 ? R * 0.3 : R;
+            return `${(x + Math.sin(i * 0.7854) * q).toFixed(1)} ${(17 - Math.cos(i * 0.7854) * q).toFixed(1)}`;
+          })
+          .join("L")}z"/>`;
+    parts.forEach((p, n) => {
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "svg"),
+        ask = p.querySelector(".ask");
+      line.setAttribute("aria-hidden", "true");
+      ask.append(line);
+      // one star for each part of the page. The stars up to this part are lit, and this one is the largest
+      const lay = () => {
+        const w = line.clientWidth,
+          gap = (w - 12) / (parts.length - 1);
+        line.innerHTML =
+          w < 60
+            ? ""
+            : `<line x1="6" y1="17" x2="${w - 6}" y2="17"/>` +
+              parts
+                .map((_, i) =>
+                  star(6 + gap * i, i === n ? 10 : 4.5).replace(
+                    "<path",
+                    i <= n ? '<path class="lit"' : "<path",
+                  ),
+                )
+                .join("");
+      };
+      new ResizeObserver(lay).observe(line);
+    });
+    // a part taller than the window scrolls to its end first, then holds
+    const hold = () => {
+      const room = innerHeight - $("top").offsetHeight;
+      parts.forEach((p) => {
+        p.classList.remove("hold");
+        if (red || innerHeight < 480) return;
+        const h = Math.max(room, p.firstElementChild.getBoundingClientRect().height);
+        p.style.setProperty("--h", h + "px");
+        p.style.setProperty("--over", Math.max(0, h - room) + "px");
+        p.classList.add("hold");
+      });
     };
-    fit();
-    addEventListener("resize", fit);
-    if (document.fonts) document.fonts.ready.then(fit);
+    hold();
+    addEventListener("resize", hold);
+    addEventListener("load", hold);
+    if (document.fonts) document.fonts.ready.then(hold);
+  }
+  // at the end, the line of stars beside every question runs into the card from both sides
+  document.querySelectorAll(".run").forEach((line, side) => {
+    new ResizeObserver(() => {
+      const w = line.clientWidth;
+      line.innerHTML =
+        w < 60
+          ? ""
+          : `<line x1="0" y1="17" x2="${w}" y2="17"/>` +
+            [0, 1, 2, 3]
+              .map((i) => {
+                const k = (i + 0.5) / 4, // 0 is the far end and 1 is the card
+                  x = side ? w * (1 - k) : w * k,
+                  R = 4 + k * 7,
+                  points = [...Array(8).keys()].map((n) => {
+                    const q = n % 2 ? R * 0.3 : R;
+                    return `${(x + Math.sin(n * 0.7854) * q).toFixed(1)} ${(17 - Math.cos(n * 0.7854) * q).toFixed(1)}`;
+                  });
+                return `<path class="lit" style="--i:${i}" d="M${points.join("L")}z"/>`;
+              })
+              .join("");
+    }).observe(line);
+  });
+  // the picture on each tool card is the idea of that site's cover
+  {
+    const book = document.querySelector(".book .art"),
+      mind = document.querySelector(".mind .art"),
+      hues = ["#f0935f", "#df7bcf", "#52c7ba", "#6aa2f2", "#95c77b", "#a98cf5"],
+      r = rnd(5);
+    // six departments feed one total
+    book.innerHTML =
+      hues
+        .map((c, i) => {
+          const x = 78 + i * 56;
+          return (
+            [0, 1, 2, 3]
+              .map(
+                (k) =>
+                  `<rect x="${x}" y="${14 + k * 11}" width="${18 + r() * 24}" height="5" fill="${c}" opacity="${0.45 + r() * 0.5}"/>`,
+              )
+              .join("") +
+            `<path d="M${x + 21} 60C${x + 21} 82 240 74 240 92" fill="none" stroke="${c}" opacity=".55"/>`
+          );
+        })
+        .join("") + '<rect x="196" y="92" width="88" height="14" fill="#f0a91c"/>';
+    // many possible months settle into one answer
+    mind.innerHTML =
+      Array.from({ length: 34 }, (_, i) => {
+        const a = 60 + (i - 16.5) * 3.1,
+          b = 60 + (r() - 0.5) * 100;
+        return `<path d="M-10 60C90 60 110 ${a.toFixed(0)} 200 ${b.toFixed(0)}S330 60 420 60" fill="none" stroke="#fff" opacity="${(0.1 + r() * 0.25).toFixed(2)}"/>`;
+      }).join("") +
+      '<path d="M330 60H420" stroke="#fff" stroke-width="2"/><rect x="414" y="54" width="12" height="12" fill="#fff"/>';
   }
 
-  /* ========== 11 Page progress and menu */
+  /* ========== 12 Page progress and menu */
   {
     const bar = $("page-progress"),
       links = [...document.querySelectorAll("#nav a")],
@@ -810,11 +971,10 @@
     edge();
   }
 
-  /* ========== 12 Drawing loop */
+  /* ========== 12b Drawing loop */
   // Only the pictures on screen are drawn, and the loop stops when there are none.
   // If a device cannot keep up, each picture drops some stars.
-  const scenes = new Set(),
-    tut = $("tut");
+  const scenes = new Set();
   let ticking = false,
     before = 0,
     slow = 0;
@@ -832,7 +992,7 @@
   }
   function frame(t) {
     if (!scenes.size) return void (ticking = false);
-    if (!tut.classList.contains("on")) scenes.forEach((s) => s.draw(t));
+    scenes.forEach((s) => s.draw(t));
     const gap = before ? t - before : 0;
     before = t;
     if (gap && gap < 400) slow = gap > 26 ? slow + 1 : Math.max(0, slow - 0.5);
@@ -1022,16 +1182,6 @@
   }
 
   /* ========== 14 Start */
-  // links that open a new tab say so
-  document.querySelectorAll('a[target="_blank"]').forEach((a) => {
-    if (a.hasAttribute("aria-label"))
-      a.setAttribute("aria-label", a.getAttribute("aria-label") + " " + t("(opens in a new tab)"));
-    else
-      a.insertAdjacentHTML(
-        "beforeend",
-        `<span class="visually-hidden"> ${t("(opens in a new tab)")}</span>`,
-      );
-  });
   // the language menu keeps the reader's place, and closes on a tap elsewhere
   {
     const menu = document.querySelector(".language");
@@ -1050,13 +1200,8 @@
       menu.firstElementChild.focus();
     });
   }
-  // the star figures are traced from the heading font, so wait for it, but not for long
-  Promise.race([
-    document.fonts ? document.fonts.load("800 100px Barlow") : null,
-    new Promise((r) => setTimeout(r, 2500)),
-  ]).then(() => {
-    makeHero();
-    makeRiver();
-    makeRank();
-  });
+  makeSky();
+  makeTeams();
+  makeRiver();
+  makeRank();
 }

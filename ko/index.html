@@ -35,339 +35,215 @@
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
-<link rel="stylesheet" href="../assets/css/walkthroughs.css">
 </head>
 <body>
 
-<svg class="icons" width="0" height="0" aria-hidden="true">
- <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2 3.77-2 4.03 0 4.77 2.65 4.77 6.1v5.3h-4v-4.7c0-1.12-.02-2.56-1.56-2.56-1.56 0-1.8 1.22-1.8 2.48v4.78h-4z"/></symbol>
- <symbol id="icon-zoom" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
-</svg>
-<div id="glossary-tip" role="tooltip"></div>
 <div id="cursor-light" aria-hidden="true"></div>
-<noscript><p style="position:relative;z-index:300;margin:0;padding:14px 20px;background:#f0a91c;color:#000;font:600 14px/1.5 Arial,sans-serif">별 그림, 둘러보기, 인물 사진을 보려면 JavaScript를 켜 주세요.</p></noscript>
-<a class="skip" href="#ranking">결과로 바로 가기</a>
+<noscript><p style="position:relative;z-index:300;margin:0;padding:14px 20px;background:#f0a91c;color:#000;font:600 14px/1.5 Arial,sans-serif">별 그림과 인물 사진을 보려면 JavaScript를 켜 주세요</p></noscript>
+<a class="skip" href="#challenge">첫 부분으로 건너뛰기</a>
 <header id="top">
  <div class="wrap">
-  <a class="wordmark" href="#story" aria-label="Synera, 처음으로"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6" fill="none" stroke="#f0a91c" stroke-width="8.4" stroke-linecap="round"/><circle cx="43.2" cy="24.2" r="5" fill="#f0a91c"/></svg><span>Synera</span></a>
-  <nav id="nav" aria-label="페이지 구성"><a href="#ranking">순위</a><a href="#impact">성과</a><a href="#services">서비스</a><a href="#results">역할</a><a href="#timeline">흐름</a><a href="#decisions">의사결정</a><a href="#team">팀</a><a href="#lessons">배운 점</a></nav>
+  <a class="wordmark" href="#story" aria-label="Team Synera, 처음으로"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg><span>Team Synera</span></a>
+  <nav id="nav" aria-label="페이지 구성"><a href="#challenge">대회</a><a href="#team">팀</a><a href="#journey">여정</a><a href="#decisions">의사결정</a><a href="#business">사업</a><a href="#results">역할</a><a href="#ranking">순위</a><a href="#lessons">배운 점</a></nav>
   <details class="language"><summary aria-label="언어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg></summary><ul><li><a href="../" lang="en-GB" hreflang="en-GB">English</a></li><li><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="../ko/" lang="ko" hreflang="ko" aria-current="page">한국어</a></li></ul></details><i id="page-progress" aria-hidden="true"></i>
  </div>
 </header>
 
 <main id="main">
-<!-- ===== 1 Opening ===== -->
+<!-- ===== Opening ===== -->
 <section id="story" aria-label="한눈에 보는 Synera">
- <div id="stage">
-  <canvas id="opening-stars" aria-hidden="true"></canvas>
-  <div class="hero">
-   <div class="identity"><b>Synera</b><span class="affiliation"><span>Alliance Manchester Business School</span><span>맨체스터대학교</span></span></div>
-   <h1><span class="gain">디지털 마케팅 회사</span>를 운영한 여섯 달</h1>
-   <p>맨체스터대학교 학생 세 명이 대학 팀을 위한 <button type="button" class="term" data-g="sim">경영 시뮬레이션</button> 대회 <button type="button" class="term" data-g="boss">BOSS</button>에서 Synera를 운영했습니다.</p>
-   <div class="hero-stats"><div><b>€40,000</b><span>시작 현금</span></div><div class="final"><b>€197,158</b><span>최종 현금</span></div><div><b>7위</b><span>전 세계 84개 팀 중</span></div></div>
-   <div class="hero-action"><a href="#ranking">여정 시작하기</a></div>
+ <canvas id="sky" role="img" aria-label="밤하늘. 세 개의 빛이 지평선에서 만나 금빛 별 하나, Synera가 되어 떠오릅니다."></canvas>
+ <div class="wrap hero">
+  <div class="hero-title">
+   <h1><span>세 명의 학생</span> <span>하나의 회사</span> <span>여섯 달</span></h1>
+   <p><span>Synera는 BOSS 2026 경영 대회의</span> <span>디지털 마케팅 회사입니다</span></p>
+  </div>
+  <div class="hero-facts">
+   <dl class="nums"><div class="gold"><dt>전 세계 84개 팀 중</dt><dd>7위</dd></div><div><dt>시장 내 10개 회사 중</dt><dd>1위</dd></div><div><dt>기말 현금, €40,000에서 시작</dt><dd>€197,158</dd></div></dl>
+   <dl class="who"><div><dt>지도교수</dt><dd>William Il-kuk Kang</dd></div><div><dt>팀</dt><dd>Louie Koo, Anita Chang, Lucas Kong</dd></div><div><dt>대학교</dt><dd><span class="nw">Alliance Manchester Business School,</span> <span class="nw">맨체스터 대학교</span></dd></div></dl>
   </div>
  </div>
 </section>
 
-<!-- ===== 2 Ranking ===== -->
-<section id="ranking" class="band">
+<!-- ===== 1 Competition ===== -->
+<section id="challenge" class="band">
  <div class="wrap">
-  <h2><span class="gain">Synera</span>의 최종 순위</h2>
-  <div class="place">
-   <div><canvas id="ranking-stars" aria-hidden="true"></canvas><p class="place-note">전 세계에서 여섯 팀만 더 높은 순위에 올랐습니다.</p></div>
-   <div class="place-list" role="group" aria-label="순위를 고르면 별 그림으로 볼 수 있습니다">
-    <button type="button" class="on" aria-pressed="true"><b>7위</b><strong>전 세계</strong><span>30개국 84개 팀 중</span></button>
-    <button type="button" aria-pressed="false"><b>2위</b><strong>영국</strong><span>15개 대학의 팀 중</span></button>
-    <button type="button" aria-pressed="false"><b>1위</b><strong>같은 시장</strong><span>10개 회사 중</span></button>
-   </div>
+  <p class="ask"><b>1</b><span>어떤 대회인가요?</span></p>
+  <h2>국제 경영 시뮬레이션 대회</h2>
+  <p class="lead">30개국 대학 팀이 <span class="nw">2026년 11월 5일부터</span> <span class="nw">12월 13일까지</span> 온라인으로 겨뤘습니다</p>
+  <div class="pair">
+   <figure class="field"><canvas id="teams" role="img" aria-label="금빛 별 하나, Synera"></canvas><figcaption><span><b>6</b>라운드, 한 달씩</span><span><b>10</b>개 회사가 한 시장에</span><span><b>84</b>개 팀 세계 순위</span></figcaption></figure>
+   <dl class="case"><div><dt>회사 운영</dt><dd>지도교수 한 명과 학생 세 명이 가상 디지털 마케팅 회사를 운영합니다</dd></div><div><dt>의사결정</dt><dd>한 라운드는 한 달이며 서비스, 가격, 직원, 장비, 마케팅을 결정합니다</dd></div><div><dt>시장 경쟁</dt><dd>같은 시장의 10개 회사가 같은 고객을 두고 경쟁합니다</dd></div><div><dt>점수 획득</dt><dd>매달 이익, 직원, 고객, 성장, 부채로 점수를 매깁니다</dd></div><div><dt>세계 순위</dt><dd>모든 시장의 누적 점수로 하나의 세계 순위를 매겨 우승 팀을 정합니다</dd></div></dl>
   </div>
  </div>
 </section>
 
-<!-- ===== 3 Impact ===== -->
-<section id="impact" class="band">
+<!-- ===== 2 Team ===== -->
+<section id="team" class="band">
  <div class="wrap">
-  <h2>€1를 쓸 때마다 매출 <span class="gain">€1.41</span></h2>
+  <p class="ask"><b>2</b><span>팀은 누구인가요?</span></p>
+  <h2>지도교수 한 명, 학생 세 명</h2>
+  <p class="lead">지도교수가 맨체스터 대학교 대표로 선발한 두 팀 중 하나</p>
+  <article class="mem chief">
+   <div class="ph sph"><canvas class="portrait" data-portrait="william-kang" width="520" height="520" role="img" aria-label="William Il-kuk Kang의 사진"></canvas></div>
+   <div class="mb"><p class="role">지도교수</p><h3>William <span class="nw">Il-kuk Kang</span></h3><p class="ttl">Alliance Manchester Business School 선임 강사</p><a class="in" href="https://www.linkedin.com/in/william-il-kuk-kang-b06399a1/" target="_blank" rel="noopener noreferrer" aria-label="William Il-kuk Kang의 LinkedIn">LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+  </article>
+  <div class="team">
+   <article class="mem">
+    <div class="ph"><canvas class="portrait" data-portrait="louie-koo" width="520" height="520" role="img" aria-label="Louie Koo의 사진"></canvas></div>
+    <div class="mb"><h3>Louie Koo</h3><p class="ttl">최고영업책임자<br>최고인사책임자</p><a class="in" href="https://www.linkedin.com/in/dongjaekoo/" target="_blank" rel="noopener noreferrer" aria-label="Louie Koo의 LinkedIn">LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+   </article>
+   <article class="mem">
+    <div class="ph"><canvas class="portrait" data-portrait="anita-chang" width="520" height="520" role="img" aria-label="Anita Chang의 사진"></canvas></div>
+    <div class="mb"><h3>Anita Chang</h3><p class="ttl">최고마케팅책임자</p><a class="in" href="https://www.linkedin.com/in/anita-chang1213/" target="_blank" rel="noopener noreferrer" aria-label="Anita Chang의 LinkedIn">LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+   </article>
+   <article class="mem">
+    <div class="ph"><canvas class="portrait" data-portrait="lucas-kong" width="520" height="520" role="img" aria-label="Lucas Kong의 사진"></canvas></div>
+    <div class="mb"><h3>Lucas Kong</h3><p class="ttl">최고재무책임자<br>최고지속가능경영책임자</p><a class="in" href="https://www.linkedin.com/in/thelucaskong/" target="_blank" rel="noopener noreferrer" aria-label="Lucas Kong의 LinkedIn">LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 3 Journey ===== -->
+<section id="journey" class="band">
+ <div class="wrap">
+  <p class="ask"><b>3</b><span>Synera의 성과는?</span></p>
+  <h2><span class="loss">두 달의 손실</span> 뒤 <span class="gain">네 달의 이익</span></h2>
+  <p class="lead">월별 세전 이익</p>
+  <ol class="months">
+   <li><h3><em>1월</em>회사 설립</h3><div class="profit-row"><div class="bar"><i class="loss" style="width:9.7%"></i></div><b class="loss">−€7,330</b></div><p class="facts"><span>매출 €0</span></p></li>
+   <li><h3><em>2월</em>예측을 크게 밑돈 고객 수요</h3><div class="profit-row"><div class="bar"><i class="loss" style="width:13.4%"></i></div><b class="loss">−€10,070</b></div><p class="facts"><span>매출 €39,900</span><span>직원 3명</span><span>서비스 3개</span></p></li>
+   <li><h3><em>3월</em>웹사이트 서비스를 더해 낸 첫 이익</h3><div class="profit-row"><div class="bar"><i style="width:21.0%"></i></div><b>€15,791</b></div><p class="facts"><span>매출 €87,305</span><span>직원 4명</span><span>서비스 6개</span></p></li>
+   <li><h3><em>4월</em>팀 확대, 앱과 디자인 서비스 추가</h3><div class="profit-row"><div class="bar"><i style="width:73.5%"></i></div><b>€55,302</b></div><p class="facts"><span>매출 €199,845</span><span>직원 7명</span><span>서비스 9개</span></p></li>
+   <li><h3><em>5월</em>모든 서비스를 갖추고 낸 최고 이익</h3><div class="profit-row"><div class="bar"><i style="width:100.0%"></i></div><b>€75,213</b></div><p class="facts"><span>매출 €181,130</span><span>직원 7명</span><span>서비스 12개</span></p></li>
+   <li><h3><em>6월</em>수요 감소, 모든 고객에게 서비스 제공</h3><div class="profit-row"><div class="bar"><i style="width:92.0%"></i></div><b>€69,199</b></div><p class="facts"><span>매출 €169,170</span><span>직원 7명</span><span>서비스 12개</span></p></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ===== 4 Decisions ===== -->
+<section id="decisions" class="band">
+ <div class="wrap">
+  <p class="ask"><b>4</b><span>팀은 어떻게 결정했나요?</span></p>
+  <h2>두 도구로 분석하고, 팀이 결정했다</h2>
+  <p class="lead">팀은 더 근거 있는 전략적 결정을 내리기 위해 대회 중 두 도구를 개발했습니다</p>
+  <div class="votes"><p>첫 세 라운드의 결정 <b>189</b>건</p><div role="img" aria-label="만장일치 130건, 다수결 34건, 논의 후 25건"><i style="flex:130"></i><i style="flex:34"></i><i style="flex:25"></i></div><ul><li><b>130</b> 만장일치</li><li><b>34</b> 다수결</li><li><b>25</b> 논의 후</li></ul></div>
+  <div class="tools">
+   <a class="tool book" href="https://thelucaskong.github.io/synera-workbook/" target="_blank" rel="noopener noreferrer"><svg class="art" viewBox="0 0 480 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><h3><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg>Synera Workbook</h3><p class="of">각 결정은 이익에 어떤 영향을 주었나요?</p><p>Excel ERP 시스템이 여섯 라운드 내내 여섯 부서를 이익과 현금에 연결했습니다</p><span class="go">Synera Workbook 열기<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+   <a class="tool mind" href="https://thelucaskong.github.io/synera-intelligence/" target="_blank" rel="noopener noreferrer"><svg class="art" viewBox="0 0 480 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><h3><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg>Synera Intelligence</h3><p class="of">목표를 이룰 가능성이 가장 높은 계획은?</p><p>마지막 세 라운드에서 의사결정 시뮬레이터가 투표 전마다 전체 계획을 비교했습니다</p><span class="go">Synera Intelligence 열기<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 5 Business ===== -->
+<section id="business" class="band">
+ <div class="wrap">
+  <p class="ask"><b>5</b><span>회사는 얼마를 벌었나요?</span></p>
+  <h2>비용 €1당 매출 <span class="gain">€1.41</span></h2>
+  <p class="lead">네 가지 서비스 부문의 매출이며, 비율은 반올림했습니다</p>
   <div class="river" role="img" aria-label="매출 €677,350가 비용 €479,245와 세전 이익 €198,104로 나뉩니다. 이익은 매출의 29%입니다">
    <canvas id="impact-stars" aria-hidden="true"></canvas>
    <p class="river-revenue"><b>€677,350</b>매출</p>
    <p class="river-costs"><b>€479,245</b>비용</p>
    <p class="river-profit"><b>€198,104</b>세전 이익, 매출의 29%</p>
   </div>
- </div>
-</section>
-
-<!-- ===== 4 Services ===== -->
-<section id="services" class="band">
- <div class="wrap">
-  <h2><span class="gain">Synera</span>가 한 일</h2>
   <ul class="service-list">
-   <li><div><h3>마케팅</h3><p>콘텐츠, 소셜 미디어, 검색 순위(SEO)</p></div><div class="bar"><i style="width:47%"></i></div><p class="facts"><b>€318,780</b><span>47%</span><span>고객 145곳</span></p></li>
+   <li><div><h3>마케팅</h3><p>콘텐츠, 소셜 미디어, SEO</p></div><div class="bar"><i style="width:47%"></i></div><p class="facts"><b>€318,780</b><span>47%</span><span>고객 145곳</span></p></li>
    <li><div><h3>앱</h3><p>모바일 앱과 증강현실 앱</p></div><div class="bar"><i style="width:23%"></i></div><p class="facts"><b>€158,870</b><span>23%</span><span>고객 21곳</span></p></li>
    <li><div><h3>웹사이트</h3><p>랜딩 페이지와 전체 웹사이트</p></div><div class="bar"><i style="width:22%"></i></div><p class="facts"><b>€151,300</b><span>22%</span><span>고객 45곳</span></p></li>
    <li><div><h3>디자인</h3><p>편집 디자인, 로고, 비주얼 아이덴티티</p></div><div class="bar"><i style="width:7%"></i></div><p class="facts"><b>€48,400</b><span>7%</span><span>고객 30곳</span></p></li>
   </ul>
-  <p class="note">비율은 매출에서 차지하는 몫을 반올림한 값입니다.</p>
  </div>
 </section>
 
-<!-- ===== 5 Roles ===== -->
+<!-- ===== 6 Roles ===== -->
 <section id="results" class="band">
  <div class="wrap">
-  <h2>역할별 성과</h2>
-  <p class="lead">같은 시장의 다른 아홉 회사와 비교했습니다.</p>
+  <p class="ask"><b>6</b><span>각 역할은 무엇을 해냈나요?</span></p>
+  <h2><span class="gain">영업, 마케팅, 이익</span> 모두 1위</h2>
+  <p class="lead">같은 시장의 다른 아홉 회사와 비교</p>
   <div class="roles">
-   <div id="role-sales"><h3>영업<strong>10곳 중 1위</strong></h3><b>고객 241곳</b><p>서비스를 제공해 매출 €677,350를 올렸습니다</p>
-    <p class="how">앱과 디자인을 더한 4월에 매출이 두 배 넘게 늘었습니다.</p>
-    <p class="peer">고객이 요청한 일의 금액 기준 순위</p>
+   <div id="role-sales"><h3>영업<strong>10곳 중 1위</strong></h3><b>고객 241곳</b><p>2월부터 6월까지 서비스를 받은 고객</p>
+    <p class="peer">고객 수요 금액 기준 순위</p>
     <div class="compare"><span>2월</span><i style="width:20.0%"></i><em>€39,900</em><span>4월, 최고</span><i class="best" style="width:100%"></i><em>€199,845</em></div></div>
    <div id="role-hr"><h3>인사<strong class="outline">10곳 중 공동 3위</strong></h3><b>€24,167</b><p>직원이 일곱 명이던 6월의 1인당 매출</p>
-    <p class="how">직원이 2월 세 명에서 4월 일곱 명으로 늘었습니다.</p>
     <p class="peer">직원 만족도 기준 순위</p>
     <div class="compare"><span>2월</span><i style="width:55.0%"></i><em>€13,300</em><span>6월</span><i class="best" style="width:100%"></i><em>€24,167</em></div></div>
-   <div id="role-marketing"><h3>마케팅<strong>10곳 중 1위</strong></h3><b>15.5%</b><p>시장 고객 중 Synera를 찾은 비율. 모두 290곳입니다</p>
-    <p class="how">새 고객이 2월 15곳에서 5월 87곳으로 늘었습니다.</p>
+   <div id="role-marketing"><h3>마케팅<strong>10곳 중 1위</strong></h3><b>15.5%</b><p>시장 내 고객 점유율, 총 290곳</p>
     <p class="peer">찾아온 고객 수 기준 순위</p>
-    <div class="compare"><span>경쟁사 평균</span><i style="width:60.5%"></i><em>175</em><span>Synera</span><i class="best" style="width:100%"></i><em>290</em></div></div>
-   <div id="role-finance"><h3>재무<strong>10곳 중 1위</strong></h3><b>€157,158</b><p>세후 이익. 돈을 빌리지 않고 모두 현금으로 쌓았습니다</p>
-    <p class="how">월말 현금이 €22,600 아래로 내려간 적이 없어 대출이 필요 없었습니다.</p>
+    <div class="compare"><span>동종 평균</span><i style="width:60.5%"></i><em>175</em><span>Synera</span><i class="best" style="width:100%"></i><em>290</em></div></div>
+   <div id="role-finance"><h3>재무<strong>10곳 중 1위</strong></h3><b>€157,158</b><p>세후 이익, 차입 없이 달성</p>
     <p class="peer">이익 기준 순위</p>
     <div class="compare"><span>시작 현금</span><i style="width:20.3%"></i><em>€40,000</em><span>최종 현금</span><i class="best" style="width:100%"></i><em>€197,158</em></div></div>
   </div>
-  <p class="note">모든 결정에 세 명이 투표했으므로 성과는 팀 모두의 것입니다.</p>
  </div>
 </section>
 
-<!-- ===== 6 Timeline ===== -->
-<section id="timeline" class="band">
+<!-- ===== 7 Ranking ===== -->
+<section id="ranking" class="band">
  <div class="wrap">
-  <h2><span class="loss">두 번의 손실,</span> 그리고 <span class="gain">네 번의 이익</span></h2>
-  <p class="lead">월별 세전 이익입니다.</p>
-  <ol class="months">
-   <li><h3><em>1월</em>회사 설립</h3><div class="profit-row"><div class="bar"><i class="loss" style="width:9.7%"></i></div><b class="loss">−€7,330</b></div><p class="facts"><span>매출 €0</span></p></li>
-   <li><h3><em>2월</em>예측보다 훨씬 적은 고객</h3><div class="profit-row"><div class="bar"><i class="loss" style="width:13.4%"></i></div><b class="loss">−€10,070</b></div><p class="facts"><span>매출 €39,900</span><span>직원 3명</span><span>서비스 3개</span></p></li>
-   <li><h3><em>3월</em>웹사이트를 더해 낸 첫 이익</h3><div class="profit-row"><div class="bar"><i style="width:21.0%"></i></div><b>€15,791</b></div><p class="facts"><span>매출 €87,305</span><span>직원 4명</span><span>서비스 6개</span></p></li>
-   <li><h3><em>4월</em>더 커진 팀, 앱과 디자인 추가</h3><div class="profit-row"><div class="bar"><i style="width:73.5%"></i></div><b>€55,302</b></div><p class="facts"><span>매출 €199,845</span><span>직원 7명</span><span>서비스 9개</span></p></li>
-   <li><h3><em>5월</em>모든 서비스를 판매하며 낸 최고 이익</h3><div class="profit-row"><div class="bar"><i style="width:100.0%"></i></div><b>€75,213</b></div><p class="facts"><span>매출 €181,130</span><span>직원 7명</span><span>서비스 12개</span></p></li>
-   <li><h3><em>6월</em>고객은 줄었지만 모두에게 서비스 제공</h3><div class="profit-row"><div class="bar"><i style="width:92.0%"></i></div><b>€69,199</b></div><p class="facts"><span>매출 €169,170</span><span>직원 7명</span><span>서비스 12개</span></p></li>
-  </ol>
- </div>
-</section>
-
-<!-- ===== 7 Decisions ===== -->
-<section id="decisions" class="band">
- <div class="wrap">
-  <h2>팀이 결정한 방법</h2>
-  <p class="lead">두 도구가 근거를 주었고, 결정은 팀이 내렸습니다.</p>
-  <div class="tools">
-   <a class="tool workbook" href="#tutorial-workbook"><img decoding="async" loading="lazy" src="../assets/images/workbook/00-card.jpg" alt="팀 워크북 표지" width="880" height="498"><h3>팀 워크북</h3><p>모든 결정과 숫자를 담은 Excel 파일 하나.</p><span class="go">둘러보기<svg class="seven-stars" viewBox="0 0 54 20" aria-hidden="true"><polyline points="3,15 10,10.5 17,13 24,7.5 31,10.5 38,5.5 48,8"/><circle cx="3" cy="15" r="1.8"/><circle cx="10" cy="10.5" r="1.8"/><circle cx="17" cy="13" r="1.8"/><circle cx="24" cy="7.5" r="1.8"/><circle cx="31" cy="10.5" r="1.8"/><circle cx="38" cy="5.5" r="1.8"/><path d="M48 1.6L49.4 6.6L54.4 8L49.4 9.4L48 14.4L46.6 9.4L41.6 8L46.6 6.6z"/></svg></span></a>
-   <a class="tool intelligence" href="#tutorial-intelligence"><img decoding="async" loading="lazy" src="../assets/images/synera-intelligence/00-card.jpg" alt="Synera Intelligence 화면 두 개" width="880" height="512"><h3>Synera Intelligence</h3><p>마지막 세 라운드에서 투표 전에 계획 전체를 비교한 기획 도구.</p><span class="go">둘러보기<svg class="seven-stars" viewBox="0 0 54 20" aria-hidden="true"><polyline points="3,15 10,10.5 17,13 24,7.5 31,10.5 38,5.5 48,8"/><circle cx="3" cy="15" r="1.8"/><circle cx="10" cy="10.5" r="1.8"/><circle cx="17" cy="13" r="1.8"/><circle cx="24" cy="7.5" r="1.8"/><circle cx="31" cy="10.5" r="1.8"/><circle cx="38" cy="5.5" r="1.8"/><path d="M48 1.6L49.4 6.6L54.4 8L49.4 9.4L48 14.4L46.6 9.4L41.6 8L46.6 6.6z"/></svg></span></a>
-  </div>
- </div>
-</section>
-
-<!-- ===== Walkthroughs: the full-size picture, the player, then the steps of both ===== -->
-<div id="lb" role="dialog" aria-modal="true" aria-label="화면 크게 보기"><button type="button" id="lbx">닫기</button><img decoding="async" id="lbi" alt=""></div>
-
-<div id="tut" role="dialog" aria-modal="true" aria-labelledby="tutT">
- <div class="th">
-  <div class="tt"><small id="tutK">둘러보기</small><b id="tutT"></b></div>
-  <div class="tdots" id="tdots" role="group" aria-label="단계"></div>
-  <button type="button" class="tx" id="tutX" aria-label="둘러보기 닫기">닫기<i aria-hidden="true">✕</i></button>
- </div>
- <div class="tprog"><i id="tprog"></i></div>
- <div class="tbody" id="tbody">
-
-  <!-- workbook walkthrough -->
-  <article class="ts" data-set="wb" data-t="파일 열기">
-   <div class="tx2"><span class="n">01</span><h3>파일 열기</h3>
-    <p>모든 라운드는 표지에서 시작합니다. 맨 윗줄에 버전, 마감, 팀이 투표로 고른 계획이 나옵니다.</p>
-    <p>다음 줄은 게임에서 바로 가져온 팀의 현재 위치입니다.</p>
-    <ul class="look"><li>5월 세전 이익은 <b>€75,213</b>였습니다. 바로 아래에 팀의 추정치가 있어 차이가 한눈에 보입니다.</li><li>시장 순위는 <b>10곳 중 1위</b>입니다.</li><li>맨 아래에는 팀원별 역할이 있습니다.</li></ul></div>
-   <div class="vis"><figure class="shot" data-full="../assets/images/workbook/01-cover.jpg"><div class="bar3"><i></i><i></i><i></i><span>워크북, 표지</span></div><img decoding="async" data-src="../assets/images/workbook/01-cover.jpg" alt="워크북 표지" width="1400" height="731"><button type="button" class="zm" aria-label="그림 크게 보기"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="wb" data-t="길 찾기">
-   <div class="tx2"><span class="n">02</span><h3>길 찾기</h3>
-    <p>탭이 20개 가까이 되어 색으로 길을 안내합니다. 파일 전체를 몰라도 각자 맡은 일을 할 수 있습니다.</p>
-    <ul class="look"><li><b>금색</b> 탭은 실제로 일하는 곳입니다. 선택과 이유, 게임에 입력할 내용이 있습니다.</li><li><b>보라색</b> 탭은 금색 탭의 내용으로 저절로 채워집니다.</li><li><b>회색</b> 탭에는 사실 자료와 지난 라운드, 게임 화면이 있습니다.</li></ul></div>
-   <div class="vis"><figure class="shot" data-full="../assets/images/workbook/02-sheet-tabs.jpg"><div class="bar3"><i></i><i></i><i></i><span>워크북, 탭</span></div><img decoding="async" data-src="../assets/images/workbook/02-sheet-tabs.jpg" alt="색으로 묶은 워크북 탭 목록" width="1400" height="752"><button type="button" class="zm" aria-label="그림 크게 보기"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="wb" data-t="모든 선택은 카드 한 장">
-   <div class="tx2"><span class="n">03</span><h3>모든 선택은 카드 한 장</h3>
-    <p>결정마다 카드가 하나씩 있습니다. 사실과 선택지, 각 선택의 예상 효과가 담깁니다.</p>
-    <p>팀원이 하나씩 고르면 카드가 저절로 분류됩니다. 아래에서 직접 해 보세요.</p>
-    <ul class="look"><li>1~3라운드의 결정은 모두 <b>189</b>건입니다. <b>130</b>건은 만장일치, <b>34</b>건은 다수결, <b>25</b>건은 토론으로 정했습니다.</li></ul></div>
-   <div class="vis">
-    <div class="card2">
-     <div><h4>예시 카드</h4><p class="q">이번 달에는 A, B, C 중 어느 공급업체를 써야 할까요?</p><div id="seats"></div></div>
-     <div class="verdict" id="verdict" aria-live="polite"><b></b><span></span></div>
-    </div>
+  <p class="ask"><b>7</b><span>Synera의 최종 순위는?</span></p>
+  <h2>전 세계 84개 팀 중 <span class="gain">7위</span></h2>
+  <p class="lead">30개국 팀이 참가한 주최 측 최종 순위 기준</p>
+  <div class="place">
+   <div><canvas id="ranking-stars" aria-hidden="true"></canvas><p class="place-note">전 세계에서 여섯 팀만 더 높은 순위에 올랐습니다</p></div>
+   <div class="place-list" role="group" aria-label="순위를 고르면 별 그림으로 볼 수 있습니다">
+    <button type="button" class="on" aria-pressed="true"><b>7위</b><strong>전 세계</strong><span>30개국 84팀</span></button>
+    <button type="button" aria-pressed="false"><b>2위</b><strong>영국</strong><span>15개 대학 팀 중</span></button>
+    <button type="button" aria-pressed="false"><b>1위</b><strong>같은 시장</strong><span>10개 회사 중</span></button>
    </div>
-  </article>
-  <article class="ts" data-set="wb" data-t="계획 전체 비교하기">
-   <div class="tx2"><span class="n">04</span><h3>계획 전체 비교하기</h3>
-    <p>4라운드에 팀은 계획 전체를 비교하려고 Synera Intelligence를 만들었습니다. 워크북도 이에 맞춰 바꾸어, 카드 한 장이 계획 전체가 되었습니다.</p>
-    <p>계획은 한 달의 선택을 하나로 묶어 평가한 것입니다. 계획을 나란히 놓고 추정 가능성과 라운드별 예상 순위를 보여 줍니다.</p>
-    <ul class="look"><li>맨 위에서 계획을 고르면 아래 카드가 모두 따라 바뀝니다.</li><li>카드는 그대로 남아 모든 선택이 기록됩니다.</li></ul></div>
-   <div class="vis"><figure class="shot" data-full="../assets/images/workbook/03-plans-april.jpg"><div class="bar3"><i></i><i></i><i></i><span>계획, 4월</span></div><img decoding="async" data-src="../assets/images/workbook/03-plans-april.jpg" alt="4월 워크북에서 나란히 비교한 세 계획" width="1400" height="496"><button type="button" class="zm" aria-label="그림 크게 보기"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="wb" data-t="한눈에 보는 답">
-   <div class="tx2"><span class="n">05</span><h3>한눈에 보는 답</h3>
-    <p>이어서 Synera Intelligence가 계획을 비교했습니다. 워크북 맨 위에 그 답을 보여 주어 모두가 같은 사실에서 출발했습니다.</p>
-    <ul class="look"><li>가장 좋은 계획들은 점수가 비슷할 때가 많았습니다.</li><li>지난달을 그대로 반복하면 대개 점수가 훨씬 낮았습니다.</li><li>팀이 직접 만든 계획을 넣어 같은 방법으로 확인할 수도 있었습니다.</li></ul></div>
-   <div class="vis"><figure class="shot" data-full="../assets/images/workbook/04-chances-may.jpg"><div class="bar3"><i></i><i></i><i></i><span>계획별 가능성, 5월</span></div><img decoding="async" data-src="../assets/images/workbook/04-chances-may.jpg" alt="계획별 시장 1위 가능성을 보여 주는 5월 시나리오 시트" width="1400" height="289"><button type="button" class="zm" aria-label="그림 크게 보기"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="wb" data-t="게임 결과와 맞춰 보기">
-   <div class="tx2"><span class="n">06</span><h3>게임 결과와 맞춰 보기</h3>
-    <p>라운드가 끝나면 추정치를 게임의 실제 숫자 옆에 놓습니다. 차이마다 이유를 찾고, 배운 점을 다음 라운드에 반영합니다.</p>
-    <ul class="look"><li>5월에는 고객 <b>91</b>곳을 예상했고 <b>87</b>곳이 찾아왔습니다.</li><li>이익이 추정치보다 <b>€15,133</b> 적어 6월 계획은 더 신중하게 세웠습니다.</li></ul></div>
-   <div class="vis"><figure class="shot" data-full="../assets/images/workbook/05-results-may.jpg"><div class="bar3"><i></i><i></i><i></i><span>추정과 결과, 5월</span></div><img decoding="async" data-src="../assets/images/workbook/05-results-may.jpg" alt="5월 추정치와 게임 결과를 항목별로 비교한 화면" width="1400" height="745"><button type="button" class="zm" aria-label="그림 크게 보기"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="wb" data-t="파일에서 결과로">
-   <div class="tx2"><span class="n">07</span><h3>파일에서 결과로</h3>
-    <p>워크북은 결정을 내리지 않았습니다. 선택을 분명하게 보여 주고 있는 그대로 기록했습니다.</p>
-    <p>덕분에 세 사람이 세 라운드 동안 189건의 결정을 놓치지 않고 처리했고, 이후 라운드의 숫자도 가지런히 관리했습니다.</p></div>
-   <div class="vis"><div class="outc">
-    <div><small>4월</small><b>1위</b><span>10곳 중, 해당 월</span></div>
-    <div><small>5월</small><b>1위</b><span>해당 월, 종합 순위도 1위</span></div>
-    <div class="am"><small>최종</small><b>7위</b><span>전 세계 84개 팀 중</span></div>
-   </div></div>
-  </article>
-
-  <!-- Synera Intelligence walkthrough -->
-  <article class="ts" data-set="si" data-t="모두 읽기">
-   <div class="tx2"><span class="n">01</span><h3>모두 읽기</h3>
-    <p>모든 숫자는 게임에서 나옵니다. 라운드마다 게임이 보여 준 화면과 파일을 하나의 데이터로 모으고, 숫자마다 출처를 남겼습니다.</p>
-    <ul class="look"><li>여섯 라운드 동안 화면과 파일 <b>567</b>개를 읽었습니다.</li><li><b>96%</b>는 화면이나 파일까지 거슬러 확인할 수 있습니다. 나머지는 가정이라고 밝혔습니다.</li></ul></div>
-   <div class="vis"><figure class="shot dk" data-full="../assets/images/synera-intelligence/02-guide.jpg"><div class="bar3"><i></i><i></i><i></i><span>안내</span></div><img decoding="async" data-src="../assets/images/synera-intelligence/02-guide.jpg" alt="라운드별로 읽은 화면과 파일" width="1600" height="1874"><button type="button" class="zm" aria-label="그림 크게 보기"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="si" data-t="지난달 돌아보기">
-   <div class="tx2"><span class="n">02</span><h3>지난달 돌아보기</h3>
-    <p>라운드마다 지난달을 먼저 돌아봅니다. 계획대로 된 것과 그렇지 않은 것, 그것이 시장에 대해 말해 주는 바를 살핍니다.</p>
-    <p>예상 밖의 결과가 가장 중요합니다. 다음 계획이 더 나아질 수 있는 곳이기 때문입니다.</p>
-    <ul class="look"><li>돌아보기는 다음 계획을 위한 짧은 교훈 목록으로 끝납니다.</li></ul></div>
-   <div class="vis"><figure class="shot dk" data-full="../assets/images/synera-intelligence/03-review-june.jpg"><div class="bar3"><i></i><i></i><i></i><span>돌아보기, 6월</span></div><img decoding="async" data-src="../assets/images/synera-intelligence/03-review-june.jpg" alt="5월에 드러난 것과 팀이 배운 점을 담은 6월 돌아보기 화면" width="1600" height="2036"><button type="button" class="zm" aria-label="그림 크게 보기"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="si" data-t="계획 쓰기">
-   <div class="tx2"><span class="n">03</span><h3>계획 쓰기</h3>
-    <p>계획은 서비스부터 직원, 재무까지 한 달의 모든 선택입니다.</p>
-    <p>계획을 나란히 놓고 &lsquo;변화 없음&rsquo;을 기준으로 삼습니다. 카드마다 핵심 숫자를 먼저 보여 주어 비교한 뒤 자세히 볼 수 있습니다.</p></div>
-   <div class="vis"><figure class="shot dk" data-full="../assets/images/synera-intelligence/04-plans-june.jpg"><div class="bar3"><i></i><i></i><i></i><span>계획, 6월</span></div><img decoding="async" data-src="../assets/images/synera-intelligence/04-plans-june.jpg" alt="선택 내용을 적어 나란히 놓은 6월 계획 네 가지" width="1600" height="2036"><button type="button" class="zm" aria-label="그림 크게 보기"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="si" data-t="가능성 비교하기">
-   <div class="tx2"><span class="n">04</span><h3>가능성 비교하기</h3>
-    <p>Synera Intelligence는 계획마다 라운드 목표를 이룰 가능성을 추정합니다. 그래서 계획을 나란히 놓고 공정하게 비교할 수 있습니다.</p>
-    <p>직접 해 보세요. 라운드와 계획을 골라 가능성을 보고, 팀의 선택을 확인해 보세요.</p>
-    <button type="button" class="see" data-full="../assets/images/synera-intelligence/05-run-june.jpg">화면 보기</button></div>
-   <div class="vis">
-    <div class="con">
-     <div class="hd"><b>Synera Intelligence</b><div class="rtab" id="rtab" role="group" aria-label="라운드 고르기"></div></div>
-     <div class="bd">
-      <div class="lft"><p class="q2" id="q2"></p><p class="eng" id="eng"></p><div class="pl" id="pl"></div></div>
-      <div class="rgt">
-       <canvas id="field" aria-label="고른 계획의 추정 가능성"></canvas>
-       <div class="ro"><div><b id="pct">0%</b><span id="pcs">계획을 고른 뒤 ‘가능성 보기’를 누르세요</span></div><button type="button" id="run">가능성 보기</button></div>
-       <button type="button" class="rev" id="rev">팀의 선택 보기</button>
-       <div class="out" id="out" aria-live="polite"><small id="osm"></small><h5 id="oh"></h5><p id="op"></p></div>
-      </div>
-     </div>
-     <div class="ft2">모든 비율은 투표 당시 Synera Intelligence의 추정치입니다. 추정이지 약속이 아닙니다.</div>
-    </div>
-   </div>
-  </article>
-  <article class="ts" data-set="si" data-t="스트레스 테스트">
-   <div class="tx2"><span class="n">05</span><h3>스트레스 테스트</h3>
-    <p>확실한 예측은 없습니다. 그래서 팀은 &lsquo;시장이 바뀌면 어떻게 될까?&rsquo;라고 묻고 모든 계획을 다시 확인했습니다.</p>
-    <p>시나리오를 눌러 계획이 어떻게 움직이는지 보세요. 가장 잘 버티는 계획이 대개 더 안전한 선택입니다.</p>
-    <ul class="look"><li>계획 A는 <b>27번 중 26번</b>의 테스트에서 계획 B와 C를 앞서거나 비겼습니다.</li><li>어떤 테스트에서도 가능성이 <b>56.2%</b> 아래로 내려가지 않았습니다.</li></ul></div>
-   <div class="vis"><div class="stress">
-    <div class="bel" id="bel" role="group" aria-label="시나리오 고르기"></div>
-    <div class="sb" id="sb"></div>
-    <p class="sn">6월 계획별 세계 3위 안에 들 가능성입니다. 테스트 일부를 골라 단순화했습니다.</p>
-   </div></div>
-  </article>
-  <article class="ts" data-set="si" data-t="함께 투표하기">
-   <div class="tx2"><span class="n">06</span><h3>함께 투표하기</h3>
-    <p>Synera Intelligence는 결정을 내리지 않습니다. 팀이 모여 모든 계획을 논의하고 한 사람이 한 표씩 투표합니다.</p>
-    <p>투표 화면은 고른 계획의 예상 결과를 요약합니다.</p>
-    <ul class="look"><li>세계 3위 안에 들 추정 가능성 <b>67.2%</b>.</li><li>시장 1위 추정 가능성 <b>100%</b>.</li><li>6월 세전 이익의 일반적인 추정치 <b>€101,100</b>.</li></ul></div>
-   <div class="vis"><figure class="shot dk" data-full="../assets/images/synera-intelligence/06-vote-june.jpg"><div class="bar3"><i></i><i></i><i></i><span>투표, 6월</span></div><img decoding="async" data-src="../assets/images/synera-intelligence/06-vote-june.jpg" alt="팀의 6월 결정인 계획 A와 그 가능성, 지켜볼 점" width="1600" height="1972"><button type="button" class="zm" aria-label="그림 크게 보기"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
-  <article class="ts" data-set="si" data-t="결과 확인하기">
-   <div class="tx2"><span class="n">07</span><h3>결과 확인하기</h3>
-    <p>라운드가 끝나면 사이트가 결정 화면에서 결과 화면으로 바뀝니다. 추정치를 게임과 맞춰 보고 배운 점을 다음 라운드로 가져갑니다.</p>
-    <ul class="look"><li>5월에는 10곳 중 <b>1위</b>였고, 점수는 다음 회사의 거의 네 배였습니다.</li><li>Synera는 종합 2위에서 <b>1위</b>로 올라섰고, 전 세계 <b>84개 팀 중 7위</b>로 마쳤습니다.</li></ul></div>
-   <div class="vis"><figure class="shot dk" data-full="../assets/images/synera-intelligence/07-result-may.jpg"><div class="bar3"><i></i><i></i><i></i><span>결과, 5월</span></div><img decoding="async" data-src="../assets/images/synera-intelligence/07-result-may.jpg" alt="5월과 종합 순위 모두 1위인 5월 결과 화면" width="1600" height="1568"><button type="button" class="zm" aria-label="그림 크게 보기"><svg aria-hidden="true"><use href="#icon-zoom"/></svg></button></figure></div>
-  </article>
- </div>
- <div id="tend" role="region" aria-live="polite" aria-labelledby="tendT"><div class="in"><div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><small id="tendK"></small><h3 id="tendT"></h3><p id="tendP"></p><div class="bt" id="tendB"></div></div></div>
- <div class="tf"><button type="button" id="tPrev">이전</button><div class="tplay"><button type="button" id="tPP" aria-label="데모 멈추기"></button><div class="tbar"><i id="tbar"></i></div><span id="tCount"></span></div><button type="button" class="pri" id="tNext">다음</button></div>
-</div>
-
-
-<!-- ===== 8 Team ===== -->
-<section id="team" class="band">
- <div class="wrap">
-  <h2>세 사람, 한 표씩</h2>
-  <p class="lead">세 명 모두 MSc Business Analysis and Strategic Management 석사 과정에 다닙니다. Synera는 Alliance Manchester Business School을 대표하도록 뽑힌 두 팀 중 하나입니다. 첫 세 라운드에서 결정 189건을 기록했고, 130건이 만장일치였습니다.</p>
-  <p class="group-label">지도교수</p>
-  <div class="sup">
-   <div class="ph sph"><canvas class="portrait" data-portrait="william-kang" width="520" height="520" role="img" aria-label="William Il-kuk Kang의 사진"></canvas></div>
-   <div><h3>William <span class="nw">Il-kuk Kang</span></h3><p class="ttl">Alliance Manchester Business School 시니어 렉처러(Senior Lecturer)</p><p class="role2">Team Synera 지도교수</p></div>
-   <a class="li" href="https://www.linkedin.com/in/william-il-kuk-kang-b06399a1/" target="_blank" rel="noopener noreferrer" aria-label="William Il-kuk Kang의 LinkedIn"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg></a>
   </div>
-  <p class="group-label">팀</p>
-  <div class="team">
-   <article class="mem">
-    <div class="ph"><canvas class="portrait" data-portrait="louie-koo" width="520" height="520" role="img" aria-label="Louie Koo의 사진"></canvas></div>
-    <div class="mb"><h3>Louie Koo</h3><p class="ttl">최고영업책임자 겸 최고인사책임자</p><p class="see-role"><a href="#role-sales">영업</a>과 <a href="#role-hr">인사</a> 성과 보기</p><a class="li" href="https://www.linkedin.com/in/dongjaekoo/" target="_blank" rel="noopener noreferrer" aria-label="Louie Koo의 LinkedIn"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg></a></div>
-   </article>
-   <article class="mem">
-    <div class="ph"><canvas class="portrait" data-portrait="anita-chang" width="520" height="520" role="img" aria-label="Anita Chang의 사진"></canvas></div>
-    <div class="mb"><h3>Anita Chang</h3><p class="ttl">최고마케팅책임자</p><p class="see-role"><a href="#role-marketing">마케팅</a> 성과 보기</p><a class="li" href="https://www.linkedin.com/in/anita-chang1213/" target="_blank" rel="noopener noreferrer" aria-label="Anita Chang의 LinkedIn"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg></a></div>
-   </article>
-   <article class="mem">
-    <div class="ph"><canvas class="portrait" data-portrait="lucas-kong" width="520" height="520" role="img" aria-label="Lucas Kong의 사진"></canvas></div>
-    <div class="mb"><h3>Lucas Kong</h3><p class="ttl">최고재무책임자 겸 최고지속가능경영책임자</p><p class="see-role"><a href="#role-finance">재무</a> 성과 보기</p><a class="li" href="https://www.linkedin.com/in/thelucaskong/" target="_blank" rel="noopener noreferrer" aria-label="Lucas Kong의 LinkedIn"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg></a></div>
-   </article>
-  </div>
-   <div class="fair"><h3>공정한 경쟁</h3><p>모든 결정은 세 학생이 직접 논의하고 투표해 입력했습니다. 두 도구는 바이브 코딩(vibe coding)으로 만들었으며, 게임이 모든 팀에 보여 준 내용과 공개 안내서, 주최 측의 답변만 사용했습니다. BOSS 규칙은 도구에 제한을 두지 않습니다.</p></div>
  </div>
 </section>
 
-<!-- ===== 9 Lessons ===== -->
+<!-- ===== 8 Lessons ===== -->
 <section id="lessons" class="band">
  <div class="wrap">
-  <h2>팀이 배운 점</h2>
+  <p class="ask"><b>8</b><span>팀은 무엇을 배웠나요?</span></p>
+  <h2>앞으로의 경영 결정을 위한 네 가지 교훈</h2>
+  <p class="lead">항목을 선택해 자세히 읽어 보세요</p>
   <div class="lessons">
-   <details open><summary><em>01</em><b>실패도 정보다</b><i aria-hidden="true">+</i></summary><p>2월 예측은 너무 낙관적이었고 고객은 훨씬 적었습니다. 모든 예측을 실제 결과에서 시작하면서 반등이 시작되었습니다.</p></details>
-   <details><summary><em>02</em><b>손실은 한 달을 지운다</b><i aria-hidden="true">+</i></summary><p>다섯 점수를 곱하기 때문에 손실이 한 번 나면 그달은 0점이 되고, 누적 점수에도 끝까지 영향을 줍니다.</p></details>
-   <details><summary><em>03</em><b>역량이 곧 매출이다</b><i aria-hidden="true">+</i></summary><p>3월에는 일손이 꽉 차 고객을 돌려보냈습니다. 4월에 팀을 키우자 놓쳤던 수요가 첫 월간 1위로 이어졌습니다.</p></details>
-   <details><summary><em>04</em><b>큰 결정 전에 기초부터</b><i aria-hidden="true">+</i></summary><p>워크북에는 1라운드부터 모든 숫자가 있었습니다. 4라운드에 계획 전체를 비교해야 했을 때 데이터가 이미 준비되어 있어 Synera Intelligence를 제때 만들 수 있었습니다.</p></details>
-   <details><summary><em>05</em><b>성장이 곧 만족은 아니다</b><i aria-hidden="true">+</i></summary><p>Synera는 시장에서 가장 많은 고객을 모았지만 고객 만족도는 10곳 중 9위였습니다. 기업에는 둘 다 필요합니다.</p></details>
+   <details open><summary><em>1</em><b>근거에 기반한 예측</b><i aria-hidden="true">+</i></summary><p>모든 예측을 실제 결과에 근거하면서 회복이 시작되었습니다</p></details>
+   <details><summary><em>2</em><b>역량이 매출을 이끈다</b><i aria-hidden="true">+</i></summary><p>3월에 고객을 돌려보낸 뒤 팀을 확대했고, 4월에 1위를 했습니다</p></details>
+   <details><summary><em>3</em><b>데이터 기반을 일찍 마련한다</b><i aria-hidden="true">+</i></summary><p>1라운드부터 모든 수치를 기록해 두어 4라운드에 Synera Intelligence를 만들 수 있었습니다</p></details>
+   <details><summary><em>4</em><b>성장과 만족의 균형</b><i aria-hidden="true">+</i></summary><p>Synera는 시장에서 가장 많은 고객을 모았지만 고객 만족도는 10곳 중 9위였습니다</p></details>
   </div>
-  <div class="connect"><h3>팀과 연결하기</h3>
-   <a class="pill" href="https://www.linkedin.com/in/william-il-kuk-kang-b06399a1/" target="_blank" rel="noopener noreferrer">William Il-kuk Kang</a>
-   <a class="pill" href="https://www.linkedin.com/in/dongjaekoo/" target="_blank" rel="noopener noreferrer">Louie Koo</a>
-   <a class="pill" href="https://www.linkedin.com/in/anita-chang1213/" target="_blank" rel="noopener noreferrer">Anita Chang</a>
-   <a class="pill" href="https://www.linkedin.com/in/thelucaskong/" target="_blank" rel="noopener noreferrer">Lucas Kong</a></div>
+ </div>
+</section>
+
+<!-- ===== Ending ===== -->
+<section id="connect">
+ <div class="wrap">
+  <div class="meet"><svg class="run" aria-hidden="true"></svg>
+   <div class="card"><h2>팀과 연결하기</h2><a class="first" href="https://www.linkedin.com/in/william-il-kuk-kang-b06399a1/" target="_blank" rel="noopener noreferrer"><b>William Il-kuk Kang</b><small>지도교수</small><span>LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><div><a href="https://www.linkedin.com/in/dongjaekoo/" target="_blank" rel="noopener noreferrer"><b>Louie Koo</b><small>영업과 인사</small><span>LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a href="https://www.linkedin.com/in/anita-chang1213/" target="_blank" rel="noopener noreferrer"><b>Anita Chang</b><small>마케팅</small><span>LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a href="https://www.linkedin.com/in/thelucaskong/" target="_blank" rel="noopener noreferrer"><b>Lucas Kong</b><small>재무와 지속가능경영</small><span>LinkedIn<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></div></div>
+  <svg class="run" aria-hidden="true"></svg></div>
+  <a class="up" href="#story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a>
+ </div>
+</section>
+<section class="family" aria-label="Synera의 세 웹사이트">
+ <div class="wrap">
+  <p>Synera 포트폴리오</p>
+  <ul>
+   <li class="head"><span aria-current="true"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg><b>Team Synera</b></span></li>
+   <li class="book"><a href="https://thelucaskong.github.io/synera-workbook/" target="_blank" rel="noopener noreferrer"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg><b>Synera Workbook</b></a></li>
+   <li class="mind"><a href="https://thelucaskong.github.io/synera-intelligence/" target="_blank" rel="noopener noreferrer"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg><b>Synera Intelligence</b></a></li>
+  </ul>
  </div>
 </section>
 </main>
-<footer><div class="wrap"><div class="fm"><span class="wordmark"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6" fill="none" stroke="#f0a91c" stroke-width="8.4" stroke-linecap="round"/><circle cx="43.2" cy="24.2" r="5" fill="#f0a91c"/></svg><span>Synera</span></span><p class="fp">&copy; 2026 Team Synera. 모든 권리 보유.</p>
-<p class="fp">사용 허가나 다른 문의는 <a href="https://www.linkedin.com/in/thelucaskong/" target="_blank" rel="noopener noreferrer">LinkedIn</a>에서 Lucas Kong에게 연락해 주세요.</p>
+<footer><div class="wrap"><div class="fm"><span class="wordmark"><svg class="logo" viewBox="14 9 36 46" aria-hidden="true" focusable="false"><path d="M37.5 16.6C33.4 13.6 22.5 13.8 22.5 22.6C22.5 28.4 27.6 30.6 32 32.4C36.6 34.3 42 36.6 42 43.6C42 52.6 29.8 54.4 22.6 48.6"/><circle cx="43.2" cy="24.2" r="5"/></svg><span>Synera</span></span><p class="fp">&copy; 2026 Team Synera. 모든 권리 보유</p>
+<p class="fp">사용 허가나 다른 문의는 <a href="https://www.linkedin.com/in/thelucaskong/" target="_blank" rel="noopener noreferrer">LinkedIn</a>에서 Lucas Kong에게 연락해 주세요</p>
 <details class="terms"><summary>이용 조건 및 안내</summary>
 <dl class="legal">
-<div><dt>허용되는 이용</dt><dd>이 사이트는 개인적이고 비상업적인 목적으로만 볼 수 있습니다.</dd></div>
-<div><dt>제한 사항</dt><dd>Team Synera의 사전 서면 허가 없이 이 사이트의 어떤 부분도 복사, 다운로드, 개작, 재게시, 배포할 수 없으며, 텍스트 및 데이터 마이닝이나 인공지능 시스템 학습에 사용할 수 없습니다.</dd></div>
-<div><dt>제3자 자료</dt><dd>BOSS와 시뮬레이션 화면의 권리는 Revas에 있습니다. 검토와 논평 목적으로만 사용합니다. 인물 사진의 모든 권리는 해당 권리자에게 있습니다.</dd></div>
-<div><dt>면책 조항</dt><dd>이 사이트는 독립적인 학생 프로젝트이며 Revas나 맨체스터대학교와 제휴하거나 이들의 보증을 받지 않았습니다. 이름은 식별을 위해서만 사용합니다. 수치는 게임에 표시된 그대로이며 어떠한 보증도 하지 않습니다.</dd></div>
-</dl></details></div><div class="fv"><span>버전 1.3.0</span><span>2026년 12월</span></div></div></footer>
+<div><dt>허용되는 이용</dt><dd>이 사이트는 개인적이고 비상업적인 목적으로만 볼 수 있습니다</dd></div>
+<div><dt>제한 사항</dt><dd>Team Synera의 사전 서면 허가 없이 이 사이트의 어떤 부분도 복사, 다운로드, 개작, 재게시, 배포할 수 없으며, 텍스트 및 데이터 마이닝이나 인공지능 시스템 학습에 사용할 수 없습니다</dd></div>
+<div><dt>제3자 자료</dt><dd>BOSS는 Revas의 소유입니다. 인물 사진에 대한 모든 권리는 각 소유자에게 있습니다</dd></div>
+<div><dt>면책 조항</dt><dd>이 사이트는 독립적인 학생 프로젝트이며 Revas나 맨체스터대학교와 제휴하거나 이들의 보증을 받지 않았습니다. 이름은 식별을 위해서만 사용합니다. 수치는 게임에 표시된 그대로이며 어떠한 보증도 하지 않습니다</dd></div>
+</dl></details></div><div class="fv"><span>버전 2.0.0</span><span>2027년 1월</span></div></div></footer>
 
 <script src="../assets/js/languages/ko.js"></script>
 <script src="../assets/js/portraits.js"></script>
-<script src="../assets/js/walkthroughs.js"></script>
 <script src="../assets/js/site.js"></script>
 </body>
 </html>

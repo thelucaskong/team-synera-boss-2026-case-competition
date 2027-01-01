@@ -1,0 +1,7 @@
+# Pictures that were looked at, at full size, before they went public
+541ecd2e39a9a5f8  assets/icons/apple-touch-icon.png
+991aae190e03ec0e  assets/images/social-preview.jpg
+bf22f0bd719b24b7  docs/readme-images/competition.jpg
+33086e25d5243ec3  docs/readme-images/decisions.jpg
+60f520e3af63a820  docs/readme-images/phones.jpg
+f32e94fc71b75689  docs/readme-images/ranking.jpg
