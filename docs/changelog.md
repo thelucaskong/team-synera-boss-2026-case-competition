@@ -5,6 +5,11 @@ Versions follow [Semantic Versioning](https://semver.org/): **major** for a rede
 
 ## [Unreleased]
 
+## [2.0.2] - 2027-01-03
+
+### Changed
+- A new portrait of Lucas in Team.
+
 ## [2.0.1] - 2027-01-02
 
 ### Changed
@@ -185,7 +190,8 @@ First public release.
 - Fonts are self-hosted, so the site makes no third-party requests. No image carries embedded metadata.
 - Other teams' names and results are not shown. Plan details and methods are not disclosed.
 
-[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/compare/v2.0.2...HEAD
+[2.0.2]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v2.0.2
 [2.0.1]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v2.0.1
 [2.0.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v2.0.0
 [1.3.0]: https://github.com/thelucaskong/team-synera-boss-2026-case-competition/releases/tag/v1.3.0
